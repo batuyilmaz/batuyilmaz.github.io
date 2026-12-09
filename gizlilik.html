@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090f24" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050507">
 <meta name="color-scheme" content="dark light">
+<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -24,15 +24,13 @@
 .doc a{color:var(--tx);text-underline-offset:3px}
 .doc .upd{margin-top:22px;font-size:.78rem;color:var(--tx3)}
 .doc .pref{margin-top:14px;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--bd);background:var(--bt);color:var(--tx);font-weight:600}
-.doc .pref:hover{border-color:rgba(56,189,248,.45)}
+.doc .pref:hover{border-color:var(--hl-line)}
 .stage{align-items:center}
 .card.doc{opacity:1;animation:none;margin:60px 0 16px}
 </style>
 </head>
 <body>
-<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-<div class="grid"></div>
-<div class="scan"></div>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
 <a class="back" href="/">← Ana sayfa</a>
 <div class="stage"><main class="card wide doc">
   <h1>Gizlilik ve aydınlatma metni</h1>
@@ -58,7 +56,7 @@
   <button type="button" class="pref" data-consent-open>İstatistik tercihini değiştir</button>
 
   <h2>Tarayıcıda saklananlar</h2>
-  <p>Kapatma tercihin (btylmz.consent) yalnızca bu tercihi hatırlamak için tarayıcının yerel depolamasında tutulur, sunucuya gönderilmez. "Ben" sayfasında animasyonu bu oturumda izleyip izlemediğini hatırlamak için oturum depolaması (btylmz.ben) kullanılır; sekme kapanınca kendiliğinden silinir.</p>
+  <p>Kapatma tercihin (btylmz.consent) ve gündüz/gece teması seçimin (btylmz.theme) yalnızca bu tercihleri hatırlamak için tarayıcının yerel depolamasında tutulur, sunucuya gönderilmez. "Ben" sayfasında animasyonu bu oturumda izleyip izlemediğini hatırlamak için oturum depolaması (btylmz.ben) kullanılır; sekme kapanınca kendiliğinden silinir.</p>
 
   <h2>Barındırma</h2>
   <p>Site GitHub Pages üzerinde barındırılır. Barındırıcı, teknik olarak zorunlu sunucu kayıtlarında (ör. IP adresi) veri işleyebilir; bu işleme GitHub'ın kendi gizlilik politikasına tabidir.</p>
