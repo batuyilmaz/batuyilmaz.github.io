@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090f24" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050507">
 <meta name="color-scheme" content="dark light">
+<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -20,13 +20,11 @@
 .t{min-height:3.2em;margin-bottom:20px;text-align:center;font-size:.92rem;line-height:1.6;color:var(--tx2)}
 .t::after{content:'';display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:var(--ac);animation:blink 1s steps(1) infinite}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:16px;border:1px solid var(--bd);background:var(--bt);color:var(--tx);font-weight:600;text-decoration:none;transition:border-color .25s,background .25s}
-.go:hover{border-color:rgba(56,189,248,.45);background:rgba(255,255,255,.1)}
+.go:hover{border-color:var(--hl-line);background:var(--hover)}
 </style>
 </head>
 <body>
-<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-<div class="grid"></div>
-<div class="scan"></div>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
 <div class="stage"><main class="card">
   <p class="e glitch rv" id="e" data-text="404" style="--i:0" aria-label="404">404</p>
   <p class="p rv" id="p" style="--i:1" aria-hidden="true"></p>

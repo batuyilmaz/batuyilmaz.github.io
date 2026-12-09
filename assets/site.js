@@ -168,64 +168,81 @@ document.addEventListener('click', e => {
 });
 
 /* ==========================================================================
-   "Şu an" satırı: metni yalnızca buradan değiştir (ana sayfa ve ben son ekranı).
-   Boş bırakırsan satır görünmez.
+   Arka plan imlece çok hafif ve gecikmeli kayar (yalnızca fare; dokunmatik, hafif mod ve hareket azaltmada kapalı)
    ========================================================================== */
-const NOW = 'bunu okuyorsun.';
-
-window.btNow = (scope = document) => {
-  scope.querySelectorAll('[data-now]').forEach(el => {
-    const t = el.querySelector('[data-now-text]');
-    if (!NOW || !t) return;
-    t.textContent = NOW;
-    el.hidden = false;
-  });
-};
-
-/* ==========================================================================
-   Üretilen avatar: güne göre desen, saate göre ibre, renkler o anki ruh halinden (--o1..3).
-   img'den data-gen kaldırılırsa (ör. gerçek fotoğraf) dokunulmaz.
-   ========================================================================== */
-const BY = 'M69.87 134.27L40.89 134.27L40.89 65.73L69.87 65.73Q76.95 65.73 82.01 68.12Q87.07 70.51 89.74 74.98Q92.41 79.44 92.41 85.79Q92.41 90.29 89.93 94.39Q87.44 98.48 81.74 101.24L81.74 94.25Q87.17 96.37 90.11 99.31Q93.05 102.25 94.16 105.70Q95.26 109.15 95.26 112.93Q95.26 123.05 88.55 128.66Q81.83 134.27 69.87 134.27M55.15 103.91L55.15 121.85L71.53 121.85Q75.85 121.85 78.43 119.37Q81 116.88 81 112.93Q81 108.88 78.43 106.39Q75.85 103.91 71.53 103.91L55.15 103.91M55.15 77.69L55.15 91.49L70.88 91.49Q74.19 91.49 76.17 89.60Q78.15 87.72 78.15 84.59Q78.15 81.46 76.17 79.58Q74.19 77.69 70.88 77.69M136.39 134.27L122.13 134.27L122.13 104.37L99.31 65.73L115.59 65.73L132.15 94.80L126.36 94.80L142.83 65.73L159.11 65.73L136.39 104.28';
-
-function avatarSVG() {
-  const d = new Date();
-  const day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
-  const h = d.getHours(), night = h < 6 || h >= 21;
-  let s = (d.getFullYear() * 1000 + day) % 2147483647 || 1;
-  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const f = n => n.toFixed(1);
-
-  let rings = '';
-  for (let i = 0; i < 5; i++) {
-    const r = 30 + i * 14, c = 2 * Math.PI * r, k = 2 + Math.floor(rnd() * 5);
-    let dash = '';
-    for (let j = 0; j < k; j++) { const seg = c / k; const on = seg * (.25 + rnd() * .55); dash += f(on) + ' ' + f(seg - on) + ' '; }
-    rings += `<circle class="r" cx="100" cy="100" r="${r}" fill="none" stroke="var(--o${i % 3 + 1})" stroke-width="${f(1.2 + rnd() * 2.2)}" stroke-linecap="round" stroke-dasharray="${dash.trim()}" opacity="${f(.28 + rnd() * .3)}" transform="rotate(${f(rnd() * 360)} 100 100)"/>`;
-  }
-  // Saat ibresi: kadranın kenarında bir nokta
-  const a = ((h % 12) + d.getMinutes() / 60) / 12 * 2 * Math.PI - Math.PI / 2;
-  const hand = `<circle cx="${f(100 + Math.cos(a) * 88)}" cy="${f(100 + Math.sin(a) * 88)}" r="3.2" fill="#f8fafc" opacity=".85"/>`;
-  // Gece: birkaç yıldız
-  let stars = '';
-  if (night) for (let i = 0; i < 9; i++) stars += `<circle cx="${f(20 + rnd() * 160)}" cy="${f(20 + rnd() * 160)}" r="${f(.5 + rnd() * .9)}" fill="#fff" opacity="${f(.25 + rnd() * .5)}"/>`;
-
-  return `<svg class="gen" viewBox="0 0 200 200" aria-hidden="true" focusable="false">` +
-    `<defs><radialGradient id="genBg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#18284f"/><stop offset="1" stop-color="#0b1226"/></radialGradient>` +
-    `<linearGradient id="genFg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--o1)"/><stop offset="1" style="stop-color:var(--o2)"/></linearGradient></defs>` +
-    `<rect width="200" height="200" fill="url(#genBg)"/>${stars}<g class="rings">${rings}</g>${hand}` +
-    `<path d="${BY}" fill="url(#genFg)"/></svg>`;
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let qx = 0, qy = 0, queued = false;
+  addEventListener('pointermove', e => {
+    qx = e.clientX / innerWidth - .5; qy = e.clientY / innerHeight - .5;
+    if (queued || root.classList.contains('lite')) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      root.style.setProperty('--px', (qx * -18).toFixed(1) + 'px');
+      root.style.setProperty('--py', (qy * -14).toFixed(1) + 'px');
+    });
+  }, { passive: true });
 }
 
-window.btAvatar = (scope = document) => {
-  scope.querySelectorAll('.avatar img[data-gen]').forEach(img => {
-    img.insertAdjacentHTML('afterend', avatarSVG());
-    img.remove();
-  });
+/* ==========================================================================
+   Gündüz / gece düğmesi. Seçim btylmz.theme'de tutulur; seçim yoksa cihaz temasını izler.
+   Tema değişince "btylmz:theme" olayı yayınlanır (ana sayfadaki yıldızlar dinler).
+   ========================================================================== */
+const THEME_KEY = 'btylmz.theme';
+const lightMQ = matchMedia('(prefers-color-scheme: light)');
+const ICON = {
+  // güneş: gündüze geç
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+  // ay: geceye geç
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>'
 };
+const curTheme = () => root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+let themeBtn = null;
 
-const ready = () => { window.btNow(); window.btAvatar(); };
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+function paintThemeBtn() {
+  if (!themeBtn) return;
+  const light = curTheme() === 'light';
+  themeBtn.innerHTML = light ? ICON.moon : ICON.sun;
+  themeBtn.setAttribute('aria-label', light ? 'Gece temasına geç' : 'Gündüz temasına geç');
+  themeBtn.title = light ? 'Gece' : 'Gündüz';
+}
+
+function setTheme(t, animate) {
+  const apply = () => {
+    root.setAttribute('data-theme', t);
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'light' ? '#fbfbfd' : '#050507');
+    paintThemeBtn();
+    window.dispatchEvent(new CustomEvent('btylmz:theme', { detail: t }));
+  };
+  if (animate && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+  else apply();
+}
+
+function buildThemeBtn() {
+  themeBtn = document.createElement('button');
+  themeBtn.type = 'button';
+  themeBtn.className = 'theme-btn';
+  themeBtn.addEventListener('click', () => {
+    const t = curTheme() === 'light' ? 'dark' : 'light';
+    store.set(THEME_KEY, t);
+    setTheme(t, true);
+    window.track('theme_toggle', { theme: t });
+    if (window.buzz) window.buzz(8);
+  });
+  document.body.appendChild(themeBtn);
+  paintThemeBtn();
+  // Ben sayfasında "geç →" düğmesinin genişliği kadar sola kay
+  const skip = document.getElementById('skip');
+  if (skip) root.style.setProperty('--skip-w', (skip.offsetWidth || 84) + 'px');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildThemeBtn); else buildThemeBtn();
+
+// Kullanıcı seçmediyse cihaz teması değişince uy
+lightMQ.addEventListener && lightMQ.addEventListener('change', e => {
+  const saved = store.get(THEME_KEY);
+  if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'light' : 'dark', true);
+});
 
 /* ==========================================================================
    Konsola bakana
@@ -237,7 +254,7 @@ window.ben = () => {
 };
 console.log(
   '%cbtylmz%c\nburada ne arıyorsun?\n\nkaynak koduna bakan, bir şey saklandığını sanır.\nsaklanan yok. sadece daha sessiz bir oda.\n\n%cben()%c yaz.',
-  'font:800 22px system-ui;color:#38bdf8', 'font:500 12px/1.6 system-ui;color:#94a3b8',
+  'font:800 22px system-ui;color:#a99bff', 'font:500 12px/1.6 system-ui;color:#94a3b8',
   'font:600 12px ui-monospace,monospace;color:#f8fafc;background:#1e293b;padding:1px 6px;border-radius:4px', 'font:500 12px system-ui;color:#94a3b8'
 );
 })();

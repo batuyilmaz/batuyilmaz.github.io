@@ -10,16 +10,22 @@
 /* Göktürk harfleri: yalnızca gerektiğinde indirilir */
 @font-face{font-family:'Noto Sans Old Turkic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-old-turkic.woff2) format('woff2');unicode-range:U+10C00-10C4F}
 
-/* ---- Değişkenler ---- */
+/* ---- Değişkenler (gece: varsayılan) ---- */
 :root{
-  --bg:#090f24;
-  --o1:#00b4d8; --o2:#6366f1; --o3:#10b981;
-  --tx:#f8fafc; --tx2:#94a3b8; --tx3:#8391a7; --ac:#38bdf8;
-  --bd:rgba(255,255,255,.12); --bt:rgba(255,255,255,.05);
-  --card:rgba(11,18,38,.58);
+  --bg:#050507;
+  --o1:#7cc4ff; --o2:#b69cff; --o3:#ff9fc8; --o4:#ffd38a;
+  --tx:#f5f5f7; --tx2:#a1a1aa; --tx3:#92929d; --ac:#a5b4fc;
+  --bd:rgba(255,255,255,.08); --bt:rgba(255,255,255,.035);
+  --card:rgba(14,14,18,.66); --surf:rgba(16,16,21,.97); --disk:#0a0a0d;
+  --hover:rgba(255,255,255,.07); --scrim:rgba(0,0,0,.6); --quote:#d4d4d8;
+  --hl-soft:rgba(165,180,252,.10); --hl-line:rgba(165,180,252,.38); --hl-glow:rgba(165,180,252,.22);
+  --shadow:0 30px 60px -20px rgba(0,0,0,.75);
+  --orb-a:.22; --net-a:.9;
+  /* Gökkuşağı: tüm vurgular buradan */
+  --spectrum:#ff8a8a,#ffbf7a,#ffe48a,#8be3b0,#7cc4ff,#a99bff,#f59ad0;
   --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --font-frag:'Plus Jakarta Sans','Noto Sans Old Turkic',system-ui,sans-serif;
-  --mx:50%; --my:0%; --rx:0deg; --ry:0deg; --zy:0px; --cc-h:0px;
+  --mx:50%; --my:0%; --rx:0deg; --ry:0deg; --zy:0px; --cc-h:0px; --px:0px; --py:0px;
   color-scheme:dark;
 }
 
@@ -33,33 +39,44 @@ a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---- Arka plan katmanları ---- */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
-.bg::before{content:'';position:absolute;inset:-25%;background:linear-gradient(135deg,#090f24 0%,#16203a 32%,#0b132b 62%,#1b1742 100%);animation:bgdrift 26s ease-in-out infinite alternate;will-change:transform}
-.orb{position:absolute;border-radius:50%;filter:blur(75px);-webkit-filter:blur(75px);opacity:.5;transition:background-color 2.4s ease;will-change:transform}
-.o1{width:min(360px,70vw);height:min(360px,70vw);background-color:var(--o1);top:-8%;left:-8%;animation:m1 14s infinite alternate ease-in-out}
-.o2{width:min(340px,65vw);height:min(340px,65vw);background-color:var(--o2);bottom:-8%;right:-8%;animation:m2 18s infinite alternate ease-in-out}
-.o3{width:min(250px,50vw);height:min(250px,50vw);background-color:var(--o3);top:42%;left:52%;opacity:.3;animation:m3 16s infinite alternate ease-in-out}
-#net{position:fixed;inset:0;z-index:1;width:100%;height:100%;opacity:.72;pointer-events:none}
-.grid{position:fixed;inset:0;z-index:2;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(circle,#000 45%,transparent 95%);mask-image:radial-gradient(circle,#000 45%,transparent 95%)}
-/* Tarama çizgileri: ortası temiz, yalnızca kenarlara doğru belirir */
-.scan{position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(rgba(255,255,255,.016) 0 1px,transparent 1px 3px);-webkit-mask-image:radial-gradient(ellipse at center,transparent 38%,#000 92%);mask-image:radial-gradient(ellipse at center,transparent 38%,#000 92%)}
-.glow{position:fixed;z-index:4;left:0;top:0;width:380px;height:380px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(56,189,248,.15),transparent 65%);transform:translate3d(var(--gx,50vw),var(--gy,50vh),0) translate(-50%,-50%);transition:transform .3s ease-out}
+.bg{position:fixed;inset:-40px;z-index:0;overflow:hidden;background:var(--bg);transform:translate3d(var(--px),var(--py),0);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);-webkit-filter:blur(90px);opacity:var(--orb-a);transition:background-color 2.4s ease;will-change:transform}
+.o1{width:min(420px,80vw);height:min(420px,80vw);background-color:var(--o1);top:-10%;left:-10%;animation:m1 18s infinite alternate ease-in-out}
+.o2{width:min(400px,75vw);height:min(400px,75vw);background-color:var(--o2);bottom:-10%;right:-10%;animation:m2 22s infinite alternate ease-in-out}
+.o3{width:min(300px,60vw);height:min(300px,60vw);background-color:var(--o3);top:40%;left:50%;animation:m3 20s infinite alternate ease-in-out}
+.o4{width:min(260px,55vw);height:min(260px,55vw);background-color:var(--o4);top:-6%;right:6%;opacity:calc(var(--orb-a) * .8);animation:m2 26s infinite alternate-reverse ease-in-out}
+#net{position:fixed;inset:0;z-index:1;width:100%;height:100%;opacity:var(--net-a);pointer-events:none}
+/* İmleç ışığı kaldırıldı; yerine arka plan imlece çok hafif ve gecikmeli kayar (site.js) */
+.glow{display:none}
 .void{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.frag{position:absolute;font-family:var(--font-frag);font-size:clamp(.72rem,2.5vw,.88rem);font-weight:500;letter-spacing:1.5px;white-space:nowrap;color:rgba(148,163,184,.22);opacity:0;animation:drift 9s ease-in-out forwards}
+.frag{position:absolute;font-family:var(--font-frag);font-size:clamp(.72rem,2.5vw,.88rem);font-weight:500;letter-spacing:1.5px;white-space:nowrap;color:var(--tx3);opacity:0;animation:drift 9s ease-in-out forwards}
 
 /* ---- Sahne ve cam kart ---- */
 .stage{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;perspective:1200px;padding:calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
 .stage::-webkit-scrollbar{display:none}
 html.consent-open .stage{padding-bottom:calc(var(--cc-h) + 28px + env(safe-area-inset-bottom))}
-.card{position:relative;flex-shrink:0;width:100%;max-width:400px;margin:auto 0;padding:34px 24px 20px;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-top-color:rgba(255,255,255,.24);border-radius:28px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 25px 50px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);opacity:0;transform:translate3d(0,var(--zy),0) rotateX(var(--rx)) rotateY(var(--ry));animation:lin .75s cubic-bezier(.16,1,.3,1) forwards;transition:transform .22s cubic-bezier(.16,1,.3,1)}
-.card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(56,189,248,.13),transparent 68%)}
+.card{position:relative;flex-shrink:0;width:100%;max-width:400px;margin:auto 0;padding:34px 24px 20px;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:28px;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);box-shadow:var(--shadow),inset 0 1px 0 var(--bt);opacity:0;transform:translate3d(0,var(--zy),0) rotateX(var(--rx)) rotateY(var(--ry));animation:lin .75s cubic-bezier(.16,1,.3,1) forwards;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+/* Kartın üst kenarında ince gökkuşağı çizgisi */
+.card::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--spectrum),transparent);opacity:.75}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(320px circle at var(--mx) var(--my),var(--hl-soft),transparent 70%);opacity:.6}
 .card.out{animation:lout .4s ease forwards;pointer-events:none}
 .card.wide{max-width:640px;align-items:stretch}
 .rv{opacity:0;animation:rise .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0) * 70ms + 180ms)}
 
 /* Küçük geri bağlantısı */
 .back{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--bt);border:1px solid var(--bd);color:var(--tx2);font-size:.82rem;font-weight:600;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .25s,border-color .25s}
-.back:hover{color:var(--tx);border-color:rgba(56,189,248,.45)}
+.back:hover{color:var(--tx);border-color:var(--hl-line)}
+
+/* Gece temasında isimde ara sıra soldan sağa geçen gökkuşağı ışıltısı.
+   Ana sayfada harf harf (.name .k, --ci gecikmesi), ben son ekranında tüm isim (.shine). */
+html:not([data-theme="light"]) .name .k,html:not([data-theme="light"]) .shine{background:linear-gradient(100deg,var(--tx) 0 40%,#ff8a8a 44%,#ffbf7a 47%,#ffe48a 50%,#8be3b0 53%,#7cc4ff 56%,#a99bff 59%,#f59ad0 62%,var(--tx) 66% 100%);background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 11s linear infinite;animation-delay:calc(var(--ci,0) * 55ms + 2.5s)}
+html:not([data-theme="light"]) .name .k.hot{-webkit-text-fill-color:var(--ac)}
+/* .shine aynı zamanda .rv (açılış) taşıdığı için iki animasyon birlikte yazılır */
+html:not([data-theme="light"]) .shine{animation:rise .7s cubic-bezier(.16,1,.3,1) both,shine 11s linear infinite;animation-delay:calc(var(--i,0) * 70ms + 180ms),2.5s}
+.glitch::before,.glitch::after{-webkit-text-fill-color:currentColor;background:none}
+html.lite .name .k{animation:none}
+html.lite .shine{animation:rise .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 70ms + 180ms);-webkit-text-fill-color:currentColor;background:none}
+@keyframes shine{0%,72%{background-position:100% 0}100%{background-position:0 0}}
 
 /* Glitch metin */
 .glitch{position:relative}
@@ -67,73 +84,75 @@ html.consent-open .stage{padding-bottom:calc(var(--cc-h) + 28px + env(safe-area-
 .glitch::before{color:#ff2d6f;clip-path:inset(0 0 100% 0);animation:g1 3.1s infinite steps(1)}
 .glitch::after{color:#22d3ee;clip-path:inset(100% 0 0 0);animation:g2 2.6s infinite steps(1)}
 
-/* ---- Üretilen avatar (site.js, img[data-gen] yerine koyar) ---- */
-.avatar svg.gen{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;border:3px solid #0b1226;background:#0f172a;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
-.avatar:hover svg.gen{transform:scale(.95)}
-.avatar:active svg.gen{transform:scale(.9)}
-.gen .rings{transform-origin:100px 100px;animation:spin 90s linear infinite}
-.gen stop,.gen .r{transition:stop-color 2.4s ease,stroke 2.4s ease}
-html.lite .gen .rings{animation:none}
-
-/* ---- "Şu an" satırı (metin site.js'te, NOW) ---- */
-.now{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;margin-top:16px;font-size:.76rem;font-weight:500;letter-spacing:.3px;color:var(--tx2);text-align:center}
-.now::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--o3);box-shadow:0 0 8px var(--o3);animation:pulse 2.8s ease-in-out infinite;transition:background-color 2.4s}
-.now i{font-style:normal;color:var(--tx3)}
+/* ---- Profil görseli (ana sayfa ve ben son ekranı ortak) ---- */
+.avatar{position:relative;display:block;width:100px;height:100px;margin-bottom:14px;padding:0;border-radius:50%;flex-shrink:0;-webkit-user-select:none;user-select:none}
+.avatar::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:1;background:conic-gradient(from 0deg,var(--spectrum),#ff8a8a);opacity:.9;animation:spin 14s linear infinite}
+.avatar::after{content:'';position:absolute;inset:-14px;border-radius:50%;z-index:0;background:conic-gradient(from 0deg,var(--spectrum),#ff8a8a);filter:blur(18px);opacity:.28;animation:spin 14s linear infinite}
+.avatar img{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--disk);background:var(--disk);filter:hue-rotate(var(--hue,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.2),filter 1.2s ease}
+.avatar:hover img{transform:scale(.96)}
+.avatar:active img{transform:scale(.92)}
+.dot{position:absolute;z-index:3;right:4px;bottom:4px;width:18px;height:18px;border-radius:50%;background:var(--disk);display:grid;place-items:center;box-shadow:0 0 10px rgba(0,0,0,.35)}
+.dot span{width:9px;height:9px;border-radius:50%;background:#8be3b0;animation:pulse 2.4s ease-in-out infinite}
+html.lite .avatar::after{display:none}
+@media (max-width:480px){.avatar{width:90px;height:90px;margin-bottom:12px}}
+@media (max-height:670px){.avatar{width:76px;height:76px;margin-bottom:8px}}
 
 /* ---- Bildirim (toast) ---- */
-.toast{position:fixed;z-index:50;left:50%;top:calc(16px + env(safe-area-inset-top));width:max-content;max-width:min(92vw,420px);padding:11px 18px;border-radius:16px;background:rgba(11,18,38,.94);border:1px solid rgba(56,189,248,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 18px rgba(56,189,248,.16);font-size:.78rem;font-weight:500;line-height:1.5;text-align:center;white-space:pre-line;opacity:0;pointer-events:none;transform:translate(-50%,-14px);transition:opacity .3s,transform .3s}
+.toast{position:fixed;z-index:50;left:50%;top:calc(16px + env(safe-area-inset-top));width:max-content;max-width:min(92vw,420px);padding:11px 18px;border-radius:16px;background:var(--surf);border:1px solid var(--hl-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:.78rem;font-weight:500;line-height:1.5;text-align:center;white-space:pre-line;opacity:0;pointer-events:none;transform:translate(-50%,-14px);transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---- Çerez / istatistik izni bandı ---- */
-.cc{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:16px;border-radius:20px;background:rgba(11,18,38,.95);border:1px solid var(--bd);border-top-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1),visibility 0s linear .45s}
+.cc{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:16px;border-radius:20px;background:var(--surf);border:1px solid var(--bd);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1),visibility 0s linear .45s}
 .cc.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .cc-title{font-size:.9rem;font-weight:700;margin-bottom:6px}
-.cc p{font-size:.8rem;line-height:1.55;color:#cbd5e1}
+.cc p{font-size:.8rem;line-height:1.55;color:var(--tx2)}
 .cc a{color:var(--ac);text-underline-offset:3px}
 .cc-actions{display:flex;gap:10px;margin-top:14px}
 .cc-btn{flex:1;min-height:46px;padding:0 14px;border-radius:13px;border:1px solid var(--bd);background:var(--bt);font-size:.88rem;font-weight:600;transition:background .2s,border-color .2s}
-.cc-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(56,189,248,.45)}
+.cc-btn:hover{background:var(--hover);border-color:var(--hl-line)}
 .cc-btn[aria-pressed="true"]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
 
 /* ---- Hafif mod: zayıf cihazlarda ağır efektleri kapatır (site.js ekler) ---- */
 html.lite .bg::before,html.lite .orb{animation:none}
 html.lite .orb{filter:blur(48px);-webkit-filter:blur(48px)}
-html.lite #net,html.lite .scan,html.lite .glow,html.lite .void{display:none}
+html.lite #net,html.lite .void{display:none}
+html.lite .bg{transform:none;transition:none}
 html.lite .card,html.lite .cc,html.lite .btn,html.lite .soc,html.lite .back,html.lite .toast{-webkit-backdrop-filter:none;backdrop-filter:none}
-html.lite .card{background:rgba(11,18,38,.88)}
+html.lite .card{background:var(--surf)}
 
-/* ---- Gündüz teması: cihaz açık temadaysa soluk, kâğıt hissi ---- */
-@media (prefers-color-scheme:light){
-  :root{
-    --bg:#f2efe8;
-    --tx:#0f172a; --tx2:#3d4859; --tx3:#4f5b6c; --ac:#075985;
-    --bd:rgba(15,23,42,.13); --bt:rgba(255,255,255,.5);
-    --card:rgba(250,248,243,.7);
-    color-scheme:light;
-  }
-  .bg::before{background:linear-gradient(135deg,#f4f1ea 0%,#ece8e0 32%,#f3efe7 62%,#e8e6ee 100%)}
-  .orb{opacity:.26}
-  .o3{opacity:.16}
-  #net{opacity:.4}
-  .grid{background-image:linear-gradient(to right,rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,23,42,.045) 1px,transparent 1px)}
-  .scan{background:repeating-linear-gradient(rgba(15,23,42,.022) 0 1px,transparent 1px 3px)}
-  .glow{background:radial-gradient(circle,rgba(14,165,233,.1),transparent 65%)}
-  .frag{color:rgba(51,65,85,.34)}
-  .card{border-color:rgba(15,23,42,.1);border-top-color:rgba(255,255,255,.95);box-shadow:0 25px 50px -20px rgba(15,23,42,.25),inset 0 1px 0 rgba(255,255,255,.9)}
-  .card::after{background:radial-gradient(340px circle at var(--mx) var(--my),rgba(14,165,233,.09),transparent 68%)}
-  .toast,.cc{background:rgba(250,248,243,.97);box-shadow:0 14px 34px rgba(15,23,42,.18)}
-  .cc p{color:#334155}
-  .cc-btn:hover,.back:hover{background:rgba(255,255,255,.85)}
-  html.lite .card{background:rgba(250,248,243,.94)}
-  /* Kart bileşenleri (ana sayfa ve ben son ekranı) */
-  /* sayfa içi stillerden sonra gelmediği için "html" ile önceliklendirildi */
-  html .name{text-shadow:none}
-  html .btn{box-shadow:0 4px 15px rgba(15,23,42,.06)}
-  html .btn:hover{background-color:rgba(255,255,255,.85);box-shadow:0 0 18px rgba(14,165,233,.15)}
-  html .btn:hover .ic{color:var(--ac)}
-  html .soc:hover{color:var(--ac);background-color:rgba(255,255,255,.85)}
-  html .k.hot{text-shadow:none}
+/* ---- Gündüz teması: beyaz, sade, gökkuşağı vurgular ----
+   html[data-theme] her sayfanın <head>'indeki küçük betikle ilk boyamadan önce konur:
+   kayıtlı seçim (btylmz.theme) yoksa cihaz teması. JS kapalıysa gece teması. */
+html[data-theme="light"]{
+  --bg:#fbfbfd;
+  --o4:#ffd9a0;
+  --tx:#0a0a0f; --tx2:#4b4f5c; --tx3:#585d6b; --ac:#4f46e5;
+  --bd:rgba(10,10,20,.08); --bt:rgba(255,255,255,.7);
+  --card:rgba(255,255,255,.7); --surf:rgba(255,255,255,.97); --disk:#ffffff;
+  --hover:rgba(255,255,255,.95); --scrim:rgba(10,10,20,.22); --quote:#33363f;
+  --hl-soft:rgba(99,102,241,.07); --hl-line:rgba(99,102,241,.28); --hl-glow:rgba(99,102,241,.14);
+  --shadow:0 30px 60px -24px rgba(30,30,60,.18),0 2px 6px rgba(30,30,60,.04);
+  --orb-a:.5; --net-a:.22;
+  color-scheme:light;
 }
+html[data-theme="light"] .frag{color:rgba(88,93,107,.55)}
+html[data-theme="light"] .card::before{opacity:1}
+/* (html[data-theme] seçicisi sayfa içi stillerden daha öncelikli) */
+html[data-theme="light"] .name,html[data-theme="light"] .line,html[data-theme="light"] .rw{text-shadow:none}
+html[data-theme="light"] .btn{box-shadow:0 1px 2px rgba(30,30,60,.04)}
+html[data-theme="light"] .btn:hover{box-shadow:0 0 18px var(--hl-glow)}
+html[data-theme="light"] .btn:hover .ic{color:var(--ac)}
+html[data-theme="light"] .soc:hover{color:var(--ac)}
+html[data-theme="light"] .k.hot{text-shadow:none}
+
+/* ---- Tema düğmesi (site.js ekler) ---- */
+.theme-btn{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--bt);border:1px solid var(--bd);color:var(--tx2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .25s,border-color .25s,transform .4s cubic-bezier(.16,1,.3,1)}
+.theme-btn:hover{color:var(--tx);border-color:var(--hl-line)}
+.theme-btn:active{transform:scale(.9) rotate(-20deg)}
+.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Ben sayfasında "geç →" görünürken onun soluna kayar */
+html:has(#skip:not([hidden])) .theme-btn{right:calc(12px + env(safe-area-inset-right) + var(--skip-w,84px) + 8px)}
+html.lite .theme-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ---- Sayfalar arası geçiş (destekleyen tarayıcılarda) ---- */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
@@ -156,5 +175,6 @@ html.lite .card{background:rgba(11,18,38,.88)}
 /* ---- Hareketi azalt ---- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .glow,#net,.void{display:none}
+  #net,.void{display:none}
+  .bg{transform:none!important}
 }
