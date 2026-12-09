@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/base.css?v=3">
 <title>404 | btylmz</title>
 <meta name="robots" content="noindex">
 <style>
@@ -25,13 +25,14 @@
 </head>
 <body>
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<canvas id="net" aria-hidden="true"></canvas>
 <div class="stage"><main class="card">
   <p class="e glitch rv" id="e" data-text="404" style="--i:0" aria-label="404">404</p>
   <p class="p rv" id="p" style="--i:1" aria-hidden="true"></p>
   <p class="t rv" id="t" style="--i:2" aria-label="Aradığın sayfa burada yok.">burada bir sayfa yok.</p>
   <a class="go rv" style="--i:3" href="/">Ana sayfaya dön</a>
 </main></div>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 <script>
 (function(){
 'use strict';
@@ -87,6 +88,90 @@ async function morph(to){
     await wait(9000+Math.random()*5000);
   }
 })();
+})();
+</script>
+<script>
+/* Gökyüzü: yıldızlar ara sıra yavaşça toplanıp "yok" yazar, sonra dağılır.
+   Yazı kartın üstündeki ya da altındaki boşluğa, yer yoksa kartın arkasına çizilir. */
+(function(){
+'use strict';
+var cv=document.getElementById('net'), c=cv&&cv.getContext('2d');
+if(!c) return;
+var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=0,H=0,stars=[],targets=[],phase='drift',t0=0;
+var TINT=['#ffffff','#ffffff','#ffffff','#dbe7ff','#ffe9d6','#e9dcff','#d6fff0'];
+function isDark(){return root.getAttribute('data-theme')!=='light'}
+function isLite(){return root.classList.contains('lite')}
+function size(){
+  var dpr=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.round(Math.min(260,W*H/(W<600?1800:3000)));
+  stars=[];
+  for(var i=0;i<n;i++){var big=Math.random()<.08;var x=Math.random()*W,y=Math.random()*H;
+    stars.push({x:x,y:y,hx:x,hy:y,sx:x,sy:y,tx:null,ty:null,r:big?1.2+Math.random()*.8:.5+Math.random()*.8,a:big?.95:.4+Math.random()*.5,
+      s:.4+Math.random()*1.5,p:Math.random()*6.283,d:Math.random(),c:TINT[Math.floor(Math.random()*TINT.length)],big:big});}
+  targets=sample();
+}
+/* "yok" kelimesini görünmez bir canvas'a yazıp üzerinden noktalar seç */
+function sample(){
+  var card=document.querySelector('.card'), r=card?card.getBoundingClientRect():{top:H/2,bottom:H/2};
+  var above=r.top, below=H-r.bottom, band;
+  if(above>=below&&above>110) band=[0,above]; else if(below>110) band=[r.bottom,H]; else band=[0,H];
+  var bh=band[1]-band[0], fs=Math.min(W*.36,bh*.7,220);
+  var o=document.createElement('canvas'); o.width=W; o.height=H; var x=o.getContext('2d');
+  x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle';
+  x.font='800 '+fs+'px "Plus Jakarta Sans",system-ui,sans-serif';
+  x.fillText('yok',W/2,band[0]+bh/2+fs*.04);
+  var d=x.getImageData(0,0,W,H).data, pts=[], step=Math.max(4,Math.round(fs/20));
+  for(var yy=0;yy<H;yy+=step) for(var xx=0;xx<W;xx+=step) if(d[(yy*W+xx)*4+3]>128) pts.push([xx+(Math.random()-.5)*step*.6,yy+(Math.random()-.5)*step*.6]);
+  for(var i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pts[i];pts[i]=pts[j];pts[j]=t;}
+  return pts.slice(0,Math.min(pts.length,Math.floor(stars.length*.85)));
+}
+function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+function go(next,now){phase=next;t0=now;
+  if(next==='gather'){ // rastgele yıldızlara harf noktaları ver
+    stars.forEach(function(s){s.tx=null;s.sx=s.x;s.sy=s.y});
+    var pool=stars.slice().sort(function(){return Math.random()-.5});
+    targets.forEach(function(p,i){pool[i].tx=p[0];pool[i].ty=p[1]});
+  } else if(next==='scatter'){
+    stars.forEach(function(s){s.sx=s.x;s.sy=s.y;if(s.tx!==null){s.hx=Math.random()*W;s.hy=Math.random()*H}});
+  }
+}
+/* zamanlama (ms): bekle → topla → tut → dağıt */
+var T={drift:7000,gather:5200,hold:3400,scatter:4200};
+function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden||isLite()) return;
+  if(!t0) t0=now;
+  var el=now-t0;
+  if(el>T[phase]) go({drift:'gather',gather:'hold',hold:'scatter',scatter:'drift'}[phase],now), el=0;
+  draw(now,el/T[phase]);
+}
+function draw(now,k){
+  c.clearRect(0,0,W,H);
+  var time=now/1000, dark=isDark();
+  for(var i=0;i<stars.length;i++){
+    var s=stars[i];
+    if(s.tx!==null){
+      // her yıldız biraz farklı zamanda yola çıkar: teker teker gelir
+      var kk=Math.max(0,Math.min(1,(k-s.d*.45)/.55)), e=ease(kk);
+      if(phase==='gather'){s.x=s.sx+(s.tx-s.sx)*e;s.y=s.sy+(s.ty-s.sy)*e}
+      else if(phase==='hold'){s.x=s.tx;s.y=s.ty}
+      else if(phase==='scatter'){s.x=s.sx+(s.hx-s.sx)*e;s.y=s.sy+(s.hy-s.sy)*e;if(k>=1)s.tx=null}
+    }
+    var tw=.6+.4*Math.sin(time*s.s+s.p), a=s.a*tw;
+    if(s.tx!==null&&phase==='hold') a=Math.min(1,a+.25);
+    c.globalAlpha=dark?a:a*.5;
+    c.fillStyle=dark?s.c:'#6366f1';
+    c.beginPath();c.arc(s.x,s.y,s.r,0,6.283);c.fill();
+    if(s.big&&dark){var L=s.r*5;c.globalAlpha=a*.45;c.strokeStyle=s.c;c.lineWidth=.6;c.beginPath();c.moveTo(s.x-L,s.y);c.lineTo(s.x+L,s.y);c.moveTo(s.x,s.y-L);c.lineTo(s.x,s.y+L);c.stroke()}
+  }
+  c.globalAlpha=1;
+}
+var ready=function(){size(); if(reduce){draw(0,0)} else requestAnimationFrame(frame)};
+(document.fonts&&document.fonts.load?document.fonts.load('800 100px "Plus Jakarta Sans"').catch(function(){}):Promise.resolve()).then(function(){setTimeout(ready,300)});
+addEventListener('resize',function(){size();phase='drift';t0=0;if(reduce)draw(0,0)},{passive:true});
+addEventListener('btylmz:theme',function(){if(reduce)draw(0,0)});
 })();
 </script>
 </body>

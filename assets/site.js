@@ -215,8 +215,11 @@ function setTheme(t, animate) {
     paintThemeBtn();
     window.dispatchEvent(new CustomEvent('btylmz:theme', { detail: t }));
   };
-  if (animate && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
-  else apply();
+  if (animate && document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // geçiş iptal olursa (sekme gizlendi vb.) konsola hata düşmesin
+    const vt = document.startViewTransition(apply);
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach(pr => pr && pr.catch(() => {}));
+  } else apply();
 }
 
 function buildThemeBtn() {
@@ -243,6 +246,97 @@ lightMQ.addEventListener && lightMQ.addEventListener('change', e => {
   const saved = store.get(THEME_KEY);
   if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'light' : 'dark', true);
 });
+
+/* ==========================================================================
+   Kartın arka yüzü: avatara uzun basınca (≈0,55 sn) kart döner, arkada kısa bir cümle.
+   Arka yüze dokununca, Esc'ye basınca ya da 9 sn sonra geri döner.
+   Avatar sonradan da oluşabileceği için (ben son ekranı) olaylar belgeye bağlı.
+   ========================================================================== */
+const BACK_LINES = [
+  'ön yüz bir isim taşır. arka yüz, ismin unuttuklarını.',
+  'buraya bakmak için durman gerekti.',
+  'ters dönen kart mıydı, sen mi?',
+  'arkası boş değil. yalnızca sessiz.',
+  'her yüzün bir arkası var. bu, onun arkası.',
+  'burada yazan, ön yüzün susturduğu.',
+  'bir şeyi çevirmek, ona ilk kez bakmaktır.'
+];
+let pressT = 0, pressed = false, swallowClick = false, backT = 0, lastLine = -1, flipping = false;
+const reduceFlip = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function flipCard(card, toBack) {
+  if (flipping) return;
+  flipping = true;
+  clearTimeout(backT);
+  const swap = () => {
+    if (toBack) {
+      let face = card.querySelector('.back-face');
+      if (!face) {
+        face = document.createElement('button');
+        face.type = 'button';
+        face.className = 'back-face';
+        face.addEventListener('click', () => flipCard(card, false));
+        card.appendChild(face);
+      }
+      let i; do { i = Math.floor(Math.random() * BACK_LINES.length); } while (i === lastLine && BACK_LINES.length > 1);
+      lastLine = i;
+      face.innerHTML = '<q></q><small>dokun: geri çevir</small>';
+      face.querySelector('q').textContent = BACK_LINES[i];
+      face.setAttribute('aria-label', BACK_LINES[i] + ' Kartı geri çevir');
+      card.classList.add('flipped');
+      face.focus({ preventScroll: true });
+      backT = setTimeout(() => flipCard(card, false), 9000);
+    } else {
+      card.classList.remove('flipped');
+      const av = card.querySelector('#avatar');
+      if (av && document.activeElement && document.activeElement.classList.contains('back-face')) av.focus({ preventScroll: true });
+    }
+  };
+  if (reduceFlip()) { swap(); flipping = false; return; }
+  card.classList.add('flipping', 'flip-out');
+  setTimeout(() => {
+    swap();
+    // diğer yandan gelir
+    card.classList.remove('flipping');
+    card.style.rotate = 'y -90deg';
+    card.classList.remove('flip-out');
+    void card.offsetWidth;
+    card.classList.add('flip-in');
+    card.style.rotate = '';
+    setTimeout(() => { card.classList.remove('flip-in'); flipping = false; }, 520);
+  }, 280);
+}
+
+document.addEventListener('pointerdown', e => {
+  const av = e.target.closest && e.target.closest('#avatar');
+  if (!av || e.button > 0) return;
+  const card = av.closest('.card');
+  if (!card || card.classList.contains('flipped')) return;
+  pressed = { x: e.clientX, y: e.clientY };
+  clearTimeout(pressT);
+  pressT = setTimeout(() => {
+    if (!pressed) return;
+    swallowClick = true;
+    if (window.buzz) window.buzz([10, 40, 18]);
+    window.track('card_flip');
+    flipCard(card, true);
+  }, 550);
+});
+const unpress = () => { pressed = false; clearTimeout(pressT); };
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, unpress, true));
+// parmak kayarsa uzun basış sayılmaz
+document.addEventListener('pointermove', e => { if (pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 12) unpress(); }, { passive: true });
+// Uzun basıştan sonra gelen tıklama kimliği değiştirmesin
+document.addEventListener('click', e => {
+  if (swallowClick && e.target.closest && e.target.closest('#avatar')) { e.stopPropagation(); e.preventDefault(); }
+  swallowClick = false;
+}, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#avatar')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const card = document.querySelector('.card.flipped');
+  if (card) { e.stopPropagation(); flipCard(card, false); }
+}, true);
 
 /* ==========================================================================
    Konsola bakana
