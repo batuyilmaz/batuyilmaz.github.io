@@ -32,8 +32,7 @@
 
 <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/pjs-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/is-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css?v=3">
+<link rel="stylesheet" href="assets/base.css?v=4">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Batu Yılmaz","alternateName":"btylmz","url":"https://btylmz.com/","sameAs":["https://www.youtube.com/@btylmz","https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8"]}</script>
 <noscript><style>.nefs-btn{display:none}.nefs-panel{grid-template-rows:1fr;visibility:visible}</style></noscript>
@@ -43,7 +42,7 @@
 svg.i{display:block;width:1em;height:1em;fill:currentColor}
 
 /* ---- Profil (görsel stilleri base.css'te) ---- */
-.name{position:relative;display:inline-flex;justify-content:center;white-space:nowrap;min-height:1.15em;margin-bottom:2px;cursor:pointer;-webkit-user-select:none;user-select:none;font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-size:clamp(2.15rem,8.4vw,2.6rem);font-weight:400;line-height:1.1;letter-spacing:.2px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.name{position:relative;display:inline-flex;justify-content:center;white-space:nowrap;min-height:1.3em;margin-bottom:4px;cursor:pointer;-webkit-user-select:none;user-select:none;font-size:clamp(1.45rem,5.5vw,1.75rem);font-weight:800;letter-spacing:-.4px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 .k{display:inline-block;will-change:transform;transition:color .2s,text-shadow .2s}
 .k.hot{color:var(--ac);text-shadow:0 0 16px var(--hl-glow)}
 .bio{min-height:1.4em;margin-bottom:22px;text-align:center;font-size:.88rem;font-weight:500;letter-spacing:.35px;color:var(--tx2)}
@@ -135,7 +134,7 @@ html.consent-open .zeno{display:none}
 @media (prefers-reduced-motion:reduce){.nefs.open .w{animation:none}}
 
 </style>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
 <!-- Simgeler: site için çizilmiş ince çizgili SVG'ler (24×24, stroke 1.7). Harici kütüphane yok. -->
@@ -143,7 +142,6 @@ html.consent-open .zeno{display:none}
 
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
 <canvas id="net" aria-hidden="true"></canvas>
-<div class="void" id="void" aria-hidden="true"></div>
 
 <div class="stage" id="stage">
   <main class="card" id="card">
@@ -502,27 +500,6 @@ if (reduce) {
       await wait(320);
     }
   })();
-}
-
-/* ---- Ölü diller ve kavram fısıltıları ---- */
-const FRAGS = [
-  '𐰇𐰔 • öz (cevher)', 'نَفْس • nefs (soluk)', 'فَنَاء • fenâ (hiçlik)', 'مَنْ عَرَفَ نَفْسَهُ • kendini bilen',
-  '𐱅𐰃𐰤 • tin (ruh)', 'memento mori', 'الْمَوْجُود • el-mevcûd', 'gnothi seauton',
-  'أَنَا • enâniyet (ego)', 'hiç • 0x00'
-];
-if (!reduce) {
-  const wrap = $('void');
-  let k = 0;
-  setInterval(() => {
-    if (document.hidden || isLite()) return;
-    const f = document.createElement('div');
-    f.className = 'frag';
-    f.textContent = FRAGS[k++ % FRAGS.length];
-    f.style[Math.random() > .5 ? 'left' : 'right'] = (4 + Math.random() * 10) + 'vw';
-    f.style.top = (15 + Math.random() * 70) + 'vh';
-    f.addEventListener('animationend', () => f.remove());
-    wrap.appendChild(f);
-  }, 4200);
 }
 
 /* ---- Gizli söz ---- */
