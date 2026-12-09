@@ -31,8 +31,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/pjs-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/is-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css?v=3">
+<link rel="stylesheet" href="/assets/base.css?v=4">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://btylmz.com/ben","mainEntity":{"@type":"Person","name":"Batu Yılmaz","alternateName":"btylmz","url":"https://btylmz.com/"}}</script>
 <noscript><style>.skip,.hint{display:none!important}</style></noscript>
@@ -77,7 +76,7 @@
 /* ---- Son ekran: ana sayfadaki kartın aynısı ---- */
 svg.i{display:block;width:1em;height:1em;fill:currentColor}
 .ben.stage.done{justify-content:flex-start;gap:0;padding:calc(64px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
-.name{position:relative;display:inline-flex;justify-content:center;white-space:nowrap;min-height:1.15em;margin-bottom:2px;cursor:pointer;-webkit-user-select:none;user-select:none;font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-size:clamp(2.15rem,8.4vw,2.6rem);font-weight:400;line-height:1.1;letter-spacing:.2px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.name{position:relative;display:inline-flex;justify-content:center;white-space:nowrap;min-height:1.3em;margin-bottom:4px;cursor:pointer;-webkit-user-select:none;user-select:none;font-size:clamp(1.45rem,5.5vw,1.75rem);font-weight:800;letter-spacing:-.4px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 .bio{min-height:1.4em;margin-bottom:22px;text-align:center;font-size:.88rem;font-weight:500;letter-spacing:.35px;color:var(--tx2)}
 .bio::after{content:'';display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:var(--ac);animation:blink 1s steps(1) infinite}
 .links{width:100%;display:flex;flex-direction:column;gap:12px}
@@ -157,14 +156,13 @@ html[data-theme="light"] .line,html[data-theme="light"] .rw{text-shadow:none}
 html[data-theme="light"] .line.err{color:#b91c1c;text-shadow:0 0 18px rgba(239,68,68,.22)}
 html[data-theme="light"] .bar{background:rgba(15,23,42,.08)}
 </style>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </head>
 <body>
 <!-- Simgeler: site için çizilmiş ince çizgili SVG'ler (24×24, stroke 1.7). Harici kütüphane yok. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.2 9.4V19.5h4.3v-5h3v5h4.3V9.4"/></g></symbol><symbol id="i-arrow-rotate-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.8v4.7h4.7"/><path d="M5 9.5a7.6 7.6 0 1 1-.4 4.6"/></g></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></g></symbol><symbol id="i-share-nodes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.5-2.6z"/></g></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M7.3 9.6c3.2-.9 6.8-.6 9.6.9M7.9 12.6c2.6-.7 5.4-.4 7.6.8M8.5 15.5c1.9-.5 3.9-.3 5.6.6"/></g></symbol></svg>
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
 <canvas id="net" aria-hidden="true"></canvas>
-<div class="void" id="void" aria-hidden="true"></div>
 
 <a class="back" href="/">← geri</a>
 <button type="button" class="skip" id="skip" aria-label="Animasyonu geç" hidden>geç →</button>
@@ -192,7 +190,7 @@ html[data-theme="light"] .bar{background:rgba(15,23,42,.08)}
 'use strict';
 
 const $ = id => document.getElementById(id);
-const stage = $('stage'), hint = $('hint'), skipBtn = $('skip'), voidEl = $('void');
+const stage = $('stage'), hint = $('hint'), skipBtn = $('skip');
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T0 = performance.now();
@@ -354,26 +352,6 @@ const sky = (() => {
   };
 })();
 sky.start();
-
-/* ---- Ölü diller ve kavram fısıltıları (arka planda) ---- */
-const FRAGS = [
-  '𐰇𐰔 • öz (cevher)', 'نَفْس • nefs (soluk)', 'فَنَاء • fenâ (hiçlik)', 'مَنْ عَرَفَ نَفْسَهُ • kendini bilen',
-  '𐱅𐰃𐰤 • tin (ruh)', 'memento mori', 'الْمَوْجُود • el-mevcûd', 'gnothi seauton',
-  'أَنَا • enâniyet (ego)', 'hiç • 0x00'
-];
-function startFragments() {
-  if (reduce) return;
-  let k = 0;
-  const iv = setInterval(() => {
-    if (document.hidden || isLite()) return;
-    const f = mk('div', 'frag', FRAGS[k++ % FRAGS.length]);
-    f.style[Math.random() > .5 ? 'left' : 'right'] = (4 + Math.random() * 10) + 'vw';
-    f.style.top = (15 + Math.random() * 70) + 'vh';
-    f.addEventListener('animationend', () => f.remove());
-    voidEl.appendChild(f);
-  }, 3800);
-  onClean(() => clearInterval(iv));
-}
 
 /* ==========================================================================
    Sahneler
@@ -685,7 +663,6 @@ function showFinal(via) {
   markSeen();
   hint.classList.remove('show');
   skipBtn.hidden = true;
-  voidEl.textContent = '';
   stage.removeAttribute('aria-hidden');
   stage.classList.add('done');
   setTitle('ben | btylmz');
@@ -823,7 +800,6 @@ function showFinal(via) {
 
   stage.innerHTML = '';
   skipBtn.hidden = false;
-  startFragments();
   let via = 'complete';
   const list = seen ? [['kisa', sceneShort]] : FULL;
   if (seen) via = 'short';
