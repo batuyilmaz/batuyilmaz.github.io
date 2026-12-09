@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ben | btylmz</title>
 <meta name="description" content="btylmz kimdir? Cevap, kısa ve biraz tuhaf bir animasyonun içinde.">
-<meta name="theme-color" content="#090f24">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090f24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://btylmz.com/ben">
 
 <meta property="og:type" content="profile">
@@ -15,14 +16,14 @@
 <meta property="og:url" content="https://btylmz.com/ben">
 <meta property="og:title" content="ben | btylmz">
 <meta property="og:description" content="btylmz kimdir? Cevap, kısa ve biraz tuhaf bir animasyonun içinde.">
-<meta property="og:image" content="https://btylmz.com/assets/og.png">
+<meta property="og:image" content="https://btylmz.com/assets/og-ben.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Batu Yılmaz — btylmz.com">
+<meta property="og:image:alt" content="ben? — btylmz.com/ben">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ben | btylmz">
 <meta name="twitter:description" content="btylmz kimdir? Cevap, kısa ve biraz tuhaf bir animasyonun içinde.">
-<meta name="twitter:image" content="https://btylmz.com/assets/og.png">
+<meta name="twitter:image" content="https://btylmz.com/assets/og-ben.jpg">
 
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -159,6 +160,13 @@ html.consent-open .hint{display:none}
 @keyframes jit{0%{transform:translate(2px,0)}50%{transform:translate(-3px,1px)}100%{transform:translate(1px,-1px)}}
 @keyframes up{0%{opacity:0;transform:translateY(40px) rotate(var(--r));filter:blur(6px)}20%{opacity:.9;filter:none}80%{opacity:.7}100%{opacity:0;transform:translateY(-120px) rotate(var(--r));filter:blur(6px)}}
 @keyframes fin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+
+/* ---- Gündüz teması (ortak kısmı base.css'te) ---- */
+@media (prefers-color-scheme:light){
+  .line,.rw{text-shadow:none}
+  .line.err{color:#b91c1c;text-shadow:0 0 18px rgba(239,68,68,.22)}
+  .bar{background:rgba(15,23,42,.08)}
+}
 </style>
 <script src="/assets/site.js" defer></script>
 </head>
@@ -334,7 +342,11 @@ function startFragments() {
 /* 1 — giriş */
 async function intro() {
   setTitle('ben');
-  await wait(1100);
+  // İlk an boş kalmasın: tek bir yanıp sönen imleç, sonra söz başlar
+  const caret = line('');
+  caret.classList.add('typing');
+  await wait(1400);
+  caret.remove();
   await say('merhaba.', { hold: 900, mode: 'erase' });
   await say('hayır, böyle başlamamalıydım.', { hold: 1100, mode: 'erase' });
   await say('buraya “ben kimim” diye geldin.', { hold: 1500 });
@@ -639,7 +651,7 @@ function showFinal(via) {
   stage.innerHTML =
     '<div class="card" id="card">' +
       '<button type="button" class="avatar rv" id="avatar" style="--i:0" aria-label="Kimliği değiştir" title="Ben, benim." data-track="ben_identity">' +
-        '<img src="/assets/avatar.svg" width="200" height="200" alt="" decoding="async"><span class="dot" aria-hidden="true"><span></span></span></button>' +
+        '<img src="/assets/avatar.svg" width="200" height="200" alt="" decoding="async" data-gen><span class="dot" aria-hidden="true"><span></span></span></button>' +
       '<p class="name glitch rv" id="name" style="--i:1" data-text="Batu Yılmaz">Batu Yılmaz</p>' +
       '<p class="bio rv" id="bio" style="--i:2" aria-hidden="true">btylmz.</p>' +
       '<nav class="links" aria-label="Bağlantılar">' +
@@ -651,14 +663,18 @@ function showFinal(via) {
         '<a class="soc sp" href="https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8" target="_blank" rel="noopener noreferrer" aria-label="Spotify (yeni sekmede açılır)" data-mood="#10b981,#0ea5e9,#22c55e" data-track="outbound_click" data-label="spotify">' + svg('spotify') + '</a>' +
         '<button type="button" class="soc" id="share" aria-label="Sayfayı paylaş" title="Paylaş">' + svg('share-nodes') + '</button>' +
       '</div>' +
-      '<div class="foot rv" style="--i:6">' +
+      '<p class="now rv" style="--i:6" data-now hidden><span><i>şu an:</i> <span data-now-text></span></span></p>' +
+      '<div class="foot rv" style="--i:7">' +
         '<button type="button" class="timer" id="timer" title="Dokun: değiştir"><span id="timerLabel">ömründen eksilen:</span> <b id="timerVal">0 sn</b></button>' +
-        '<p class="legal">© <span id="year"></span> Tüm hakları saklıdır. · <a href="/gizlilik">Gizlilik</a> · <button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button></p>' +
+        '<p class="legal">© <span id="year"></span> btylmz · <a href="/gizlilik">Gizlilik</a> · <button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button></p>' +
       '</div>' +
     '</div>';
 
   const card = $('card'), nameEl = $('name'), bio = $('bio'), toastEl = $('toast');
   $('year').textContent = new Date().getFullYear();
+  /* Üretilen avatar ve "şu an" satırı (site.js henüz yüklenmediyse kendisi yapar) */
+  if (window.btAvatar) window.btAvatar(card);
+  if (window.btNow) window.btNow(card);
 
   /* Tekrar / paylaş */
   $('again').addEventListener('click', () => {

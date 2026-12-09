@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>btylmz</title>
 <meta name="description" content="Batu Yılmaz'ın kişisel sayfası.">
-<meta name="theme-color" content="#090f24">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090f24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://btylmz.com/">
 
 <meta property="og:type" content="website">
@@ -142,6 +143,18 @@ html.consent-open .zeno{display:none}
   .nefs{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.nefs.open .w{animation:none}}
+@media (max-height:670px){.now{margin-top:10px}}
+
+/* ---- Gündüz teması (ortak kısmı base.css'te) ---- */
+@media (prefers-color-scheme:light){
+  .nefs{border-top-color:rgba(15,23,42,.08)}
+  .nefs-text{color:#334155}
+  .nefs-btn:hover,.nefs.open .nefs-btn{background:rgba(7,89,133,.08)}
+  .copy:hover{background:rgba(7,89,133,.08);border-color:rgba(7,89,133,.25)}
+  .sheet{background:rgba(250,248,243,.98);box-shadow:0 -20px 60px rgba(15,23,42,.2)}
+  .sheet::backdrop{background:rgba(15,23,42,.28)}
+  .act:hover{background:rgba(255,255,255,.85)}
+}
 </style>
 <script src="assets/site.js" defer></script>
 </head>
@@ -159,9 +172,10 @@ html.consent-open .zeno{display:none}
 <div class="stage" id="stage">
   <main class="card" id="card">
 
-    <!-- Profil görseli: gerçek fotoğraf için assets/avatar.jpg yükle ve src'yi "assets/avatar.jpg" yap -->
+    <!-- Profil görseli: site.js data-gen olan img yerine güne/saate göre desen üretir.
+         Gerçek fotoğraf için assets/avatar.jpg yükle, src'yi "assets/avatar.jpg" yap ve data-gen'i sil. -->
     <button type="button" class="avatar rv" id="avatar" style="--i:0" aria-label="Kimliği değiştir" title="Ben, benim." data-track="identity_cycle">
-      <img src="assets/avatar.svg" width="200" height="200" alt="" decoding="async" fetchpriority="high">
+      <img src="assets/avatar.svg" width="200" height="200" alt="" decoding="async" fetchpriority="high" data-gen>
       <span class="dot" aria-hidden="true"><span></span></span>
     </button>
 
@@ -193,7 +207,9 @@ html.consent-open .zeno{display:none}
       <button type="button" class="soc" id="share" aria-label="Sayfayı paylaş" title="Paylaş"><svg class="i" aria-hidden="true"><use href="#i-share-nodes"/></svg></button>
     </div>
 
-    <section class="nefs rv" id="nefs" style="--i:6" aria-label="Söz">
+    <p class="now rv" style="--i:6" data-now hidden><span><i>şu an:</i> <span data-now-text></span></span></p>
+
+    <section class="nefs rv" id="nefs" style="--i:7" aria-label="Söz">
       <button type="button" class="nefs-btn" id="nefsBtn" aria-expanded="false" aria-controls="nefsPanel" aria-label="Sözü göster"><svg class="i" aria-hidden="true"><use href="#i-quote-left"/></svg></button>
       <div class="nefs-panel" id="nefsPanel">
         <div class="nefs-inner">
@@ -205,9 +221,9 @@ html.consent-open .zeno{display:none}
       </div>
     </section>
 
-    <div class="foot rv" style="--i:7">
+    <div class="foot rv" style="--i:8">
       <button type="button" class="timer" id="timer" title="Dokun: değiştir"><span id="timerLabel">ömründen eksilen:</span> <b id="timerVal">0 sn</b></button>
-      <p class="legal">© <span id="year">2026</span> Tüm hakları saklıdır. · <a href="/gizlilik">Gizlilik</a> · <button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button></p>
+      <p class="legal">© <span id="year">2026</span> btylmz · <a href="/gizlilik">Gizlilik</a> · <button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button></p>
     </div>
 
   </main>
