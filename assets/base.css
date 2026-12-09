@@ -41,7 +41,8 @@ a{color:inherit}
 .o3{width:min(250px,50vw);height:min(250px,50vw);background-color:var(--o3);top:42%;left:52%;opacity:.3;animation:m3 16s infinite alternate ease-in-out}
 #net{position:fixed;inset:0;z-index:1;width:100%;height:100%;opacity:.72;pointer-events:none}
 .grid{position:fixed;inset:0;z-index:2;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(circle,#000 45%,transparent 95%);mask-image:radial-gradient(circle,#000 45%,transparent 95%)}
-.scan{position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+/* Tarama çizgileri: ortası temiz, yalnızca kenarlara doğru belirir */
+.scan{position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(rgba(255,255,255,.016) 0 1px,transparent 1px 3px);-webkit-mask-image:radial-gradient(ellipse at center,transparent 38%,#000 92%);mask-image:radial-gradient(ellipse at center,transparent 38%,#000 92%)}
 .glow{position:fixed;z-index:4;left:0;top:0;width:380px;height:380px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(56,189,248,.15),transparent 65%);transform:translate3d(var(--gx,50vw),var(--gy,50vh),0) translate(-50%,-50%);transition:transform .3s ease-out}
 .void{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .frag{position:absolute;font-family:var(--font-frag);font-size:clamp(.72rem,2.5vw,.88rem);font-weight:500;letter-spacing:1.5px;white-space:nowrap;color:rgba(148,163,184,.22);opacity:0;animation:drift 9s ease-in-out forwards}
@@ -66,6 +67,19 @@ html.consent-open .stage{padding-bottom:calc(var(--cc-h) + 28px + env(safe-area-
 .glitch::before{color:#ff2d6f;clip-path:inset(0 0 100% 0);animation:g1 3.1s infinite steps(1)}
 .glitch::after{color:#22d3ee;clip-path:inset(100% 0 0 0);animation:g2 2.6s infinite steps(1)}
 
+/* ---- Üretilen avatar (site.js, img[data-gen] yerine koyar) ---- */
+.avatar svg.gen{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;border:3px solid #0b1226;background:#0f172a;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.avatar:hover svg.gen{transform:scale(.95)}
+.avatar:active svg.gen{transform:scale(.9)}
+.gen .rings{transform-origin:100px 100px;animation:spin 90s linear infinite}
+.gen stop,.gen .r{transition:stop-color 2.4s ease,stroke 2.4s ease}
+html.lite .gen .rings{animation:none}
+
+/* ---- "Şu an" satırı (metin site.js'te, NOW) ---- */
+.now{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;margin-top:16px;font-size:.76rem;font-weight:500;letter-spacing:.3px;color:var(--tx2);text-align:center}
+.now::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--o3);box-shadow:0 0 8px var(--o3);animation:pulse 2.8s ease-in-out infinite;transition:background-color 2.4s}
+.now i{font-style:normal;color:var(--tx3)}
+
 /* ---- Bildirim (toast) ---- */
 .toast{position:fixed;z-index:50;left:50%;top:calc(16px + env(safe-area-inset-top));width:max-content;max-width:min(92vw,420px);padding:11px 18px;border-radius:16px;background:rgba(11,18,38,.94);border:1px solid rgba(56,189,248,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 18px rgba(56,189,248,.16);font-size:.78rem;font-weight:500;line-height:1.5;text-align:center;white-space:pre-line;opacity:0;pointer-events:none;transform:translate(-50%,-14px);transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -87,6 +101,39 @@ html.lite .orb{filter:blur(48px);-webkit-filter:blur(48px)}
 html.lite #net,html.lite .scan,html.lite .glow,html.lite .void{display:none}
 html.lite .card,html.lite .cc,html.lite .btn,html.lite .soc,html.lite .back,html.lite .toast{-webkit-backdrop-filter:none;backdrop-filter:none}
 html.lite .card{background:rgba(11,18,38,.88)}
+
+/* ---- Gündüz teması: cihaz açık temadaysa soluk, kâğıt hissi ---- */
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f2efe8;
+    --tx:#0f172a; --tx2:#3d4859; --tx3:#4f5b6c; --ac:#075985;
+    --bd:rgba(15,23,42,.13); --bt:rgba(255,255,255,.5);
+    --card:rgba(250,248,243,.7);
+    color-scheme:light;
+  }
+  .bg::before{background:linear-gradient(135deg,#f4f1ea 0%,#ece8e0 32%,#f3efe7 62%,#e8e6ee 100%)}
+  .orb{opacity:.26}
+  .o3{opacity:.16}
+  #net{opacity:.4}
+  .grid{background-image:linear-gradient(to right,rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,23,42,.045) 1px,transparent 1px)}
+  .scan{background:repeating-linear-gradient(rgba(15,23,42,.022) 0 1px,transparent 1px 3px)}
+  .glow{background:radial-gradient(circle,rgba(14,165,233,.1),transparent 65%)}
+  .frag{color:rgba(51,65,85,.34)}
+  .card{border-color:rgba(15,23,42,.1);border-top-color:rgba(255,255,255,.95);box-shadow:0 25px 50px -20px rgba(15,23,42,.25),inset 0 1px 0 rgba(255,255,255,.9)}
+  .card::after{background:radial-gradient(340px circle at var(--mx) var(--my),rgba(14,165,233,.09),transparent 68%)}
+  .toast,.cc{background:rgba(250,248,243,.97);box-shadow:0 14px 34px rgba(15,23,42,.18)}
+  .cc p{color:#334155}
+  .cc-btn:hover,.back:hover{background:rgba(255,255,255,.85)}
+  html.lite .card{background:rgba(250,248,243,.94)}
+  /* Kart bileşenleri (ana sayfa ve ben son ekranı) */
+  /* sayfa içi stillerden sonra gelmediği için "html" ile önceliklendirildi */
+  html .name{text-shadow:none}
+  html .btn{box-shadow:0 4px 15px rgba(15,23,42,.06)}
+  html .btn:hover{background-color:rgba(255,255,255,.85);box-shadow:0 0 18px rgba(14,165,233,.15)}
+  html .btn:hover .ic{color:var(--ac)}
+  html .soc:hover{color:var(--ac);background-color:rgba(255,255,255,.85)}
+  html .k.hot{text-shadow:none}
+}
 
 /* ---- Sayfalar arası geçiş (destekleyen tarayıcılarda) ---- */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
