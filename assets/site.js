@@ -185,34 +185,18 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
 }
 
 /* ==========================================================================
-   Gündüz / gece düğmesi. Seçim btylmz.theme'de tutulur; seçim yoksa cihaz temasını izler.
-   Tema değişince "btylmz:theme" olayı yayınlanır (ana sayfadaki yıldızlar dinler).
+   Gündüz / gece: profil yuvarlağına (güneş/ay) kısa dokunuş temayı değiştirir.
+   Seçim btylmz.theme'de tutulur; seçim yoksa cihaz temasını izler.
+   Tema değişince "btylmz:theme" olayı yayınlanır (arka plan canvas'ları dinler).
    ========================================================================== */
 const THEME_KEY = 'btylmz.theme';
 const lightMQ = matchMedia('(prefers-color-scheme: light)');
-const ICON = {
-  // güneş: gündüze geç
-  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
-  // ay: geceye geç
-  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>'
-};
 const curTheme = () => root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-let themeBtn = null;
-
-function paintThemeBtn() {
-  if (!themeBtn) return;
-  const light = curTheme() === 'light';
-  themeBtn.innerHTML = light ? ICON.moon : ICON.sun;
-  themeBtn.setAttribute('aria-label', light ? 'Gece temasına geç' : 'Gündüz temasına geç');
-  themeBtn.title = light ? 'Gece' : 'Gündüz';
-}
-
 function setTheme(t, animate) {
   const apply = () => {
     root.setAttribute('data-theme', t);
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', t === 'light' ? '#fbfbfd' : '#050507');
-    paintThemeBtn();
     window.dispatchEvent(new CustomEvent('btylmz:theme', { detail: t }));
   };
   if (animate && document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -222,24 +206,19 @@ function setTheme(t, animate) {
   } else apply();
 }
 
-function buildThemeBtn() {
-  themeBtn = document.createElement('button');
-  themeBtn.type = 'button';
-  themeBtn.className = 'theme-btn';
-  themeBtn.addEventListener('click', () => {
-    const t = curTheme() === 'light' ? 'dark' : 'light';
-    store.set(THEME_KEY, t);
-    setTheme(t, true);
-    window.track('theme_toggle', { theme: t });
-    if (window.buzz) window.buzz(8);
-  });
-  document.body.appendChild(themeBtn);
-  paintThemeBtn();
-  // Ben sayfasında "geç →" düğmesinin genişliği kadar sola kay
-  const skip = document.getElementById('skip');
-  if (skip) root.style.setProperty('--skip-w', (skip.offsetWidth || 84) + 'px');
+function toggleTheme() {
+  const t = curTheme() === 'light' ? 'dark' : 'light';
+  store.set(THEME_KEY, t);
+  setTheme(t, true);
+  window.track('theme_toggle', { theme: t });
+  if (window.buzz) window.buzz(8);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildThemeBtn); else buildThemeBtn();
+window.toggleTheme = toggleTheme;
+// Avatar sonradan da oluşabilir (ben son ekranı): olay belgeye bağlı.
+// Uzun basış (kartın arka yüzü) sonrası gelen tıklama aşağıdaki yakalama dinleyicisinde yutulur.
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('#avatar')) toggleTheme();
+});
 
 // Kullanıcı seçmediyse cihaz teması değişince uy
 lightMQ.addEventListener && lightMQ.addEventListener('change', e => {

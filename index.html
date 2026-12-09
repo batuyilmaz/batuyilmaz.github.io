@@ -32,7 +32,7 @@
 
 <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/pjs-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/base.css?v=5">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Batu Yılmaz","alternateName":"btylmz","url":"https://btylmz.com/","sameAs":["https://www.youtube.com/@btylmz","https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8"]}</script>
 <noscript><style>.nefs-btn{display:none}.nefs-panel{grid-template-rows:1fr;visibility:visible}</style></noscript>
@@ -134,7 +134,7 @@ html.consent-open .zeno{display:none}
 @media (prefers-reduced-motion:reduce){.nefs.open .w{animation:none}}
 
 </style>
-<script src="assets/site.js?v=4" defer></script>
+<script src="assets/site.js?v=5" defer></script>
 </head>
 <body>
 <!-- Simgeler: site için çizilmiş ince çizgili SVG'ler (24×24, stroke 1.7). Harici kütüphane yok. -->
@@ -146,9 +146,9 @@ html.consent-open .zeno{display:none}
 <div class="stage" id="stage">
   <main class="card" id="card">
 
-    <!-- Profil görseli: assets/avatar.webp (üretilmiş soyut görsel). Kimlik değişince renk tonu döner (--hue). -->
-    <button type="button" class="avatar rv" id="avatar" style="--i:0" aria-label="Kimliği değiştir" title="Ben, benim." data-track="identity_cycle">
-      <img src="assets/avatar.webp" width="200" height="200" alt="" decoding="async" fetchpriority="high">
+    <!-- Profil yuvarlağı: gündüz güneş, gece ay. Dokununca tema değişir, uzun basınca kart döner (site.js). -->
+    <button type="button" class="avatar rv" id="avatar" style="--i:0" aria-label="Gündüz ve gece arasında geç" title="Gündüz / gece">
+      <img class="av-sun" src="assets/sun.webp" width="200" height="200" alt="" decoding="async" fetchpriority="high"><img class="av-moon" src="assets/moon.webp" width="200" height="200" alt="" decoding="async" fetchpriority="high">
       <span class="dot" aria-hidden="true"><span></span></span>
     </button>
 
@@ -299,7 +299,7 @@ let motes = [];
 function seedMotes() {
   const n = W < 600 ? 11 : 18;
   motes = Array.from({ length: n }, () => {
-    const big = Math.random() < .35;
+    const big = false;                       // bulutlar artık CSS'te; burada yalnızca küçük ışık benekleri
     return {
       x: Math.random() * W, y: Math.random() * H,
       r: big ? 70 + Math.random() * 90 : 8 + Math.random() * 26,    // büyükler bulut, küçükler ışık beneği
@@ -453,9 +453,9 @@ function kinetic() {
 }
 
 const IDS = [
-  { t: 'Batu Yılmaz', m: CALM, h: 0 },
-  { t: 'btylmz', m: ['#ffbf7a', '#a99bff', '#f59ad0'], h: 150 },
-  { t: 'hiç kimse', m: ['#8be3b0', '#7cc4ff', '#a99bff'], h: 260 }
+  { t: 'Batu Yılmaz', m: CALM },
+  { t: 'btylmz', m: ['#ffbf7a', '#a99bff', '#f59ad0'] },
+  { t: 'hiç kimse', m: ['#8be3b0', '#7cc4ff', '#a99bff'] }
 ];
 let idn = 0;
 const cycle = () => {
@@ -464,10 +464,9 @@ const cycle = () => {
   if (window.buzz) window.buzz(12);
   base = IDS[idn].m;
   mood(base);
-  $('avatar').style.setProperty('--hue', IDS[idn].h + 'deg');
   decrypt(IDS[idn].t);
+  window.track && window.track('identity_cycle');
 };
-$('avatar').addEventListener('click', cycle);
 nameEl.addEventListener('click', cycle);
 setTimeout(() => decrypt(IDS[0].t), 300);
 
