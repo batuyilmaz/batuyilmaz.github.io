@@ -83,7 +83,7 @@ html.lite .shine{animation:rise .7s cubic-bezier(.16,1,.3,1) both;animation-dela
 .avatar{position:relative;display:block;width:100px;height:100px;margin-bottom:14px;padding:0;border-radius:50%;flex-shrink:0;-webkit-user-select:none;user-select:none}
 .avatar::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:1;background:conic-gradient(from 0deg,var(--spectrum),#ff8a8a);opacity:.9;animation:spin 14s linear infinite}
 .avatar::after{content:'';position:absolute;inset:-14px;border-radius:50%;z-index:0;background:conic-gradient(from 0deg,var(--spectrum),#ff8a8a);filter:blur(18px);opacity:.28;animation:spin 14s linear infinite}
-.avatar img{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--disk);background:var(--disk);filter:hue-rotate(var(--hue,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.2),filter 1.2s ease}
+.avatar img{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--disk);background:var(--disk);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),filter 1.2s ease}
 .avatar:hover img{transform:scale(.96)}
 .avatar:active img{transform:scale(.92)}
 .dot{position:absolute;z-index:3;right:4px;bottom:4px;width:18px;height:18px;border-radius:50%;background:var(--disk);display:grid;place-items:center;box-shadow:0 0 10px rgba(0,0,0,.35)}
@@ -110,7 +110,8 @@ html.lite .avatar::after{display:none}
 /* ---- Hafif mod: zayıf cihazlarda ağır efektleri kapatır (site.js ekler) ---- */
 html.lite .bg::before,html.lite .orb{animation:none}
 html.lite .orb{filter:blur(48px);-webkit-filter:blur(48px)}
-html.lite #net,html.lite html.lite .bg{transform:none;transition:none}
+html.lite #net{display:none}
+html.lite .bg{transform:none;transition:none}
 html.lite .card,html.lite .cc,html.lite .btn,html.lite .soc,html.lite .back,html.lite .toast{-webkit-backdrop-filter:none;backdrop-filter:none}
 html.lite .card{background:var(--surf)}
 
@@ -126,10 +127,10 @@ html[data-theme="light"]{
   --hover:rgba(255,255,255,.95); --scrim:rgba(10,10,20,.22); --quote:#33363f;
   --hl-soft:rgba(99,102,241,.07); --hl-line:rgba(99,102,241,.28); --hl-glow:rgba(99,102,241,.14);
   --shadow:0 30px 60px -24px rgba(30,30,60,.18),0 2px 6px rgba(30,30,60,.04);
-  --orb-a:.5; --net-a:.8;
+  --orb-a:.42; --net-a:.8; --sky:#e3edfb;
   color-scheme:light;
 }
-html[data-theme="light"] html[data-theme="light"] .card::before{opacity:1}
+html[data-theme="light"] .card::before{opacity:1}
 /* (html[data-theme] seçicisi sayfa içi stillerden daha öncelikli) */
 html[data-theme="light"] .name,html[data-theme="light"] .line,html[data-theme="light"] .rw{text-shadow:none}
 html[data-theme="light"] .btn{box-shadow:0 1px 2px rgba(30,30,60,.04)}
@@ -137,6 +138,15 @@ html[data-theme="light"] .btn:hover{box-shadow:0 0 18px var(--hl-glow)}
 html[data-theme="light"] .btn:hover .ic{color:var(--ac)}
 html[data-theme="light"] .soc:hover{color:var(--ac)}
 html[data-theme="light"] .k.hot{text-shadow:none}
+
+/* ---- Gündüz: açık gökyüzü tonu ve çok yavaş kayan yumuşak bulutlar (yalnızca CSS) ---- */
+html[data-theme="light"] .bg{background:linear-gradient(180deg,var(--sky) 0%,var(--bg) 62%)}
+html[data-theme="light"] .bg::before,html[data-theme="light"] .bg::after{content:'';position:absolute;left:0;right:0;top:0;pointer-events:none;background-repeat:repeat-x}
+html[data-theme="light"] .bg::before{height:420px;background-image:radial-gradient(ellipse 170px 46px at 240px 190px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 95px 58px at 310px 162px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 85px 44px at 180px 176px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 80px 38px at 370px 184px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 170px 46px at 980px 300px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 95px 58px at 1050px 272px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 85px 44px at 920px 286px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 80px 38px at 1110px 294px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 100px 28px at 1420px 120px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 58px 34px at 1460px 104px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 52px 26px at 1382px 112px,rgba(255,255,255,0.95),transparent 70%);background-size:1600px 420px;filter:blur(10px);opacity:.95;animation:cloud1 260s linear infinite}
+html[data-theme="light"] .bg::after{height:260px;background-image:radial-gradient(ellipse 100px 28px at 180px 90px,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse 58px 34px at 220px 74px,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse 52px 26px at 142px 82px,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse 100px 28px at 720px 160px,rgba(255,255,255,0.7),transparent 70%),radial-gradient(ellipse 58px 34px at 760px 144px,rgba(255,255,255,0.7),transparent 70%),radial-gradient(ellipse 52px 26px at 682px 152px,rgba(255,255,255,0.7),transparent 70%),radial-gradient(ellipse 100px 28px at 1000px 60px,rgba(255,255,255,0.75),transparent 70%),radial-gradient(ellipse 58px 34px at 1040px 44px,rgba(255,255,255,0.75),transparent 70%),radial-gradient(ellipse 52px 26px at 962px 52px,rgba(255,255,255,0.75),transparent 70%);background-size:1150px 260px;filter:blur(8px);opacity:.75;animation:cloud2 190s linear infinite}
+@keyframes cloud1{to{background-position-x:-1600px}}
+@keyframes cloud2{to{background-position-x:-1150px}}
+html.lite .bg::after{animation:none}
 
 /* ---- Kartın arka yüzü: avatara uzun basınca kart döner (site.js) ---- */
 .avatar{-webkit-touch-callout:none}
@@ -153,14 +163,18 @@ html[data-theme="light"] .k.hot{text-shadow:none}
 /* hareket azaltılmışsa dönme yok, yalnızca yüz değişir */
 @media (prefers-reduced-motion:reduce){.card.flip-out{rotate:none}}
 
-/* ---- Tema düğmesi (site.js ekler) ---- */
-.theme-btn{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--bt);border:1px solid var(--bd);color:var(--tx2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .25s,border-color .25s,transform .4s cubic-bezier(.16,1,.3,1)}
-.theme-btn:hover{color:var(--tx);border-color:var(--hl-line)}
-.theme-btn:active{transform:scale(.9) rotate(-20deg)}
-.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* Ben sayfasında "geç →" görünürken onun soluna kayar */
-html:has(#skip:not([hidden])) .theme-btn{right:calc(12px + env(safe-area-inset-right) + var(--skip-w,84px) + 8px)}
-html.lite .theme-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ---- Profil yuvarlağı: gündüz güneş, gece ay. Dokununca tema değişir (site.js). ---- */
+.avatar .av-moon{position:absolute;top:0;left:0}
+.avatar .av-sun,.avatar .av-moon{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.15),rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15)}
+html:not([data-theme="light"]) .avatar .av-sun,html[data-theme="light"] .avatar .av-moon{opacity:0;rotate:-120deg;scale:.55}
+/* Güneş: çok yavaş dönen, nefes alan ince ışık hüzmeleri ve sıcak parıltı */
+html[data-theme="light"] .avatar::after{inset:-30px;opacity:.75;filter:blur(1.5px);background:repeating-conic-gradient(from 0deg,rgba(255,200,120,.75) 0 3deg,transparent 3deg 12deg,rgba(255,225,160,.55) 12deg 14deg,transparent 14deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 44%,#000 52%,transparent 71%);mask:radial-gradient(circle,transparent 44%,#000 52%,transparent 71%);animation:spin 60s linear infinite,sunbreath 5s ease-in-out infinite alternate}
+html[data-theme="light"] .avatar .av-sun{box-shadow:0 0 22px rgba(255,190,110,.5),0 0 54px rgba(255,214,150,.35)}
+@keyframes sunbreath{from{scale:.94;opacity:.5}to{scale:1.06;opacity:.85}}
+/* Ay: yumuşak, soğuk, nefes alan hale */
+html:not([data-theme="light"]) .avatar::after{inset:-34px;opacity:.8;filter:blur(4px);background:radial-gradient(circle closest-side,transparent 58%,rgba(215,222,255,.7) 66%,rgba(180,170,255,.28) 80%,transparent 100%);animation:moonhalo 7s ease-in-out infinite alternate}
+html:not([data-theme="light"]) .avatar .av-moon{box-shadow:0 0 20px rgba(190,200,255,.28)}
+@keyframes moonhalo{from{scale:.95;opacity:.45}to{scale:1.07;opacity:.85}}
 
 /* ---- Sayfalar arası geçiş (destekleyen tarayıcılarda) ---- */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
@@ -182,5 +196,6 @@ html.lite .theme-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ---- Hareketi azalt ---- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  #net,  .bg{transform:none!important}
+  #net{display:none}
+  .bg{transform:none!important}
 }
