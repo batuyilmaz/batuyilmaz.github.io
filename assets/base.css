@@ -167,6 +167,11 @@ html.lite .bg::after{animation:none}
 .avatar .av-moon{position:absolute;top:0;left:0}
 .avatar .av-sun,.avatar .av-moon{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.15),rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15)}
 html:not([data-theme="light"]) .avatar .av-sun,html[data-theme="light"] .avatar .av-moon{opacity:0;rotate:-120deg;scale:.55}
+/* Ayın bugünkü evresi: karanlık kısım (site.js çizer), ay ile birlikte görünür/kaybolur */
+.avatar .moon-shade{position:absolute;top:3px;left:3px;z-index:2;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;pointer-events:none;fill:rgba(9,9,24,.66);transition:opacity .7s ease,rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15)}
+html[data-theme="light"] .avatar .moon-shade{opacity:0;rotate:-120deg;scale:.55}
+/* Güneşin rengi saate göre: öğlen parlak, sabah/akşam turuncu (--sun-warm: 0–1) */
+html[data-theme="light"] .avatar .av-sun{filter:sepia(calc(var(--sun-warm,0) * .45)) saturate(calc(1 + var(--sun-warm,0) * .6)) hue-rotate(calc(var(--sun-warm,0) * -18deg)) brightness(calc(1.06 - var(--sun-warm,0) * .1))}
 /* Güneş: çok yavaş dönen, nefes alan ince ışık hüzmeleri ve sıcak parıltı */
 html[data-theme="light"] .avatar::after{inset:-30px;opacity:.75;filter:blur(1.5px);background:repeating-conic-gradient(from 0deg,rgba(255,200,120,.75) 0 3deg,transparent 3deg 12deg,rgba(255,225,160,.55) 12deg 14deg,transparent 14deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 44%,#000 52%,transparent 71%);mask:radial-gradient(circle,transparent 44%,#000 52%,transparent 71%);animation:spin 60s linear infinite,sunbreath 5s ease-in-out infinite alternate}
 html[data-theme="light"] .avatar .av-sun{box-shadow:0 0 22px rgba(255,190,110,.5),0 0 54px rgba(255,214,150,.35)}

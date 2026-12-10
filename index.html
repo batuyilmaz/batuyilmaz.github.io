@@ -7,7 +7,7 @@
 <meta name="description" content="Batu Yılmaz'ın kişisel sayfası.">
 <meta name="theme-color" content="#050507">
 <meta name="color-scheme" content="dark light">
-<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
+<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var l=document.createElement('link');l.rel='preload';l.as='image';l.href='assets/'+(t==='light'?'sun':'moon')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
 <link rel="canonical" href="https://btylmz.com/">
 
 <meta property="og:type" content="website">
@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://btylmz.com/">
 <meta property="og:title" content="Batu Yılmaz | btylmz">
 <meta property="og:description" content="Batu Yılmaz'ın kişisel sayfası.">
-<meta property="og:image" content="https://btylmz.com/assets/og.jpg">
+<meta property="og:image" content="https://btylmz.com/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Batu Yılmaz — btylmz.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Batu Yılmaz | btylmz">
 <meta name="twitter:description" content="Batu Yılmaz'ın kişisel sayfası.">
-<meta name="twitter:image" content="https://btylmz.com/assets/og.jpg">
+<meta name="twitter:image" content="https://btylmz.com/assets/og.jpg?v=2">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -32,7 +32,7 @@
 
 <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/pjs-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css?v=5">
+<link rel="stylesheet" href="assets/base.css?v=6">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Batu Yılmaz","alternateName":"btylmz","url":"https://btylmz.com/","sameAs":["https://www.youtube.com/@btylmz","https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8"]}</script>
 <noscript><style>.nefs-btn{display:none}.nefs-panel{grid-template-rows:1fr;visibility:visible}</style></noscript>
@@ -90,10 +90,10 @@ svg.i{display:block;width:1em;height:1em;fill:currentColor}
 
 /* ---- Alt bilgi ---- */
 .foot{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:0}
-.timer{min-height:44px;padding:0 10px;font-size:.72rem;font-weight:500;letter-spacing:.3px;color:var(--tx3);font-variant-numeric:tabular-nums;transition:color .2s}
+.timer{min-height:44px;padding:0 10px;font-size:.75rem;font-weight:500;letter-spacing:.3px;color:var(--tx3);font-variant-numeric:tabular-nums;transition:color .2s}
 .timer:hover{color:var(--tx)}
 .timer b{color:var(--ac);font-weight:700}
-.legal{font-size:.7rem;line-height:1.4;text-align:center;color:var(--tx3)}
+.legal{font-size:.75rem;line-height:1.4;text-align:center;color:var(--tx3)}
 .legal a,.linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .legal a:hover,.linkbtn:hover{color:var(--tx)}
 
@@ -134,7 +134,7 @@ html.consent-open .zeno{display:none}
 @media (prefers-reduced-motion:reduce){.nefs.open .w{animation:none}}
 
 </style>
-<script src="assets/site.js?v=5" defer></script>
+<script src="assets/site.js?v=6" defer></script>
 </head>
 <body>
 <!-- Simgeler: site için çizilmiş ince çizgili SVG'ler (24×24, stroke 1.7). Harici kütüphane yok. -->
@@ -148,7 +148,7 @@ html.consent-open .zeno{display:none}
 
     <!-- Profil yuvarlağı: gündüz güneş, gece ay. Dokununca tema değişir, uzun basınca kart döner (site.js). -->
     <button type="button" class="avatar rv" id="avatar" style="--i:0" aria-label="Gündüz ve gece arasında geç" title="Gündüz / gece">
-      <img class="av-sun" src="assets/sun.webp" width="200" height="200" alt="" decoding="async" fetchpriority="high"><img class="av-moon" src="assets/moon.webp" width="200" height="200" alt="" decoding="async" fetchpriority="high">
+      <img class="av-sun" src="assets/sun.webp" width="200" height="200" alt="" decoding="async"><img class="av-moon" src="assets/moon.webp" width="200" height="200" alt="" decoding="async">
       <span class="dot" aria-hidden="true"><span></span></span>
     </button>
 
@@ -471,9 +471,11 @@ nameEl.addEventListener('click', cycle);
 setTimeout(() => decrypt(IDS[0].t), 300);
 
 /* ---- Ana döngü ---- */
+// Arka plan saniyede ~30 kez çizilir (yıldızlar yavaş; işlemciyi ve pili yormasın)
+let odd = false;
 (function frame(t) {
   paintLight();
-  if (!reduce) { kinetic(); if (ctx && !isLite()) drawBackdrop(t || 0); }
+  if (!reduce) { kinetic(); odd = !odd; if (odd && ctx && !isLite()) drawBackdrop(t || 0); }
   requestAnimationFrame(frame);
 })();
 

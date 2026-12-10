@@ -71,10 +71,16 @@ function startGA() {
   loaded = true;
   gtag('js', new Date());
   gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
-  document.head.appendChild(s);
+  // Analytics betiği sayfa yüklendikten ve tarayıcı boşa çıktıktan sonra iner: ilk açılışı yavaşlatmasın.
+  // O ana kadarki olaylar dataLayer'da bekler, kaybolmaz.
+  const inject = () => {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  };
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(inject, { timeout: 3000 }) : setTimeout(inject, 1200));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
 
 function stopGA() {
@@ -225,6 +231,60 @@ lightMQ.addEventListener && lightMQ.addEventListener('change', e => {
   const saved = store.get(THEME_KEY);
   if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'light' : 'dark', true);
 });
+
+/* ==========================================================================
+   Gerçek gökyüzü: gece ay bugünkü evresini gösterir, gündüz güneşin rengi saate göre ısınır.
+   ========================================================================== */
+const SYNODIC = 29.530588853;                       // kavuşum ayı (gün)
+const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);      // bilinen bir yeni ay
+function moonPhase(d = Date.now()) {               // 0 yeni ay, .5 dolunay
+  const p = ((d - NEW_MOON) / 864e5 / SYNODIC) % 1;
+  return p < 0 ? p + 1 : p;
+}
+function phaseName(p) {
+  if (p < .03 || p > .97) return 'yeni ay';
+  if (p < .22) return 'hilal';
+  if (p < .28) return 'ilk dördün';
+  if (p < .47) return 'şişkin ay';
+  if (p < .53) return 'dolunay';
+  if (p < .72) return 'şişkin ay';
+  if (p < .78) return 'son dördün';
+  return 'hilal';
+}
+// Ayın karanlık kısmının yolu. Görselde ay diski (240,240) merkezli, 144 yarıçaplı.
+function shadePath(p, cx = 240, cy = 240, r = 145) {
+  const k = Math.cos(p * 2 * Math.PI), rx = Math.abs(k) * r;
+  const top = `${cx},${cy - r}`, bot = `${cx},${cy + r}`;
+  if (p < .5) {   // büyüyen ay: sol taraf karanlık
+    return `M${top} A${r},${r} 0 0 0 ${bot} A${rx},${r} 0 0 ${k > 0 ? 0 : 1} ${top}Z`;
+  }               // küçülen ay: sağ taraf karanlık
+  return `M${top} A${r},${r} 0 0 1 ${bot} A${rx},${r} 0 0 ${k > 0 ? 1 : 0} ${top}Z`;
+}
+function paintSky() {
+  const p = moonPhase();
+  document.querySelectorAll('#avatar').forEach(av => {
+    const moon = av.querySelector('.av-moon');
+    if (!moon) return;
+    let svg = av.querySelector('.moon-shade');
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'moon-shade');
+      svg.setAttribute('viewBox', '0 0 480 480');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<defs><filter id="msb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><path filter="url(#msb)"/>';
+      moon.after(svg);
+    }
+    // dolunaya yakınken gölge çizilmez
+    svg.querySelector('path').setAttribute('d', Math.abs(p - .5) < .02 ? '' : shadePath(p));
+    av.title = 'Gündüz / gece · bu gece: ' + phaseName(p);
+  });
+  // Güneşin sıcaklığı: öğlen 0 (parlak), sabah ve akşam 1 (turuncu)
+  const h = new Date().getHours() + new Date().getMinutes() / 60;
+  const warm = h < 6 || h > 20 ? 1 : 1 - Math.sin(Math.PI * Math.min(1, Math.max(0, (h - 6) / 14)));
+  root.style.setProperty('--sun-warm', warm.toFixed(2));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintSky); else paintSky();
+setInterval(paintSky, 10 * 60 * 1000);
 
 /* ==========================================================================
    Kartın arka yüzü: avatara uzun basınca (≈0,55 sn) kart döner, arkada kısa bir cümle.
