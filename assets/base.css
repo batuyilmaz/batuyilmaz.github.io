@@ -19,6 +19,11 @@
   --hl-soft:rgba(165,180,252,.10); --hl-line:rgba(165,180,252,.38); --hl-glow:rgba(165,180,252,.22);
   --shadow:0 30px 60px -20px rgba(0,0,0,.75);
   --orb-a:.22; --net-a:.9;
+  --wh-bg:rgba(6,7,14,.74); --wh-edge:rgba(6,7,14,.44); --wh-tx:var(--tx);
+  --arc:rgba(255,244,214,.88); --arc-glow:rgba(255,222,148,.55);
+  --ecl-disc:#080810; --ecl-gold:#ffd36e;
+  --ecl-copper:#e07a47; --ecl-copper2:#b84228; --ecl-copper3:#f2a46f;
+  --ecl-blood-glow:rgba(210,88,48,.52);
   /* Gökkuşağı: tüm vurgular buradan */
   --spectrum:#ff8a8a,#ffbf7a,#ffe48a,#8be3b0,#7cc4ff,#a99bff,#f59ad0;
   --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -79,16 +84,18 @@ html.lite .shine{animation:rise .7s cubic-bezier(.16,1,.3,1) both;animation-dela
 .glitch::before{color:#ff2d6f;clip-path:inset(0 0 100% 0);animation:g1 3.1s infinite steps(1)}
 .glitch::after{color:#22d3ee;clip-path:inset(100% 0 0 0);animation:g2 2.6s infinite steps(1)}
 
-/* ---- Profil görseli (ana sayfa ve ben son ekranı ortak) ---- */
+/* ---- Profil görseli (güneş / ay, saydam zeminli, doğrudan gökyüzünde) ---- */
 .avatar{position:relative;display:block;width:100px;height:100px;margin-bottom:14px;padding:0;border-radius:50%;flex-shrink:0;-webkit-user-select:none;user-select:none}
-.avatar::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:1;background:conic-gradient(from 0deg,var(--spectrum),#ff8a8a);opacity:.9;animation:spin 14s linear infinite}
-.avatar::after{content:'';position:absolute;inset:-14px;border-radius:50%;z-index:0;background:conic-gradient(from 0deg,var(--spectrum),#ff8a8a);filter:blur(18px);opacity:.28;animation:spin 14s linear infinite}
-.avatar img{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--disk);background:var(--disk);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),filter 1.2s ease}
-.avatar:hover img{transform:scale(.96)}
-.avatar:active img{transform:scale(.92)}
-.dot{position:absolute;z-index:3;right:4px;bottom:4px;width:18px;height:18px;border-radius:50%;background:var(--disk);display:grid;place-items:center;box-shadow:0 0 10px rgba(0,0,0,.35)}
-.dot span{width:9px;height:9px;border-radius:50%;background:#8be3b0;animation:pulse 2.4s ease-in-out infinite}
+.avatar::after{content:'';position:absolute;inset:-20%;border-radius:50%;z-index:0;pointer-events:none}
+.avatar img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),filter 1.2s ease}
+.avatar:hover img,.avatar:hover .moon-shade{transform:scale(.96)}
+.avatar:active img,.avatar:active .moon-shade{transform:scale(.92)}
 html.lite .avatar::after{display:none}
+/* Piksel güneş/ay (Aralık 2026, Batu'nun seçimi: Neon'un piksel tasarımı): görseller 40×40 ızgaradan,
+   bulanıklaşmadan büyüsün; ışınlar ve hale görselin içinde, yumuşak CSS ışınları/halesi kapalı */
+.avatar img,.avatar .moon-shade{image-rendering:pixelated}
+html .avatar::after{background:none!important;filter:none!important}
+html.lite .av-arc{filter:none}
 @media (max-width:480px){.avatar{width:90px;height:90px;margin-bottom:12px}}
 @media (max-height:670px){.avatar{width:76px;height:76px;margin-bottom:8px}}
 
@@ -127,7 +134,9 @@ html[data-theme="light"]{
   --hover:rgba(255,255,255,.95); --scrim:rgba(10,10,20,.22); --quote:#33363f;
   --hl-soft:rgba(99,102,241,.07); --hl-line:rgba(99,102,241,.28); --hl-glow:rgba(99,102,241,.14);
   --shadow:0 30px 60px -24px rgba(30,30,60,.18),0 2px 6px rgba(30,30,60,.04);
-  --orb-a:.42; --net-a:.8; --sky:#e3edfb;
+  --orb-a:.42; --net-a:.8; --sky:#e3edfb; --sky-warm:#f8e6d2;
+  --wh-bg:rgba(20,14,10,.68); --wh-edge:rgba(20,14,10,.42); --wh-tx:#fbfbfd;
+  --arc:rgba(255,238,188,.96); --arc-glow:rgba(195,128,28,.6);
   color-scheme:light;
 }
 html[data-theme="light"] .card::before{opacity:1}
@@ -140,7 +149,7 @@ html[data-theme="light"] .soc:hover{color:var(--ac)}
 html[data-theme="light"] .k.hot{text-shadow:none}
 
 /* ---- Gündüz: açık gökyüzü tonu ve çok yavaş kayan yumuşak bulutlar (yalnızca CSS) ---- */
-html[data-theme="light"] .bg{background:linear-gradient(180deg,var(--sky) 0%,var(--bg) 62%)}
+html[data-theme="light"] .bg{background:linear-gradient(180deg,var(--sky) 0%,var(--bg) 62%);background:linear-gradient(180deg,color-mix(in srgb,var(--sky-warm) calc(var(--sun-warm,0) * 65%),var(--sky)) 0%,var(--bg) 62%)}
 html[data-theme="light"] .bg::before,html[data-theme="light"] .bg::after{content:'';position:absolute;left:0;right:0;top:0;pointer-events:none;background-repeat:repeat-x}
 html[data-theme="light"] .bg::before{height:420px;background-image:radial-gradient(ellipse 170px 46px at 240px 190px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 95px 58px at 310px 162px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 85px 44px at 180px 176px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 80px 38px at 370px 184px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 170px 46px at 980px 300px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 95px 58px at 1050px 272px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 85px 44px at 920px 286px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 80px 38px at 1110px 294px,rgba(255,255,255,0.85),transparent 70%),radial-gradient(ellipse 100px 28px at 1420px 120px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 58px 34px at 1460px 104px,rgba(255,255,255,0.95),transparent 70%),radial-gradient(ellipse 52px 26px at 1382px 112px,rgba(255,255,255,0.95),transparent 70%);background-size:1600px 420px;filter:blur(10px);opacity:.95;animation:cloud1 260s linear infinite}
 html[data-theme="light"] .bg::after{height:260px;background-image:radial-gradient(ellipse 100px 28px at 180px 90px,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse 58px 34px at 220px 74px,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse 52px 26px at 142px 82px,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse 100px 28px at 720px 160px,rgba(255,255,255,0.7),transparent 70%),radial-gradient(ellipse 58px 34px at 760px 144px,rgba(255,255,255,0.7),transparent 70%),radial-gradient(ellipse 52px 26px at 682px 152px,rgba(255,255,255,0.7),transparent 70%),radial-gradient(ellipse 100px 28px at 1000px 60px,rgba(255,255,255,0.75),transparent 70%),radial-gradient(ellipse 58px 34px at 1040px 44px,rgba(255,255,255,0.75),transparent 70%),radial-gradient(ellipse 52px 26px at 962px 52px,rgba(255,255,255,0.75),transparent 70%);background-size:1150px 260px;filter:blur(8px);opacity:.75;animation:cloud2 190s linear infinite}
@@ -148,38 +157,54 @@ html[data-theme="light"] .bg::after{height:260px;background-image:radial-gradien
 @keyframes cloud2{to{background-position-x:-1150px}}
 html.lite .bg::after{animation:none}
 
-/* ---- Kartın arka yüzü: avatara uzun basınca kart döner (site.js) ---- */
-.avatar{-webkit-touch-callout:none}
-.avatar img{-webkit-user-drag:none;pointer-events:none}
-.card.flipping{transition:transform .22s cubic-bezier(.16,1,.3,1),rotate .28s cubic-bezier(.55,0,.8,.3)}
-.card.flip-in{transition:transform .22s cubic-bezier(.16,1,.3,1),rotate .5s cubic-bezier(.16,1,.3,1)}
-.card.flip-out{rotate:y 90deg}
-.card.flipped>:not(.back-face){visibility:hidden}
-.back-face{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 30px;border:0;background:none;color:var(--tx);text-align:center;cursor:pointer}
-.card.flipped .back-face{display:flex}
-.back-face q{quotes:none;font-size:clamp(1.1rem,4.6vw,1.3rem);font-weight:600;line-height:1.5;letter-spacing:-.2px;max-width:15em;text-wrap:balance}
-.back-face q::before{content:'';display:block;width:42px;height:2px;margin:0 auto 22px;border-radius:2px;background:linear-gradient(90deg,var(--spectrum))}
-.back-face small{font-size:.74rem;letter-spacing:.4px;color:var(--tx3)}
-/* hareket azaltılmışsa dönme yok, yalnızca yüz değişir */
-@media (prefers-reduced-motion:reduce){.card.flip-out{rotate:none}}
-
 /* ---- Profil yuvarlağı: gündüz güneş, gece ay. Dokununca tema değişir (site.js). ---- */
 .avatar .av-moon{position:absolute;top:0;left:0}
-.avatar .av-sun,.avatar .av-moon{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.15),rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15)}
+.avatar .av-sun,.avatar .av-moon{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.15),rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15),filter .55s ease}
 html:not([data-theme="light"]) .avatar .av-sun,html[data-theme="light"] .avatar .av-moon{opacity:0;rotate:-120deg;scale:.55}
 /* Ayın bugünkü evresi: karanlık kısım (site.js çizer), ay ile birlikte görünür/kaybolur */
-.avatar .moon-shade{position:absolute;top:3px;left:3px;z-index:2;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;pointer-events:none;fill:rgba(9,9,24,.66);transition:opacity .7s ease,rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15)}
+.avatar .moon-shade{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;fill:rgba(9,9,24,.66);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.15),rotate .9s cubic-bezier(.2,.9,.3,1.15),scale .9s cubic-bezier(.2,.9,.3,1.15)}
 html[data-theme="light"] .avatar .moon-shade{opacity:0;rotate:-120deg;scale:.55}
-/* Güneşin rengi saate göre: öğlen parlak, sabah/akşam turuncu (--sun-warm: 0–1) */
+/* Güneşin rengi saate ve mevsime göre: öğlen parlak, sabah/akşam ve kışın sıcak (--sun-warm: 0–1) */
 html[data-theme="light"] .avatar .av-sun{filter:sepia(calc(var(--sun-warm,0) * .45)) saturate(calc(1 + var(--sun-warm,0) * .6)) hue-rotate(calc(var(--sun-warm,0) * -18deg)) brightness(calc(1.06 - var(--sun-warm,0) * .1))}
-/* Güneş: çok yavaş dönen, nefes alan ince ışık hüzmeleri ve sıcak parıltı */
-html[data-theme="light"] .avatar::after{inset:-30px;opacity:.75;filter:blur(1.5px);background:repeating-conic-gradient(from 0deg,rgba(255,200,120,.75) 0 3deg,transparent 3deg 12deg,rgba(255,225,160,.55) 12deg 14deg,transparent 14deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 44%,#000 52%,transparent 71%);mask:radial-gradient(circle,transparent 44%,#000 52%,transparent 71%);animation:spin 60s linear infinite,sunbreath 5s ease-in-out infinite alternate}
-html[data-theme="light"] .avatar .av-sun{box-shadow:0 0 22px rgba(255,190,110,.5),0 0 54px rgba(255,214,150,.35)}
-@keyframes sunbreath{from{scale:.94;opacity:.5}to{scale:1.06;opacity:.85}}
-/* Ay: yumuşak, soğuk, nefes alan hale */
-html:not([data-theme="light"]) .avatar::after{inset:-34px;opacity:.8;filter:blur(4px);background:radial-gradient(circle closest-side,transparent 58%,rgba(215,222,255,.7) 66%,rgba(180,170,255,.28) 80%,transparent 100%);animation:moonhalo 7s ease-in-out infinite alternate}
-html:not([data-theme="light"]) .avatar .av-moon{box-shadow:0 0 20px rgba(190,200,255,.28)}
-@keyframes moonhalo{from{scale:.95;opacity:.45}to{scale:1.07;opacity:.85}}
+/* Güneş: çok yavaş dönen, nefes alan yumuşak ışık hüzmeleri */
+html[data-theme="light"] .avatar::after{inset:-18%;opacity:.62;filter:blur(3px);background:repeating-conic-gradient(from 0deg,rgba(255,205,125,.42) 0 4deg,transparent 5deg 13deg,rgba(255,228,168,.28) 14deg 16deg,transparent 17deg 22.5deg);-webkit-mask:radial-gradient(circle closest-side,transparent 36%,rgba(0,0,0,.78) 54%,rgba(0,0,0,.32) 74%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 36%,rgba(0,0,0,.78) 54%,rgba(0,0,0,.32) 74%,transparent 100%);animation:spin 60s linear infinite,sunbreath 5s ease-in-out infinite alternate}
+@keyframes sunbreath{from{scale:.96;opacity:.42}to{scale:1.05;opacity:.72}}
+/* Ay: yumuşak, soğuk, arka plana karışan nefes alan hale */
+html:not([data-theme="light"]) .avatar::after{inset:-24%;opacity:.75;filter:blur(12px);background:radial-gradient(circle closest-side,rgba(205,215,255,.32) 0%,rgba(190,200,255,.22) 44%,rgba(170,175,255,.1) 68%,rgba(155,165,255,.03) 86%,transparent 100%);animation:moonhalo 7s ease-in-out infinite alternate}
+@keyframes moonhalo{from{scale:.96;opacity:.52}to{scale:1.06;opacity:.86}}
+
+/* ---- Gizli cümle ve basılı tutma ışık yayı (site.js) ---- */
+.avatar{-webkit-touch-callout:none;container-type:inline-size;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.avatar img{-webkit-user-drag:none;pointer-events:none}
+.avatar.whisper{transform:scale(1.06)}
+.avatar.whisper:hover img,.avatar.whisper:active img,.avatar.whisper:hover .moon-shade,.avatar.whisper:active .moon-shade{transform:none}
+html[data-theme="light"] .avatar.whisper .av-sun{filter:sepia(calc(var(--sun-warm,0) * .45)) saturate(.72) hue-rotate(calc(var(--sun-warm,0) * -18deg)) brightness(.64)}
+html:not([data-theme="light"]) .avatar.whisper .av-moon{filter:brightness(.58) saturate(.75)}
+html:not([data-theme="light"]) .avatar.whisper .moon-shade{opacity:.35}
+.av-arc{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none;transform:rotate(-90deg);opacity:0;filter:drop-shadow(0 0 3px var(--arc-glow));transition:opacity .15s ease-in}
+.av-arc circle{fill:none;stroke:var(--arc);stroke-width:2px;stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transition:stroke-dashoffset .15s ease-out}
+.av-arc-moon{--c:264}
+.av-arc-sun{--c:214}
+html[data-theme="light"] .av-arc-moon,html:not([data-theme="light"]) .av-arc-sun{display:none}
+.avatar.holding .av-arc{opacity:1;transition:opacity .09s ease-out}
+.avatar.holding .av-arc circle{stroke-dashoffset:0;transition:stroke-dashoffset 550ms linear}
+.avatar.whisper .av-arc{opacity:0;transition:opacity .35s ease-out}
+.avatar.whisper .av-arc circle{stroke-dashoffset:0;transition:none}
+.avatar.arc-reset .av-arc,.avatar.arc-reset .av-arc circle{transition:none!important}
+.av-whisper{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14%;overflow:hidden;border-radius:50%;background:radial-gradient(circle closest-side,var(--wh-bg) 0%,var(--wh-edge) 62%,transparent 86%);color:var(--wh-tx);font-size:14px;font-size:clamp(11px,6cqi,18.5px);font-weight:600;line-height:1.34;letter-spacing:-.1px;text-align:center;text-wrap:balance;text-shadow:0 1px 8px rgba(0,0,0,.55);opacity:0;pointer-events:none;-webkit-user-select:none;user-select:none;transition:opacity .38s ease}
+html[data-theme="light"] .av-whisper{background:radial-gradient(circle closest-side,var(--wh-bg) 0%,var(--wh-edge) 50%,transparent 76%)}
+.avatar.whisper .av-whisper{opacity:1}
+
+/* ---- Tutulma anı: yeni ay / dolunay ±12 saatte oturumda bir kez (site.js) ---- */
+.av-ecl-stage{position:absolute;inset:0;z-index:4;border-radius:50%;overflow:hidden;pointer-events:none;-webkit-mask:radial-gradient(circle closest-side,#000 59.5%,transparent 62%);mask:radial-gradient(circle closest-side,#000 59.5%,transparent 62%)}
+.av-ecl-disc{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle at 45% 45%,#161624 0%,var(--ecl-disc) 68%,#030307 100%);box-shadow:0 0 12px rgba(4,4,10,.75);will-change:transform;animation:ecl-pass 6s both}
+.av-ecl-corona{position:absolute;inset:0;z-index:3;border-radius:50%;pointer-events:none;opacity:0}
+.avatar.eclipse-sun .av-ecl-corona{background:conic-gradient(from 0deg,var(--ecl-gold),var(--spectrum),var(--ecl-gold));-webkit-mask:radial-gradient(circle closest-side,transparent 56%,rgba(0,0,0,.96) 61%,rgba(0,0,0,.65) 68%,rgba(0,0,0,.18) 84%,transparent 96%);mask:radial-gradient(circle closest-side,transparent 56%,rgba(0,0,0,.96) 61%,rgba(0,0,0,.65) 68%,rgba(0,0,0,.18) 84%,transparent 96%);animation:ecl-corona 6s ease-in-out both}
+html[data-theme="light"] .avatar.eclipse-sun::after{animation:ecl-dim 6s ease-in-out both}
+.avatar.eclipse-moon .av-ecl-corona{background:conic-gradient(from 30deg,var(--ecl-copper),var(--ecl-copper2),var(--ecl-copper3),var(--ecl-copper2),var(--ecl-copper));-webkit-mask:radial-gradient(circle closest-side,transparent 75%,rgba(0,0,0,.95) 80.5%,rgba(0,0,0,.65) 85%,transparent 96%);mask:radial-gradient(circle closest-side,transparent 75%,rgba(0,0,0,.95) 80.5%,rgba(0,0,0,.65) 85%,transparent 96%);animation:ecl-ring 6s ease-in-out both}
+html:not([data-theme="light"]) .avatar.eclipse-moon .av-moon{animation:ecl-blood 6s ease-in-out both}
+html:not([data-theme="light"]) .avatar.eclipse-moon .moon-shade{opacity:0}
+html:not([data-theme="light"]) .avatar.eclipse-moon::after{animation:ecl-dim 6s ease-in-out both}
 
 /* ---- Sayfalar arası geçiş (destekleyen tarayıcılarda) ---- */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
@@ -193,14 +218,24 @@ html:not([data-theme="light"]) .avatar .av-moon{box-shadow:0 0 20px rgba(190,200
 @keyframes lout{from{opacity:1;filter:none}to{opacity:0;translate:0 -10px;filter:blur(8px)}}
 @keyframes rise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{transform:scale(.75);opacity:.6}50%{transform:scale(1.25);opacity:1}}
 @keyframes blink{50%{opacity:0}}
 @keyframes g1{0%,90%,100%{clip-path:inset(0 0 100% 0);transform:none}91%{clip-path:inset(12% 0 58% 0);transform:translate(-4px,0)}94%{clip-path:inset(55% 0 20% 0);transform:translate(3px,0)}97%{clip-path:inset(30% 0 40% 0);transform:translate(-2px,0)}}
 @keyframes g2{0%,86%,100%{clip-path:inset(100% 0 0 0);transform:none}88%{clip-path:inset(60% 0 8% 0);transform:translate(4px,0)}92%{clip-path:inset(8% 0 70% 0);transform:translate(-3px,0)}95%{clip-path:inset(40% 0 35% 0);transform:translate(2px,0)}}
+@keyframes ecl-pass{0%{transform:translateX(-112%);opacity:0;animation-timing-function:cubic-bezier(.4,0,.2,1)}6%{opacity:1}33.33%,66.67%{transform:translateX(0);opacity:1;animation-timing-function:cubic-bezier(.4,0,.6,1)}94%{opacity:1}100%{transform:translateX(112%);opacity:0}}
+@keyframes ecl-corona{0%,24%{opacity:0;scale:.94}33.33%{opacity:1;scale:1.01}50%{opacity:1;scale:1.03}66.67%{opacity:1;scale:1.01}76%,100%{opacity:0;scale:.94}}
+@keyframes ecl-ring{0%,100%{opacity:0}33.33%,66.67%{opacity:.95}}
+@keyframes ecl-blood{0%,100%{filter:none}33.33%,66.67%{filter:sepia(.92) saturate(2.4) hue-rotate(-32deg) brightness(.72) contrast(1.12) drop-shadow(0 0 18px var(--ecl-blood-glow))}}
+@keyframes ecl-dim{0%,100%{opacity:.75}33.33%,66.67%{opacity:.16}}
 
 /* ---- Hareketi azalt ---- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   #net{display:none}
   .bg{transform:none!important}
+  .avatar.whisper{transform:none}
+  .av-arc{display:none!important}
+  .avatar.eclipse-still .av-ecl-stage{display:none}
+  .avatar.eclipse-still .av-ecl-corona{animation:none!important;opacity:.85;scale:1}
+  html[data-theme="light"] .avatar.eclipse-still.eclipse-sun .av-sun{filter:sepia(.5) saturate(1.25) hue-rotate(-14deg) brightness(.55)}
+  html:not([data-theme="light"]) .avatar.eclipse-still.eclipse-moon .av-moon{animation:none!important;filter:sepia(.92) saturate(2.4) hue-rotate(-32deg) brightness(.72) contrast(1.12) drop-shadow(0 0 18px var(--ecl-blood-glow))}
 }

@@ -220,8 +220,8 @@ function toggleTheme() {
   if (window.buzz) window.buzz(8);
 }
 window.toggleTheme = toggleTheme;
-// Avatar sonradan da oluşabilir (ben son ekranı): olay belgeye bağlı.
-// Uzun basış (kartın arka yüzü) sonrası gelen tıklama aşağıdaki yakalama dinleyicisinde yutulur.
+// Avatar sonradan da oluşabilir: olay belgeye bağlı.
+// Uzun basış (gizli cümle) sonrası gelen tıklama aşağıdaki yakalama dinleyicisinde yutulur.
 document.addEventListener('click', e => {
   if (e.target.closest && e.target.closest('#avatar')) toggleTheme();
 });
@@ -233,10 +233,25 @@ lightMQ.addEventListener && lightMQ.addEventListener('change', e => {
 });
 
 /* ==========================================================================
-   Gerçek gökyüzü: gece ay bugünkü evresini gösterir, gündüz güneşin rengi saate göre ısınır.
+   Gerçek gökyüzü: gece ay bugünkü evresini gösterir, gündüz güneşin sıcaklığı
+   41°K (İstanbul) enleminde yılın gününe ve saate göre hesaplanır.
+   Test için adrese ?gun=2026-06-21T07:30 eklenebilir; tema otomatik değişmez.
    ========================================================================== */
 const SYNODIC = 29.530588853;                       // kavuşum ayı (gün)
 const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);      // bilinen bir yeni ay
+const LAT_RAD = 41 * Math.PI / 180;                 // İstanbul enlemi (41°K)
+const SOLAR_NOON = 12 + (45 - 29) / 15;             // UTC+3 (45°D) − İstanbul (29°D) ≈ 13:04
+const isReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function skyNow() {
+  const raw = new URLSearchParams(location.search).get('gun');
+  if (raw) {
+    const s = raw.trim().replace(' ', 'T');
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(s + 'T12:00') : new Date(s);
+    if (!isNaN(d.getTime())) return d;
+  }
+  return new Date();
+}
 function moonPhase(d = Date.now()) {               // 0 yeni ay, .5 dolunay
   const p = ((d - NEW_MOON) / 864e5 / SYNODIC) % 1;
   return p < 0 ? p + 1 : p;
@@ -251,18 +266,77 @@ function phaseName(p) {
   if (p < .78) return 'son dördün';
   return 'hilal';
 }
-// Ayın karanlık kısmının yolu. Görselde ay diski (240,240) merkezli, 144 yarıçaplı.
-function shadePath(p, cx = 240, cy = 240, r = 145) {
-  const k = Math.cos(p * 2 * Math.PI), rx = Math.abs(k) * r;
-  const top = `${cx},${cy - r}`, bot = `${cx},${cy + r}`;
-  if (p < .5) {   // büyüyen ay: sol taraf karanlık
-    return `M${top} A${r},${r} 0 0 0 ${bot} A${rx},${r} 0 0 ${k > 0 ? 0 : 1} ${top}Z`;
-  }               // küçülen ay: sağ taraf karanlık
-  return `M${top} A${r},${r} 0 0 1 ${bot} A${rx},${r} 0 0 ${k > 0 ? 1 : 0} ${top}Z`;
+// Ayın karanlık kısmının yolu. Görselde ay diski (240,240) merkezli, 192 yarıçaplı; görsel 40×40 piksel
+// ızgaradan büyütüldüğü için (hücre 12px) gölge de aynı ızgarada basamak basamak çizilir.
+// Büyüyen ayda (p<.5) terminatörün solu, küçülende sağı karanlık: k = cos(2πp).
+function shadePath(p, cx = 240, cy = 240, r = 192, cell = 12) {
+  const k = Math.cos(p * 2 * Math.PI), n = Math.round(2 * cx / cell);
+  let d = '';
+  for (let j = 0; j < n; j++) {
+    const y = (j + .5) * cell - cy, w = Math.sqrt(Math.max(0, r * r - y * y));
+    let a = -1, b = -1;
+    for (let i = 0; i < n; i++) {
+      const x = (i + .5) * cell - cx;
+      if (Math.hypot(x, y) > r) continue;
+      if (p < .5 ? x < k * w : x > -k * w) { if (a < 0) a = i; b = i; }
+    }
+    if (a >= 0) d += `M${a * cell},${j * cell}h${(b - a + 1) * cell}v${cell}h${-(b - a + 1) * cell}Z`;
+  }
+  return d;
+}
+// 41°K (İstanbul) için gün doğumu, gün batımı ve öğlen güneş yüksekliği
+function sunTimes(d) {
+  const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) + 1;
+  const decl = -23.44 * Math.PI / 180 * Math.cos(2 * Math.PI * (day + 10) / 365);
+  // Kırılma ve güneş yarıçapı için -0.833° (sin ≈ -0.01454)
+  const cosH = Math.max(-1, Math.min(1, (-0.01454 - Math.sin(LAT_RAD) * Math.sin(decl)) / (Math.cos(LAT_RAD) * Math.cos(decl))));
+  const halfDay = (Math.acos(cosH) * 180 / Math.PI) / 15;
+  const noonAlt = 90 - 41 + decl * 180 / Math.PI;
+  return { rise: SOLAR_NOON - halfDay, set: SOLAR_NOON + halfDay, noonAlt };
+}
+// Güneş sıcaklığı (0–1): doğum/batım ve gece 1, yaz öğleni 0, kış öğleni en az ~0.25
+function sunWarmth(d) {
+  const { rise, set, noonAlt } = sunTimes(d);
+  const h = d.getHours() + d.getMinutes() / 60;
+  if (h <= rise || h >= set) return 1;
+  const u = (h - rise) / (set - rise);
+  const dayWarm = 1 - Math.sin(Math.PI * u);
+  const season = Math.max(0, Math.min(1, (72.44 - noonAlt) / (72.44 - 25.56)));
+  const minWarm = season * 0.26;
+  return minWarm + (1 - minWarm) * dayWarm;
+}
+function ensureArc(av) {
+  let svg = av.querySelector('.av-arc');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'av-arc');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML =
+      '<circle class="av-arc-moon" cx="50" cy="50" r="42" vector-effect="non-scaling-stroke"/>' +
+      '<circle class="av-arc-sun" cx="50" cy="50" r="34" vector-effect="non-scaling-stroke"/>';
+    av.appendChild(svg);
+  }
+  return svg;
+}
+function ensureWhisper(av) {
+  let w = av.querySelector('.av-whisper');
+  if (!w) {
+    w = document.createElement('span');
+    w.className = 'av-whisper';
+    w.setAttribute('aria-live', 'polite');
+    w.setAttribute('aria-atomic', 'true');
+    av.appendChild(w);
+  }
+  return w;
 }
 function paintSky() {
-  const p = moonPhase();
+  const now = skyNow();
+  const p = moonPhase(now.getTime());
   document.querySelectorAll('#avatar').forEach(av => {
+    ensureArc(av);
+    ensureWhisper(av);
     const moon = av.querySelector('.av-moon');
     if (!moon) return;
     let svg = av.querySelector('.moon-shade');
@@ -271,110 +345,229 @@ function paintSky() {
       svg.setAttribute('class', 'moon-shade');
       svg.setAttribute('viewBox', '0 0 480 480');
       svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = '<defs><filter id="msb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><path filter="url(#msb)"/>';
+      svg.innerHTML = '<path shape-rendering="crispEdges"/>';
       moon.after(svg);
     }
     // dolunaya yakınken gölge çizilmez
     svg.querySelector('path').setAttribute('d', Math.abs(p - .5) < .02 ? '' : shadePath(p));
     av.title = 'Gündüz / gece · bu gece: ' + phaseName(p);
   });
-  // Güneşin sıcaklığı: öğlen 0 (parlak), sabah ve akşam 1 (turuncu)
-  const h = new Date().getHours() + new Date().getMinutes() / 60;
-  const warm = h < 6 || h > 20 ? 1 : 1 - Math.sin(Math.PI * Math.min(1, Math.max(0, (h - 6) / 14)));
-  root.style.setProperty('--sun-warm', warm.toFixed(2));
+  root.style.setProperty('--sun-warm', sunWarmth(now).toFixed(2));
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintSky); else paintSky();
+
+/* ==========================================================================
+   Tutulma anı: yeni aya ±12 saatte (gündüz) güneş tutulması, dolunaya ±12 saatte (gece) ay tutulması.
+   Sayfa açılışından 8 sn sonra başlar, 6 sn sürer (2 sn giriş, 2 sn tam, 2 sn çıkış), oturumda bir kez.
+   Test için: ?tutulma=gunes veya ?tutulma=ay (1 sn sonra, evreden bağımsız)
+   ========================================================================== */
+const ECLIPSE_KEY = 'btylmz.eclipse';
+const ECLIPSE_WIN = 0.5 / SYNODIC; // ±12 saat
+const sstore = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* özel mod vb. */ } }
+};
+
+function playEclipse(type) {
+  const avatars = document.querySelectorAll('#avatar');
+  if (!avatars.length) return false;
+  const reduced = isReduced();
+  const cls = type === 'sun' ? 'eclipse-sun' : 'eclipse-moon';
+  const dur = reduced ? 2600 : 6100;
+
+  avatars.forEach(av => {
+    av.classList.remove('eclipse-sun', 'eclipse-moon', 'eclipse-still');
+    av.querySelectorAll('.av-ecl-stage, .av-ecl-corona').forEach(n => n.remove());
+
+    if (type === 'sun' && !reduced) {
+      const st = document.createElement('span');
+      st.className = 'av-ecl-stage';
+      st.setAttribute('aria-hidden', 'true');
+      st.innerHTML = '<span class="av-ecl-disc"></span>';
+      av.appendChild(st);
+    }
+    const cor = document.createElement('span');
+    cor.className = 'av-ecl-corona';
+    cor.setAttribute('aria-hidden', 'true');
+    av.appendChild(cor);
+
+    void av.offsetWidth;
+    av.classList.add(cls);
+    if (reduced) av.classList.add('eclipse-still');
+
+    setTimeout(() => {
+      av.classList.remove(cls, 'eclipse-still');
+      av.querySelectorAll('.av-ecl-stage, .av-ecl-corona').forEach(n => n.remove());
+    }, dur);
+  });
+  return true;
+}
+
+function initEclipse() {
+  const param = (new URLSearchParams(location.search).get('tutulma') || '').toLowerCase();
+  const forced = param === 'gunes' || param === 'güneş' ? 'sun' : (param === 'ay' ? 'moon' : null);
+  if (forced) {
+    setTimeout(() => playEclipse(forced), 1000);
+    return;
+  }
+  if (sstore.get(ECLIPSE_KEY) === '1') return;
+  setTimeout(() => {
+    if (sstore.get(ECLIPSE_KEY) === '1') return;
+    if (!document.querySelector('#avatar')) return;
+    const p = moonPhase(skyNow().getTime());
+    const theme = curTheme();
+    const nearNew = p <= ECLIPSE_WIN || p >= 1 - ECLIPSE_WIN;
+    const nearFull = Math.abs(p - 0.5) <= ECLIPSE_WIN;
+    const type = nearNew && theme === 'light' ? 'sun' : (nearFull && theme === 'dark' ? 'moon' : null);
+    if (!type) return;
+    if (playEclipse(type)) sstore.set(ECLIPSE_KEY, '1');
+  }, 8000);
+}
+
+function bootSky() {
+  paintSky();
+  initEclipse();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSky); else bootSky();
 setInterval(paintSky, 10 * 60 * 1000);
 
 /* ==========================================================================
-   Kartın arka yüzü: avatara uzun basınca (≈0,55 sn) kart döner, arkada kısa bir cümle.
-   Arka yüze dokununca, Esc'ye basınca ya da 9 sn sonra geri döner.
-   Avatar sonradan da oluşabileceği için (ben son ekranı) olaylar belgeye bağlı.
+   Gizli cümle: avatara uzun basınca (≈0,55 sn) güneşin/ayın içinde kısa bir cümle belirir.
+   8 sn sonra, avatara ya da başka yere dokununca, ya da Esc ile kaybolur.
+   Avatar sonradan da oluşabileceği için olaylar belgeye bağlı.
    ========================================================================== */
 const BACK_LINES = [
-  'ön yüz bir isim taşır. arka yüz, ismin unuttuklarını.',
-  'buraya bakmak için durman gerekti.',
-  'ters dönen kart mıydı, sen mi?',
-  'arkası boş değil. yalnızca sessiz.',
-  'her yüzün bir arkası var. bu, onun arkası.',
-  'burada yazan, ön yüzün susturduğu.',
-  'bir şeyi çevirmek, ona ilk kez bakmaktır.'
+  'gördüğün ışık çoktan yola çıkmıştı.',
+  'uzun bakılan şey, bir süre sonra bakanı tanır.',
+  'bekleyene gösterir. bakana değil.',
+  'parladığı için değil, söneceği için görünür.',
+  'buradayım. sen fark edene kadar da buradaydım.',
+  'bazı mesafeler, yaklaştıkça kararır.',
+  'tutunca durur gibi görünür. durmaz.'
 ];
-let pressT = 0, pressed = false, swallowClick = false, backT = 0, lastLine = -1, flipping = false;
-const reduceFlip = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pressT = 0, pressed = false, holdingAv = null, swallowClick = false, swallowT = 0, backT = 0, clearT = 0, lastLine = -1, activeAv = null;
 
-function flipCard(card, toBack) {
-  if (flipping) return;
-  flipping = true;
+function startArc(av) {
+  if (isReduced()) return;
+  ensureArc(av);
+  if (holdingAv && holdingAv !== av) holdingAv.classList.remove('holding');
+  holdingAv = av;
+  av.classList.remove('holding');
+  av.classList.add('arc-reset');
+  void av.offsetWidth;
+  av.classList.remove('arc-reset');
+  av.classList.add('holding');
+}
+function stopArc(av) {
+  const target = av || holdingAv;
+  if (!target) return;
+  target.classList.remove('holding');
+  if (holdingAv === target) holdingAv = null;
+}
+
+function armSwallow() {
+  swallowClick = true;
+  clearTimeout(swallowT);
+}
+function releaseSwallowSoon() {
+  if (!swallowClick) return;
+  clearTimeout(swallowT);
+  swallowT = setTimeout(() => { swallowClick = false; }, 400);
+}
+
+function hideWhisper(av) {
+  const target = av || activeAv;
+  if (!target) return;
   clearTimeout(backT);
-  const swap = () => {
-    if (toBack) {
-      let face = card.querySelector('.back-face');
-      if (!face) {
-        face = document.createElement('button');
-        face.type = 'button';
-        face.className = 'back-face';
-        face.addEventListener('click', () => flipCard(card, false));
-        card.appendChild(face);
-      }
-      let i; do { i = Math.floor(Math.random() * BACK_LINES.length); } while (i === lastLine && BACK_LINES.length > 1);
-      lastLine = i;
-      face.innerHTML = '<q></q><small>dokun: geri çevir</small>';
-      face.querySelector('q').textContent = BACK_LINES[i];
-      face.setAttribute('aria-label', BACK_LINES[i] + ' Kartı geri çevir');
-      card.classList.add('flipped');
-      face.focus({ preventScroll: true });
-      backT = setTimeout(() => flipCard(card, false), 9000);
-    } else {
-      card.classList.remove('flipped');
-      const av = card.querySelector('#avatar');
-      if (av && document.activeElement && document.activeElement.classList.contains('back-face')) av.focus({ preventScroll: true });
-    }
-  };
-  if (reduceFlip()) { swap(); flipping = false; return; }
-  card.classList.add('flipping', 'flip-out');
-  setTimeout(() => {
-    swap();
-    // diğer yandan gelir
-    card.classList.remove('flipping');
-    card.style.rotate = 'y -90deg';
-    card.classList.remove('flip-out');
-    void card.offsetWidth;
-    card.classList.add('flip-in');
-    card.style.rotate = '';
-    setTimeout(() => { card.classList.remove('flip-in'); flipping = false; }, 520);
-  }, 280);
+  clearTimeout(clearT);
+  target.classList.remove('whisper');
+  if (activeAv === target) activeAv = null;
+  const w = target.querySelector('.av-whisper');
+  if (w) {
+    if (isReduced()) w.textContent = '';
+    else clearT = setTimeout(() => { if (!target.classList.contains('whisper')) w.textContent = ''; }, 400);
+  }
+}
+
+function showWhisper(av) {
+  if (activeAv && activeAv !== av) hideWhisper(activeAv);
+  clearTimeout(backT);
+  clearTimeout(clearT);
+  const existed = !!av.querySelector('.av-whisper');
+  const w = ensureWhisper(av);
+  let i;
+  do { i = Math.floor(Math.random() * BACK_LINES.length); } while (i === lastLine && BACK_LINES.length > 1);
+  lastLine = i;
+  const line = BACK_LINES[i];
+  if (existed) w.textContent = line;
+  else requestAnimationFrame(() => { if (av.classList.contains('whisper')) w.textContent = line; });
+  av.classList.add('whisper');
+  activeAv = av;
+  backT = setTimeout(() => hideWhisper(av), 8000);
 }
 
 document.addEventListener('pointerdown', e => {
   const av = e.target.closest && e.target.closest('#avatar');
+  if (activeAv) {
+    if (av === activeAv) {
+      // Açık cümleyi kapatırken tema değişmesin
+      armSwallow();
+      hideWhisper(activeAv);
+      return;
+    }
+    hideWhisper(activeAv);
+    if (!av) return;
+  }
   if (!av || e.button > 0) return;
-  const card = av.closest('.card');
-  if (!card || card.classList.contains('flipped')) return;
   pressed = { x: e.clientX, y: e.clientY };
+  startArc(av);
   clearTimeout(pressT);
   pressT = setTimeout(() => {
     if (!pressed) return;
-    swallowClick = true;
+    pressed = false;
+    armSwallow();
     if (window.buzz) window.buzz([10, 40, 18]);
     window.track('card_flip');
-    flipCard(card, true);
+    showWhisper(av);
+    stopArc(av);
   }, 550);
 });
-const unpress = () => { pressed = false; clearTimeout(pressT); };
+const unpress = () => {
+  pressed = false;
+  clearTimeout(pressT);
+  stopArc();
+  releaseSwallowSoon();
+};
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, unpress, true));
+window.addEventListener('blur', unpress);
 // parmak kayarsa uzun basış sayılmaz
-document.addEventListener('pointermove', e => { if (pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 12) unpress(); }, { passive: true });
-// Uzun basıştan sonra gelen tıklama kimliği değiştirmesin
+document.addEventListener('pointermove', e => {
+  if (pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 12) unpress();
+}, { passive: true });
+// Uzun basıştan ya da cümleyi kapatmaktan sonra gelen tıklama temayı değiştirmesin
 document.addEventListener('click', e => {
-  if (swallowClick && e.target.closest && e.target.closest('#avatar')) { e.stopPropagation(); e.preventDefault(); }
-  swallowClick = false;
+  if (swallowClick) {
+    swallowClick = false;
+    clearTimeout(swallowT);
+    if (e.target.closest && e.target.closest('#avatar')) {
+      e.stopPropagation();
+      e.preventDefault();
+      return;
+    }
+  }
+  if (activeAv) {
+    const onAv = e.target.closest && e.target.closest('#avatar') === activeAv;
+    hideWhisper(activeAv);
+    if (onAv) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }
 }, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#avatar')) e.preventDefault(); });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  const card = document.querySelector('.card.flipped');
-  if (card) { e.stopPropagation(); flipCard(card, false); }
+  if (e.key !== 'Escape' || !activeAv) return;
+  e.stopPropagation();
+  hideWhisper(activeAv);
 }, true);
 
 /* ==========================================================================
