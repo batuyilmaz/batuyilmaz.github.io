@@ -550,6 +550,8 @@
     var cabinX = Math.round(cabinNx * lw);
     var cabinY = nearHillY(cabinNx, m) + 1;
     drawCozyCabin(cabinX, cabinY, isNight, tick);
+    if (window.placeHut) window.placeHut(cabinX * state.pix / canvas.width,
+      ((cabinY - 4) * state.pix + state.offsetY) / canvas.height);
 
     /* Manzara Katmanı 5: Alt bilgi yazısı için en alttaki koyu ön toprak bandı */
     var fgRim = isNight ? '#0e172a' : '#355c54';
