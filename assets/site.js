@@ -31,7 +31,7 @@ const store = {
     if (document.hidden) { last = 0; requestAnimationFrame(tick); return; }
     if (last && t - t0 > 1500) { sum += t - last; n++; }
     last = t;
-    if (n >= 90) { if (sum / n > 28) root.classList.add('lite'); return; }
+    if (n >= 90) { if (sum / n > 28 && !window.Sahne) root.classList.add('lite'); return; }   // canlı Dünya kendi hızını izler (canli.js)
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -195,16 +195,19 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
    Seçim btylmz.theme'de tutulur; seçim yoksa cihaz temasını izler.
    Tema değişince "btylmz:theme" olayı yayınlanır (arka plan canvas'ları dinler).
    ========================================================================== */
+const PIKSEL = root.dataset.tasarim === 'piksel';   // iki tasarım var: uzay (/) ve piksel (/piksel/)
 const THEME_KEY = 'btylmz.theme';
 const lightMQ = matchMedia('(prefers-color-scheme: light)');
 const curTheme = () => root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 function setTheme(t, animate) {
+  if (root.hasAttribute('data-sabit')) return;   // Ben, 404 ve gizlilik: hep karanlık uzay
   const apply = () => {
     root.setAttribute('data-theme', t);
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#fbfbfd' : '#050507');
+    if (m) m.setAttribute('content', !PIKSEL ? '#000000' : t === 'light' ? '#fbfbfd' : '#050507');
     window.dispatchEvent(new CustomEvent('btylmz:theme', { detail: t }));
   };
+  if (animate && window.gecis && window.gecis(t, apply)) return;   // canlı Dünya varsa güneş/ay geçişi (canli.js)
   if (animate && document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // geçiş iptal olursa (sekme gizlendi vb.) konsola hata düşmesin
     const vt = document.startViewTransition(apply);
@@ -220,10 +223,29 @@ function toggleTheme() {
   if (window.buzz) window.buzz(8);
 }
 window.toggleTheme = toggleTheme;
+// Tasarım simgesi: seçim hatırlanır, bağlantı öbür tasarımı açar
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-tasarim-sec]');
+  if (!a) return;
+  store.set('btylmz.tasarim', a.dataset.tasarimSec);
+  window.track('design_toggle', { design: a.dataset.tasarimSec });
+});
 // Avatar sonradan da oluşabilir: olay belgeye bağlı.
 // Uzun basış (gizli cümle) sonrası gelen tıklama aşağıdaki yakalama dinleyicisinde yutulur.
 document.addEventListener('click', e => {
   if (e.target.closest && e.target.closest('#avatar')) toggleTheme();
+});
+
+// "Geri" ile bellekten açılan sayfa eski seçimlerle kalmasın: tercihleri yeniden oku
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  const izin = store.get(KEY);
+  if ((izin === 'granted' || izin === 'denied') && izin !== state) { state = izin; if (izin === 'granted') startGA(); else stopGA(); }
+  const tema = store.get(THEME_KEY);
+  if ((tema === 'light' || tema === 'dark') && tema !== curTheme()) setTheme(tema, false);
+  // Ana sayfalarda görünen tasarım geçerli seçimdir
+  const sec = store.get('btylmz.tasarim'), bu = PIKSEL ? 'piksel' : 'uzay';
+  if (sec && sec !== bu && document.querySelector('[data-tasarim-sec]')) store.set('btylmz.tasarim', bu);
 });
 
 // Kullanıcı seçmediyse cihaz teması değişince uy
@@ -269,7 +291,8 @@ function phaseName(p) {
 // Ayın karanlık kısmının yolu. Görselde ay diski (240,240) merkezli, 192 yarıçaplı; görsel 40×40 piksel
 // ızgaradan büyütüldüğü için (hücre 12px) gölge de aynı ızgarada basamak basamak çizilir.
 // Büyüyen ayda (p<.5) terminatörün solu, küçülende sağı karanlık: k = cos(2πp).
-function shadePath(p, cx = 240, cy = 240, r = 192, cell = 12) {
+// Piksel tasarımda gölge 12px'lik ızgarada basamak basamak
+function shadePathPiksel(p, cx = 240, cy = 240, r = 192, cell = 12) {
   const k = Math.cos(p * 2 * Math.PI), n = Math.round(2 * cx / cell);
   let d = '';
   for (let j = 0; j < n; j++) {
@@ -283,6 +306,12 @@ function shadePath(p, cx = 240, cy = 240, r = 192, cell = 12) {
     if (a >= 0) d += `M${a * cell},${j * cell}h${(b - a + 1) * cell}v${cell}h${-(b - a + 1) * cell}Z`;
   }
   return d;
+}
+function shadePath(p, cx = 240, cy = 240, r = 193) {
+  const k = Math.cos(p * 2 * Math.PI), wax = p < .5, rx = Math.abs(k) * r;
+  // Karanlık kenar yarım daire, terminatör yarım elips (büyüyende sol, küçülende sağ taraf karanlık)
+  const q = r + 40;   // dış kenar diskten taşar, kırpma keser: bulanıklık yalnızca terminatörde kalır
+  return `M${cx},${cy - q}A${q},${q} 0 0 ${wax ? 0 : 1} ${cx},${cy + q}L${cx},${cy + r}A${rx},${r} 0 0 ${(k > 0) === wax ? 0 : 1} ${cx},${cy - r}Z`;
 }
 // 41°K (İstanbul) için gün doğumu, gün batımı ve öğlen güneş yüksekliği
 function sunTimes(d) {
@@ -333,7 +362,7 @@ function ensureWhisper(av) {
 }
 function paintSky() {
   const now = skyNow();
-  const p = moonPhase(now.getTime());
+  const p = window.ayEvre = moonPhase(now.getTime());
   document.querySelectorAll('#avatar').forEach(av => {
     ensureArc(av);
     ensureWhisper(av);
@@ -345,11 +374,11 @@ function paintSky() {
       svg.setAttribute('class', 'moon-shade');
       svg.setAttribute('viewBox', '0 0 480 480');
       svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = '<path shape-rendering="crispEdges"/>';
+      svg.innerHTML = PIKSEL ? '<path shape-rendering="crispEdges"/>' : '<defs><filter id="ayf" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="ayk"><circle cx="240" cy="240" r="196"/></clipPath></defs><g clip-path="url(#ayk)"><path filter="url(#ayf)"/></g>';
       moon.after(svg);
     }
     // dolunaya yakınken gölge çizilmez
-    svg.querySelector('path').setAttribute('d', Math.abs(p - .5) < .02 ? '' : shadePath(p));
+    svg.querySelector('path').setAttribute('d', Math.abs(p - .5) < .02 ? '' : (PIKSEL ? shadePathPiksel : shadePath)(p));
     av.title = 'Gündüz / gece · bu gece: ' + phaseName(p);
   });
   root.style.setProperty('--sun-warm', sunWarmth(now).toFixed(2));

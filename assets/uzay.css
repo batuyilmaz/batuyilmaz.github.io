@@ -1,0 +1,111 @@
+/* Uzay sahnesi (yalnız ana sayfa): Dünya NASA verisinden, gökyüzü canlı. base.css ve sayfa içi stilden sonra yüklenir. */
+/* Uzayda gündüz de gökyüzü karanlık: gündüz teması gece renklerini kullanır, aydınlığı Dünya ve güneş verir */
+html[data-theme="light"]{--bg:#000;--o4:#ffd38a;--tx:#f7f7fa;--tx2:#c3c5cf;--tx3:#aeb1bd;--ac:#ffd9a0;
+  --bd:rgba(255,255,255,.12);--bt:rgba(255,255,255,.05);--card:rgba(10,12,18,.62);--surf:rgba(13,15,21,.97);--disk:#0a0a0d;
+  --hover:rgba(255,255,255,.08);--scrim:rgba(0,0,0,.6);--quote:#d9dae0;
+  --hl-soft:rgba(255,217,160,.10);--hl-line:rgba(255,217,160,.36);--hl-glow:rgba(255,217,160,.20);
+  --shadow:0 30px 60px -20px rgba(0,0,0,.75);--net-a:.9;color-scheme:dark}
+html:not([data-theme="light"]){--bg:#000;--tx2:#b4b5be;--tx3:#a3a4af}
+html .bg,html[data-theme="light"] .bg{background:#000}
+html .bg .orb{display:none}
+/* Sahne: 420 km'den kuzeye bakan tek kamera (sahne.js). --f kameranın odak uzaklığı; her şey ona göre ölçeklenir.
+   Ufuk ortada ekran merkezinin 0,127 f altında (genişte %64, telefonda %60). */
+:root{--f:max(68.8vw,78vh)}
+@supports (height:1svh){:root{--f:max(68.8vw,78svh)}}
+.yer{position:fixed;inset:0;z-index:0;pointer-events:none;background:#000;transform-origin:var(--ix,50%) var(--iy,72%)}
+/* Sabit fotoğraf: canlı sahnenin ilk karesi; her en-boy oranını örtecek genişlikte, ortadan yerleşir */
+.yer img{position:absolute;left:50%;top:50%;width:calc(var(--f)*1.4535);height:calc(var(--f)*1.282);max-width:none;translate:-50% -50%;transition:opacity 1.2s ease}
+@media (max-aspect-ratio:3/5){.yer img{width:calc(var(--f)*.7692)}}
+html[data-theme="light"] .yer .gece,html:not([data-theme="light"]) .yer .gunduz{opacity:0}
+#yorunge{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+html.canli #yorunge{opacity:1}
+html.sariliyor #yorunge{opacity:0;transition-duration:2s}
+html.canli .yer img{opacity:0;transition:opacity .5s ease .9s}
+/* Alt bilgi Dünya'nın üstünde okunsun: yalnızca hafif bir kararma */
+.yer-golge{position:fixed;z-index:3;left:0;right:0;bottom:0;height:170px;pointer-events:none;background:linear-gradient(to top,rgba(0,2,8,.8) 0,rgba(0,2,8,.62) 45%,rgba(0,2,8,.2) 78%,transparent)}
+/* Yazılar gökyüzünde kalır: blok ufkun üstündeki boşlukta */
+@media (min-width:900px){html .sky{padding:0 0 calc(36vh - 20px)}}
+@media (max-width:899px) and (min-height:521px){html .sky::before{flex-grow:44}html .sky::after{flex-grow:56}}
+html .stage{z-index:10}
+html.consent-open .stage{padding-bottom:0}   /* tercih bandı alt satırın üstüne gelir; kart yerinde kalır, güneşe değmez */
+html .halo{background:radial-gradient(ellipse closest-side,rgba(0,0,0,.82) 0,rgba(0,0,0,.72) 45%,transparent)}
+html[data-theme="light"] .foot .timer,html[data-theme="light"] .foot .legal,html[data-theme="light"] .foot .nefs-btn,.foot .timer,.foot .legal,.foot .nefs-btn{color:#d3d5de}
+html .foot .timer b,html .foot .legal a,html[data-theme="light"] .foot .timer b,html[data-theme="light"] .foot .legal a{color:#f4f5f8}
+html .foot{text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.name,html[data-theme="light"] .name{text-shadow:0 1px 14px rgba(0,0,0,.7)}
+html[data-theme="light"] .content::before{opacity:.10}
+html[data-theme="light"] .content::after,html[data-theme="light"] .lnk .lbl::after{filter:none}
+/* Güneş ve ay: gerçek açısal boyda (0,52° = 0,00908 f; genişte 9, telefonda 6 piksel), kadrajın sağ üstünde.
+   Kutu görselin kutusudur (ay diski %80'i), dokunma alanı ::before ile 48 px'e çıkar. */
+html .avatar,html[data-theme="light"] .avatar{--d:calc(var(--f)*.00908);--kutu:calc(var(--d)/.8);position:fixed;z-index:19;left:80%;top:15%;width:var(--kutu);height:var(--kutu);margin:calc(var(--kutu)/-2) 0 0 calc(var(--kutu)/-2);animation:none;transition:none;container-type:normal}
+@media (max-aspect-ratio:3/5){html .avatar,html[data-theme="light"] .avatar{left:78%;top:18%}}
+html[data-theme="light"] .avatar{--kutu:calc(var(--d)/.6)}   /* tutulma diski kutunun %60'ı: güneşle aynı boy */
+html .avatar::before{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;translate:-50% -50%;border-radius:50%}
+html .avatar img,html .avatar .moon-shade{image-rendering:auto}
+html .avatar .av-moon,html .avatar .moon-shade{rotate:none!important;scale:none!important;transform:none!important;transition:opacity 1s ease}
+html .avatar .moon-shade{fill:#000;opacity:.985}
+html .avatar .av-moon{filter:brightness(1.7) contrast(.8)}   /* yıldızlara göre pozlanan karede ay parlaktır */
+html[data-theme="light"] .avatar :is(.av-moon,.moon-shade){opacity:0}
+/* Ay: merceğin verdiği çok ince ışıma */
+html .avatar::after,html[data-theme="light"] .avatar::after,html:not([data-theme="light"]) .avatar::after{inset:-45%;-webkit-mask:none;mask:none;animation:none;filter:none!important;transition:opacity 1s ease;background:radial-gradient(circle closest-side,rgba(226,232,255,.30) 38%,rgba(214,224,255,.09) 66%,transparent)!important;opacity:1}
+html[data-theme="light"] .avatar::after{opacity:0}
+/* Güneş: aşırı pozlanmış beyaz disk ve dar parlama; ışın ve sarı hale yok */
+html .avatar .av-sun{position:absolute;left:50%;top:50%;width:calc(var(--d)*7);height:calc(var(--d)*7);translate:-50% -50%;rotate:none!important;scale:none!important;border-radius:50%;filter:none!important;pointer-events:none;transition:opacity 1.1s ease;
+  background:radial-gradient(circle closest-side,#fff 0 14.5%,rgba(255,253,248,.62) 17%,rgba(255,248,236,.24) 26%,rgba(236,240,255,.08) 48%,rgba(210,225,255,.02) 74%,transparent)}
+html:not([data-theme="light"]) .avatar .av-sun{opacity:0}
+/* Geçiş: önce güneş söner, ay aynı noktada belirir (gündüze dönerken tersi) */
+html.gecis:not([data-theme="light"]) .avatar :is(.av-moon,.moon-shade),html.gecis:not([data-theme="light"]) .avatar::after{transition-delay:1.2s}
+html.gecis[data-theme="light"] .avatar .av-sun{transition-delay:1.4s}
+/* Vizör halkası: açılışta bir kez, sonra yalnızca üstüne gelince ya da klavyeyle */
+.av-odak{position:absolute;left:50%;top:50%;width:34px;height:34px;translate:-50% -50%;border:1px solid rgba(255,255,255,.42);border-radius:50%;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.av-odak::after{content:'gece';position:absolute;left:50%;top:calc(100% + 6px);translate:-50%;font:500 12px/1 var(--font);color:#e4e6ee;letter-spacing:.02em}
+html:not([data-theme="light"]) .av-odak::after{content:'gündüz'}
+.avatar:is(.odakta,:hover,:focus-visible) .av-odak{opacity:1}
+.avatar:is(.whisper,.holding) .av-odak{opacity:0}
+html .avatar:focus-visible{outline:none}
+html .avatar .av-arc{inset:auto;left:50%;top:50%;width:44px;height:44px;translate:-50% -50%}
+/* Gizli cümle artık küçük diskin içine sığmaz: hemen altında, zeminsiz yazı */
+html .avatar.whisper{transform:none}
+html .avatar .av-whisper,html[data-theme="light"] .avatar .av-whisper{inset:auto;left:50%;top:calc(100% + 16px);width:168px;padding:0;translate:-50%;overflow:visible;border-radius:0;background:none;color:#f1f2f7;font-size:14px}
+@media (max-aspect-ratio:3/5){html .avatar .av-whisper,html[data-theme="light"] .avatar .av-whisper{top:auto;bottom:calc(100% + 16px);margin-left:-24px}}   /* dar telefonda isme binmesin, sağdan taşmasın */
+html[data-theme="light"] .avatar.whisper .av-sun,html .avatar.whisper .av-moon{filter:none!important}
+/* Kulübenin ışığı: Samsun (41,29K 36,33D). Canlıyken yeri sahne.js'ten gelir, sabit fotoğrafta kamera hesabından. */
+.isik{position:fixed;z-index:18;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;transform:translate(calc(50vw + var(--f)*.1223),calc(50vh + var(--f)*.2030))}
+@supports (height:1svh){.isik{transform:translate(calc(50vw + var(--f)*.1223),calc(50svh + var(--f)*.2030))}}
+.isik.uzak{visibility:hidden}
+html[data-theme="light"] .isik::before{width:4px;height:4px;opacity:.85;box-shadow:0 0 5px 1px rgba(255,196,104,.6)}
+.isik::before,.isik::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;translate:-50% -50%}
+.isik::before{width:5px;height:5px;background:#fff1cf;box-shadow:0 0 6px 2px rgba(255,196,104,.95),0 0 18px 5px rgba(255,160,60,.5)}
+.isik::after{width:26px;height:26px;border:1px solid rgba(255,214,150,.75);animation:cagri 5s ease-out infinite}
+@keyframes cagri{0%{scale:.25;opacity:0}12%{opacity:.8}50%,100%{scale:1.25;opacity:0}}
+body:has(.nefs.open) .isik{visibility:hidden}   /* söz kutusu açıkken ışık üstüne binmesin */
+.isik:focus-visible{outline:2px solid var(--ac);outline-offset:-4px}
+/* İniş: Dünya ışığa doğru büyür, ekran kararır, kulübe açılır */
+.perde{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
+html.inis .yer{transform:scale(9);transition:transform 1.5s cubic-bezier(.6,0,.9,.5)}
+html.inis .perde{opacity:1;pointer-events:auto;transition:opacity .6s ease .9s}
+html.inis :is(.stage,#net,.avatar,.isik,.yalin,.yer-golge){opacity:0;transition:opacity .5s}
+.kulube{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000;color:#f7f4ee}
+.kulube::backdrop{background:#000}
+.kulube[open]{animation:belir 1.1s ease both}
+@keyframes belir{from{opacity:0}}
+.kulube img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kulube[open] img{animation:yaklas 2.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes yaklas{from{transform:scale(1.12)}}
+.kulube-alt{position:absolute;left:0;right:0;bottom:0;padding:90px 24px calc(28px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(to top,rgba(0,2,6,.86),rgba(0,2,6,.55) 55%,transparent)}
+.kulube-alt p{max-width:34ch;margin:0 auto 18px;font-size:clamp(17px,2.2vh + 4px,22px);line-height:1.5;font-weight:500;text-wrap:balance;min-height:3em;display:grid;place-items:center;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.kulube-alt button{min-height:44px;padding:0 18px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,18,.5);color:#f1f1f5;font:600 14px/1 var(--font)}
+.kulube-alt button{margin:0 4px}
+.kulube-alt button:hover{background:rgba(255,255,255,.14)}
+.kulube-alt button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.foot .kucuk{margin-left:-14px;text-decoration:none}
+.foot .timer{text-wrap:balance}.foot .timer b{white-space:nowrap}
+@media (max-width:389px){.foot .kucuk{margin-left:-20px}}
+html.yalin .foot .yalin{color:#fff;opacity:.85;background:radial-gradient(circle,rgba(0,2,8,.6) 24%,transparent 62%)}   /* yazılar gizliyken tek görünen düğme: geri dönüş */
+html.yalin .foot .yalin:is(:hover,:focus-visible){opacity:1}
+html.yalin :is(.content,.timer,.nefs,.legal,.tasarim,#kulubeBag,.zeno,.yer-golge){visibility:hidden;pointer-events:none}
+html.lite .kulube[open],html.lite .kulube[open] img{animation:none}
+html.lite .isik::after{animation:none}
+@media (prefers-reduced-motion:reduce){.isik::after,.kulube[open],.kulube[open] img{animation:none}.yer img{transition:none}}
+.kucuk[hidden]{display:none}
+#kulubeBag{margin-right:4px}

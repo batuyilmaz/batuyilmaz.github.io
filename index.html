@@ -7,7 +7,8 @@
 <meta name="description" content="Batu Yılmaz'ın kişisel sayfası.">
 <meta name="theme-color" content="#050507">
 <meta name="color-scheme" content="dark light">
-<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var l=document.createElement('link');l.rel='preload';l.as='image';l.href='assets/'+(t==='light'?'sun':'moon')+'.webp?v=3';l.setAttribute('fetchpriority','high');document.head.appendChild(l);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
+<script>/* Tasarım: ziyaretçi pikseli seçtiyse oraya; /?tasarim=uzay seçimi geri alır */try{if(/[?&]tasarim=uzay\b/.test(location.search)){localStorage.setItem('btylmz.tasarim','uzay');history.replaceState(null,'','/')}else if(localStorage.getItem('btylmz.tasarim')==='piksel')location.replace('/piksel/'+location.search+location.hash)}catch(e){}</script>
+<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#000000')})();</script>
 <link rel="canonical" href="https://btylmz.com/">
 
 <meta property="og:type" content="website">
@@ -16,26 +17,26 @@
 <meta property="og:url" content="https://btylmz.com/">
 <meta property="og:title" content="Batu Yılmaz | btylmz">
 <meta property="og:description" content="Batu Yılmaz'ın kişisel sayfası.">
-<meta property="og:image" content="https://btylmz.com/assets/og.jpg?v=2">
+<meta property="og:image" content="https://btylmz.com/assets/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Batu Yılmaz — btylmz.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Batu Yılmaz | btylmz">
 <meta name="twitter:description" content="Batu Yılmaz'ın kişisel sayfası.">
-<meta name="twitter:image" content="https://btylmz.com/assets/og.jpg?v=2">
+<meta name="twitter:image" content="https://btylmz.com/assets/og.jpg?v=3">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 
 <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/pjs-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css?v=10">
+<link rel="stylesheet" href="assets/base.css?v=11">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Batu Yılmaz","alternateName":"btylmz","url":"https://btylmz.com/","sameAs":["https://www.youtube.com/@btylmz","https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8"]}</script>
-<noscript><style>.nefs-btn{display:none}html body .foot-row{flex-direction:column}html body .nefs-panel{position:static;transform:none;width:min(100%,380px);margin:4px auto 0;grid-template-rows:1fr;visibility:visible;opacity:1}</style></noscript>
+<noscript><style>.nefs-btn:not(.tasarim){display:none}html body .foot-row{flex-direction:column}html body .nefs-panel{position:static;transform:none;width:min(100%,380px);margin:4px auto 0;grid-template-rows:1fr;visibility:visible;opacity:1}</style></noscript>
 
 <style>
 /* ---- Simgeler ---- */
@@ -236,35 +237,32 @@ html.lite .content::after{animation:none;--ka:300deg}
 }
 
 </style>
-<script src="assets/site.js?v=10" defer></script>
-<link rel="stylesheet" href="assets/ufuk.css?v=b8720c8">
-<script src="assets/ufuk.js?v=b8720c8" defer></script>
-<script src="assets/manzara.js?v=b8720c8" defer></script>
+<script src="assets/site.js?v=14" defer></script>
+<link rel="stylesheet" href="assets/uzay.css?v=22">
+<script src="assets/uzay.js?v=4" defer></script>
+<script src="assets/sahne.js?v=5" defer></script>
+<script src="assets/canli.js?v=7" defer></script>
+
+
 </head>
 <body>
-<div id="skyTools">
-  <button type="button" id="skyToggle" aria-expanded="false" aria-controls="skyOptions">Gökyüzü</button>
-  <div id="skyOptions" role="group" aria-label="Gökyüzü görünümü" hidden>
-    <button data-view="original">Orijinal</button>
-    <button data-view="aurora" aria-pressed="true">Kutup ışıkları</button>
-    <button data-view="dusk">Gün batımı</button>
-    <button data-view="snow">Kar</button>
-    <button id="stillView">Sadece manzara</button>
-  </div>
-</div>
 <!-- Simgeler: site için çizilmiş ince çizgili SVG'ler (24×24, stroke 1.7). Harici kütüphane yok. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20c1.3-3.4 4-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></g></symbol><symbol id="i-envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8Q13 11 20.2 12Q13 13 12 20.2Q11 13 3.8 12Q11 11 12 3.8z"/></g></symbol><symbol id="i-share-nodes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/></g></symbol><symbol id="i-xmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-paper-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10.8 13.2"/><path d="M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5 17-6.2z"/></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 9V6.6A2.6 2.6 0 0 0 12.4 4H6.6A2.6 2.6 0 0 0 4 6.6v5.8A2.6 2.6 0 0 0 6.6 15H9"/></g></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.5-2.6z"/></g></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M7.3 9.6c3.2-.9 6.8-.6 9.6.9M7.9 12.6c2.6-.7 5.4-.4 7.6.8M8.5 15.5c1.9-.5 3.9-.3 5.6.6"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-piksel" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6v3h3v3h3v6h-3v3h-3v3H9v-3H6v-3H3V9h3V6h3zM9 6v3H6v6h3v3h6v-3h3V9h-3V6z" fill-rule="evenodd"/></symbol><symbol id="i-ev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3.5 11.5 12 4.5l8.5 7M6 10v9.5h12V10M10 19.5v-5h4v5"/></symbol><symbol id="i-kadraj" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20c1.3-3.4 4-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></g></symbol><symbol id="i-envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8Q13 11 20.2 12Q13 13 12 20.2Q11 13 3.8 12Q11 11 12 3.8z"/></g></symbol><symbol id="i-share-nodes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/></g></symbol><symbol id="i-xmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-paper-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10.8 13.2"/><path d="M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5 17-6.2z"/></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 9V6.6A2.6 2.6 0 0 0 12.4 4H6.6A2.6 2.6 0 0 0 4 6.6v5.8A2.6 2.6 0 0 0 6.6 15H9"/></g></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.5-2.6z"/></g></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M7.3 9.6c3.2-.9 6.8-.6 9.6.9M7.9 12.6c2.6-.7 5.4-.4 7.6.8M8.5 15.5c1.9-.5 3.9-.3 5.6.6"/></g></symbol></svg>
 
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
 <canvas id="net" aria-hidden="true"></canvas>
+<!-- Dünya: NASA Blue Marble / Black Marble verisinden; gece ve gündüz aynı kadrajda -->
+<div class="yer" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/5)" srcset="assets/sahne/gece-tel.webp?v=1"><img class="gece" src="assets/sahne/gece.webp?v=1" alt=""></picture><picture><source media="(max-aspect-ratio:3/5)" srcset="assets/sahne/gunduz-tel.webp?v=1"><img class="gunduz" src="assets/sahne/gunduz.webp?v=1" alt=""></picture><canvas id="yorunge"></canvas></div>
+<div class="yer-golge" aria-hidden="true"></div>
+<button type="button" class="isik" id="isik" aria-label="Küçük ışığa in" title="bir ışık açık kalmış"></button>
+<div class="perde" aria-hidden="true"></div>
+<!-- Güneş / ay: gerçek boyda, tema düğmesi (site.js); sahnedeki ışık bu noktadan gelir -->
+<button type="button" class="avatar" id="avatar" aria-label="Gündüz ve gece arasında geç" title="Gündüz / gece">
+  <span class="av-sun" aria-hidden="true"></span><img class="av-moon" src="assets/ay.webp?v=1" width="200" height="200" alt=""><span class="av-odak" aria-hidden="true"></span>
+</button>
 
 <div class="stage" id="stage">
   <main class="sky" id="card">
-
-    <!-- Profil yuvarlağı: gündüz güneş, gece ay. Dokununca tema değişir (site.js). -->
-    <button type="button" class="avatar" id="avatar" aria-label="Gündüz ve gece arasında geç" title="Gündüz / gece">
-      <img class="av-sun" src="assets/sun.webp?v=3" width="200" height="200" alt="" decoding="async"><img class="av-moon" src="assets/moon.webp?v=3" width="200" height="200" alt="" decoding="async">
-    </button>
 
     <!-- Geniş ekranda güneş/ay ile içerik arasındaki soluk gökkuşağı ufku -->
 
@@ -311,8 +309,11 @@ html.lite .content::after{animation:none;--ka:300deg}
             </div>
           </div>
         </section>
+        <button type="button" class="nefs-btn kucuk" id="kulubeBag" aria-label="Kulübeye in" title="Kulübe" hidden><svg class="i" aria-hidden="true"><use href="#i-ev"/></svg></button>
+        <a class="nefs-btn kucuk tasarim" href="/piksel/" data-tasarim-sec="piksel" aria-label="Piksel tasarıma geç" title="Piksel tasarım"><svg class="i" aria-hidden="true"><use href="#i-piksel"/></svg></a>
+        <button type="button" class="nefs-btn kucuk yalin" id="yalin" aria-pressed="false" aria-label="Sadece manzara" title="Sadece manzara"><svg class="i" aria-hidden="true"><use href="#i-kadraj"/></svg></button>
       </div>
-      <p class="legal">© <span id="year">2026</span> btylmz<span class="sep" aria-hidden="true">·</span><a href="/gizlilik">Gizlilik</a><span class="sep" aria-hidden="true">·</span><button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button></p>
+      <p class="legal">© <span id="year">2026</span> btylmz<span class="sep" aria-hidden="true">·</span><a href="/gizlilik">Gizlilik</a><span class="sep" aria-hidden="true">·</span><button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button><span class="sep" aria-hidden="true">·</span><a href="https://science.nasa.gov/earth/earth-observatory/" target="_blank" rel="noopener noreferrer" title="Dünya ve ay görüntüleri NASA verisinden" aria-label="Görüntüler: NASA (yeni sekmede açılır)" data-track="outbound_click" data-label="nasa">NASA</a></p>
     </div>
 
   </main>
@@ -335,6 +336,14 @@ html.lite .content::after{animation:none;--ka:300deg}
       <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></span><span class="lbl">Adresi kopyala</span>
     </button>
   </form>
+</dialog>
+
+<dialog class="kulube" id="kulube" aria-label="Göl kıyısındaki kulübe">
+  <img id="kulubeResim" alt="Gece, dağ gölünün kıyısında penceresi yanan küçük bir ahşap kulübe" data-gece="assets/kulube-gece.webp" data-gunduz="assets/kulube-gunduz.webp">
+  <div class="kulube-alt">
+    <p id="kulubeNot" aria-live="polite"></p>
+    <button type="button" id="kulubeBaska">Bir not daha</button><button type="button" id="kulubeCik">Yukarı çık</button>
+  </div>
 </dialog>
 
 <div class="zeno" id="zeno" aria-hidden="true"></div>
@@ -437,51 +446,19 @@ function daylight(t) {
 const isDark = () => root.getAttribute('data-theme') !== 'light';
 const TINT = ['#ffffff', '#ffffff', '#ffffff', '#dbe7ff', '#ffe9d6', '#e9dcff', '#d6fff0'];
 let stars = [], shoot = null, nextShoot = 0, sparks = [], constel = null, fadingConstels = [];
-function seedStars() {
-  const n = Math.round(Math.min(340, W * H / (W < 600 ? 2400 : 3600)));
-  stars = Array.from({ length: n }, () => {
-    const big = Math.random() < .1;
-    return {
-      x: Math.random() * W, y: Math.random() * H,
-      r: big ? 1.2 + Math.random() * .9 : .45 + Math.random() * .85,
-      a: big ? .95 : .4 + Math.random() * .5,         // temel parlaklık
-      s: .4 + Math.random() * 1.6,                     // yanıp sönme hızı
-      p: Math.random() * 6.283,                        // evre
-      c: TINT[Math.floor(Math.random() * TINT.length)],
-      big
-    };
-  });
-}
+// Yıldızlar gerçek katalogdan, sahne.js çizer; burada yalnızca takımyıldız için yerleri okunur
+let netBos = false;
 function sky(t) {
-  ctx.clearRect(0, 0, W, H);
-  const time = t / 1000;
-  for (const st of stars) {
-    // Yavaş nefes + ara sıra keskin parıltı
-    const tw = .6 + .4 * Math.sin(time * st.s + st.p);
-    const flare = st.big ? Math.max(0, Math.sin(time * .7 + st.p * 3) - .92) * 12 : 0;
-    const a = Math.min(1, st.a * tw + flare * .5);
-    // Piksel yıldız: 3px ızgaraya oturan kareler (Neon'un piksel tasarımı). Küçükler tek kare,
-    // parlaklar artı biçimi; parıltı anında kollar bir kare uzar.
-    const q = 3, x = Math.round(st.x / q) * q, y = Math.round(st.y / q) * q;
-    ctx.globalAlpha = a;
-    ctx.fillStyle = st.c;
-    if (!st.big) {
-      const s = st.r > .9 ? 3 : 2;
-      ctx.fillRect(x, y, s, s);
-    } else {
-      ctx.fillRect(x, y, q, q);
-      const arm = flare > .3 ? 2 : 1;
-      ctx.globalAlpha = a * .55;
-      for (let k = 1; k <= arm; k++) {
-        ctx.fillRect(x - k * q, y, q, q); ctx.fillRect(x + k * q, y, q, q);
-        ctx.fillRect(x, y - k * q, q, q); ctx.fillRect(x, y + k * q, q, q);
-      }
-    }
-  }
+  // Çizilecek bir şey yoksa tuvale dokunma: boş tam ekran katmanı her kare yenilemek pahalı
+  const dolu = shoot || constel || fadingConstels.length || sparks.length;
+  if (dolu || !netBos) ctx.clearRect(0, 0, W, H);
+  netBos = !dolu;
+  stars = window.sahne && isDark() ? window.sahne.yildizlar() : [];
   if (constel || fadingConstels.length) drawConstels(t);
   // Seyrek bir kayan yıldız (sıklığı yakalama özelliğinden etkilenmez)
-  if (!shoot && t > nextShoot) {
-    if (nextShoot) shoot = { x: Math.random() * W * .7, y: Math.random() * H * .35, vx: 7 + Math.random() * 4, vy: 2.5 + Math.random() * 2, life: 1 };
+  if (!isDark()) shoot = null;
+  else if (!shoot && t > nextShoot) {
+    if (nextShoot && window.sahne) { const x = W * (.08 + Math.random() * .6); shoot = { x, y: window.sahne.ufukY(x) + Math.random() * 26, vx: 5 + Math.random() * 3, vy: 1.6 + Math.random() * 1.4, life: 1 }; }   // göktaşı atmosferde yanar: ufuk hizasında
     nextShoot = t + 14000 + Math.random() * 16000;
   }
   if (shoot) {
@@ -496,7 +473,7 @@ function sky(t) {
   if (sparks.length) drawSparks();
   ctx.globalAlpha = 1;
 }
-function drawBackdrop(t) { if (isDark()) sky(t); else daylight(t); }
+function drawBackdrop(t) { sky(t); }
 
 /* ---- Yakalanan yıldızın gökkuşağı kıvılcımı ---- */
 const spectrum = () => {
@@ -523,8 +500,8 @@ function drawSparks() {
 }
 
 resize();
-seedStars(); seedMotes();
-addEventListener('resize', () => { resize(); seedStars(); seedMotes(); clearConstels(); if (reduce && ctx) drawBackdrop(0); }, { passive: true });
+seedMotes();
+addEventListener('resize', () => { resize(); seedMotes(); clearConstels(); if (reduce && ctx) drawBackdrop(0); }, { passive: true });
 addEventListener('btylmz:theme', () => { sparks = []; clearConstels(); if (reduce && ctx) drawBackdrop(0); });
 // Hareket azaltmada yıldızlar durağan çizilir
 if (reduce && ctx) drawBackdrop(0);
@@ -536,8 +513,7 @@ if (reduce && ctx) drawBackdrop(0);
 function clearConstels() { constel = null; fadingConstels = []; }
 function pickStar(x, y) {
   let best = null, bestD = 28;
-  for (const st of stars) {
-    if (!st.big) continue;
+  for (const st of window.sahne ? window.sahne.yildizlar() : stars) {
     const d = Math.hypot(x - st.x, y - st.y);
     if (d < bestD) { bestD = d; best = st; }
   }

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="tr" data-tasarim="piksel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>btylmz</title>
+<meta name="description" content="Batu Yılmaz'ın kişisel sayfası.">
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark light">
+<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/assets/'+(t==='light'?'sun':'moon')+'.webp?v=3';l.setAttribute('fetchpriority','high');document.head.appendChild(l);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
+<link rel="canonical" href="https://btylmz.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="btylmz">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://btylmz.com/">
+<meta property="og:title" content="Batu Yılmaz | btylmz">
+<meta property="og:description" content="Batu Yılmaz'ın kişisel sayfası.">
+<meta property="og:image" content="https://btylmz.com/assets/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Batu Yılmaz — btylmz.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batu Yılmaz | btylmz">
+<meta name="twitter:description" content="Batu Yılmaz'ın kişisel sayfası.">
+<meta name="twitter:image" content="https://btylmz.com/assets/og.jpg?v=3">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+
+<link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pjs-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css?v=11">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Batu Yılmaz","alternateName":"btylmz","url":"https://btylmz.com/","sameAs":["https://www.youtube.com/@btylmz","https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8"]}</script>
+<noscript><style>.nefs-btn:not(.tasarim){display:none}html body .foot-row{flex-direction:column}html body .nefs-panel{position:static;transform:none;width:min(100%,380px);margin:4px auto 0;grid-template-rows:1fr;visibility:visible;opacity:1}</style></noscript>
+
+<style>
+/* ---- Simgeler ---- */
+svg.i{display:block;width:1em;height:1em;fill:currentColor}
+
+/* ==========================================================================
+   Kart yok, yalnızca gökyüzü: içerik doğrudan arka planın üstünde durur.
+   base.css önce yüklenir; onu ezmek için "html .sınıf" yazılır.
+   main artık .card sınıfı taşımaz: cam zemin, kenarlık, gölge, gökkuşağı
+   üst çizgisi, eğilme ve uzun basışla dönme (site.js .card arar) devre dışı.
+   ========================================================================== */
+
+/* ---- Hale renkleri (yalnızca burada sabit değer; destekleyen tarayıcıda tema zemininden türetilir) ---- */
+html{--halo-0:rgba(5,5,7,.58);--halo-1:rgba(5,5,7,.18);--halo-at:70%}
+html[data-theme="light"]{--halo-0:rgba(251,251,253,.70);--halo-1:rgba(251,251,253,.26);--halo-at:68%}
+@supports (color:color-mix(in srgb,red 50%,transparent)){
+  html{--halo-0:color-mix(in srgb,var(--bg) 58%,transparent);--halo-1:color-mix(in srgb,var(--bg) 18%,transparent)}
+  html[data-theme="light"]{--halo-0:color-mix(in srgb,var(--bg) 70%,transparent);--halo-1:color-mix(in srgb,var(--bg) 26%,transparent)}
+}
+
+/* ---- Sahne ---- */
+html .stage{perspective:none;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+
+/* ---- Gökyüzü düzeni (telefon: tek dikey eksen, ortalı) ---- */
+html .sky{position:relative;flex:1 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10vh 0 6px;padding-top:10svh;transform:translate3d(0,var(--zy),0);transition:transform .22s cubic-bezier(.16,1,.3,1)}
+/* "Ben" sayfasına geçerken içerik söner (eski .card.out yerine) */
+html .sky.out{animation:lout .4s ease forwards;pointer-events:none}
+
+/* ---- Güneş / ay: 360px'te 144px, 390px'te 160px, 768px'te 184px ---- */
+html .avatar{--av:clamp(144px,min(53.333vw - 48px,6.349vw + 135.24px),184px);z-index:2;width:var(--av);height:var(--av);margin:0 0 24px;animation:dawn .8s cubic-bezier(.16,1,.3,1) both}
+/* Açılış doğuşu: transform kullanır (.rv "translate" kullanır, çakışmaz); tıklamayı engellemez */
+@keyframes dawn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+
+/* ---- Ufuk çizgisi (yalnızca geniş ekranda) ---- */
+
+/* ---- İçerik ve hale ---- */
+.content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+/* Tek, kenarsız hale: isim, alt yazı ve bağlantıların arkasında okunurluk için */
+.halo{position:absolute;z-index:-1;left:50%;top:50%;width:calc(100% + 180px);height:calc(100% + 150px);transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(ellipse closest-side,var(--halo-0) 0%,var(--halo-0) 35%,var(--halo-1) var(--halo-at),transparent 100%)}
+
+/* ---- İsim ve daktilo satırı ---- */
+.name{position:relative;display:inline-flex;justify-content:center;white-space:nowrap;min-height:1.2em;line-height:1.2;cursor:pointer;-webkit-user-select:none;user-select:none;font-size:2.1rem;font-weight:800;letter-spacing:-.6px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.name .k{white-space:pre}
+.k{display:inline-block;will-change:transform;transition:color .2s,text-shadow .2s}
+.k.hot{color:var(--ac);text-shadow:0 0 16px var(--hl-glow)}
+.bio{min-height:1.45em;margin-top:8px;font-size:.95rem;font-weight:500;line-height:1.45;letter-spacing:.3px;color:var(--tx2)}
+.bio::after{content:'';display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:var(--ac);animation:blink 1s steps(1) infinite}
+
+/* ---- Bağlantılar: kutu yok, gökkuşağı alt çizgi ---- */
+.links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:28px}
+.lnk{display:inline-flex;align-items:center;gap:7px;min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;color:var(--tx);text-decoration:none;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:.1px;transition:opacity .2s}
+.lnk .ic{display:grid;place-items:center;font-size:15px;color:var(--tx2);transition:color .25s}
+.lnk .lbl{padding:3px 0 6px;background:linear-gradient(90deg,var(--spectrum)) left bottom/100% 1.5px no-repeat;transition:background-size .2s ease}
+.lnk:hover .lbl,.lnk:focus-visible .lbl{background-size:100% 2.5px}
+/* Gündüz: alt çizgi ayrı katmanda daha kalın ve doygun (filtre yazıyı etkilemesin diye ::after); gece aynı */
+html[data-theme="light"] .lnk .lbl{position:relative;background:none}
+html[data-theme="light"] .lnk .lbl::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--spectrum));filter:saturate(1.5) brightness(.85);transition:height .2s ease}
+html[data-theme="light"] .lnk:hover .lbl::after,html[data-theme="light"] .lnk:focus-visible .lbl::after{height:3px}
+.lnk:hover .ic,.lnk:focus-visible .ic{color:var(--ac)}
+.lnk:active{opacity:.7}
+.lnk:focus-visible,.copy:focus-visible,.soc:focus-visible,.nefs-btn:focus-visible,.timer:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mail{display:inline-flex;align-items:center}
+.copy{width:44px;height:44px;margin-left:-6px;display:grid;place-items:center;border-radius:12px;color:var(--tx3);font-size:.9rem;transition:color .2s,background-color .2s,transform .2s}
+.copy:hover{color:var(--tx);background:var(--hl-soft)}
+.copy:active{transform:scale(.9)}
+
+/* ---- Simgeler ---- */
+.social{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.soc{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--tx2);font-size:1.15rem;text-decoration:none;transition:color .25s,background-color .25s,transform .25s cubic-bezier(.4,0,.2,1)}
+.soc:hover{color:var(--tx);background:var(--hl-soft);transform:translateY(-2px)}
+html .soc.yt:hover{color:var(--tx);background:rgba(255,0,51,.12)}
+html .soc.sp:hover{color:var(--tx);background:rgba(29,185,84,.12)}
+.soc:active{transform:scale(.93)}
+
+/* ---- Alt bilgi: sayaç + söz düğmesi, altında yasal satır ---- */
+.foot{position:relative;z-index:3;margin-top:auto;padding-top:16px;display:flex;flex-direction:column;align-items:center}
+.foot-row{display:flex;align-items:center;justify-content:center}
+.timer{min-height:44px;padding:0 4px 0 10px;font-size:.75rem;font-weight:500;letter-spacing:.3px;color:var(--tx3);font-variant-numeric:tabular-nums;transition:color .2s}
+.timer:hover{color:var(--tx2)}
+.timer b{color:var(--tx2);font-weight:600}
+.legal{font-size:.75rem;line-height:1.4;text-align:center;color:var(--tx3)}
+/* Ayraçların iki yanı eşit (8px). Bağlantılar 44px dokunma alanını yatay dolguyla alır,
+   aynı miktarda negatif kenar boşluğu görsel aralığı büyütmez. */
+.legal .sep{margin:0 8px}
+.legal a,.linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:0 -8px;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal a:hover,.linkbtn:hover{color:var(--tx)}
+
+/* ---- Gündüz kontrastı: alt bilgi, sayaç, sosyal simgeler ve kopyala simgesi --tx2 (gece aynı) ---- */
+html[data-theme="light"] .legal,html[data-theme="light"] .timer,html[data-theme="light"] .soc,html[data-theme="light"] .copy{color:var(--tx2)}
+html[data-theme="light"] .timer:hover,html[data-theme="light"] .copy:hover{color:var(--tx)}
+
+/* ---- Gizli söz: sayacın yanında küçük kıvılcım, söz yukarı açılan panelde ---- */
+.nefs{display:flex;align-items:center}
+.nefs-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:var(--tx3);transition:color .25s,background-color .25s,rotate .5s cubic-bezier(.16,1,.3,1)}
+.nefs-btn:hover,.nefs.open .nefs-btn{color:var(--ac);background:var(--hl-soft)}
+.nefs.open .nefs-btn{rotate:45deg}
+.nefs-panel{position:absolute;left:50%;bottom:calc(100% + 4px);z-index:5;width:min(calc(100vw - 32px),380px);transform:translateX(-50%);display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;text-align:center;background:var(--surf);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--shadow);transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,visibility 0s linear .45s}
+.nefs.open .nefs-panel{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.nefs-inner{min-height:0;overflow:hidden}
+.nefs figure{padding:12px 16px 8px}
+.nefs-text{max-height:min(24vh,170px);margin:0;padding:0 4px;overflow-y:auto;scrollbar-width:thin;font-size:.78rem;font-style:italic;line-height:1.6;color:var(--quote);text-wrap:pretty}
+.nefs-by{display:block;margin-top:8px;padding-bottom:4px;font-size:.62rem;font-style:normal;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--ac)}
+.w{display:inline-block}
+.nefs.open .w{animation:word .5s ease both;animation-delay:calc(var(--i) * 22ms + 150ms)}
+@keyframes word{from{opacity:0;filter:blur(4px);translate:0 4px}to{opacity:1;filter:none;translate:0 0}}
+
+/* ---- Zeno yazısı ---- */
+.zeno{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;padding:0 24px;text-align:center;pointer-events:none;font-size:.78rem;font-style:italic;letter-spacing:.4px;color:var(--ac);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.zeno.on{opacity:1;transform:none}
+html.consent-open .zeno{display:none}
+
+/* ---- İletişim paneli ---- */
+.sheet{width:min(100%,520px);max-width:100%;max-height:92vh;max-height:92dvh;margin:auto auto 0;padding:0;overflow:auto;border:1px solid var(--bd);border-bottom:0;border-radius:26px 26px 0 0;background:var(--surf);color:var(--tx);box-shadow:0 -20px 60px rgba(0,0,0,.3);overscroll-behavior:contain}
+.sheet::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet[open]{animation:sheetIn .4s cubic-bezier(.16,1,.3,1)}
+.sheet-in{display:flex;flex-direction:column;gap:10px;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet-head{display:flex;align-items:center;justify-content:space-between}
+.sheet h2{font-size:1.05rem;font-weight:800}
+.sheet-x{width:44px;height:44px;margin-right:-10px;border-radius:12px;display:grid;place-items:center;color:var(--tx2);font-size:1rem}
+.sheet-x:hover{color:var(--tx);background:var(--bt)}
+.sheet-mail{margin-bottom:4px;font-size:.9rem;color:var(--tx2);word-break:break-all;-webkit-user-select:all;user-select:all}
+.act{display:flex;align-items:center;gap:6px;width:100%;min-height:54px;padding:0 16px;border-radius:16px;border:1px solid var(--bd);background:var(--bt);color:var(--tx);text-decoration:none;font-size:.95rem;font-weight:600;transition:background .2s,border-color .2s}
+.act:hover{background:var(--hover);border-color:var(--hl-line)}
+.act .ic{width:26px;display:grid;place-items:center;flex-shrink:0;font-size:1.1rem;color:var(--ac)}
+.act .lbl{flex:1;text-align:left;letter-spacing:.2px}
+@keyframes sheetIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (min-width:600px){.sheet{margin:auto;border-bottom:1px solid var(--bd);border-radius:26px}.sheet-in{padding-top:18px}}
+
+/* ---- Yatay telefon / çok kısa ekran: sığması için sıkışır ---- */
+@media (max-width:899px) and (max-height:520px){
+  html .sky{padding-top:5vh}
+  html .avatar{--av:96px;margin-bottom:14px}
+  .links{margin-top:16px}
+}
+
+/* ---- Dikey telefon / tablet (< 900px, yükseklik ≥ 521px): içerik bloğu optik merkezde ----
+   Üst kenar ile sayaç arasındaki boş alan, blok üstünde ve altında 38:62 bölünür;
+   böylece güneş/ay → simgeler bloğunun ortası bu alanın ~%44'üne oturur (390×844'te ≈%44,6).
+   Yer yetmezse boşluklar sıfıra iner; 360×640 kaydırmasız sığar. Yatay telefon kuralına dokunmaz. */
+@media (max-width:899px) and (min-height:521px){
+  html .sky{padding-top:16px}
+  html .sky::before,html .sky::after{content:'';flex:38 0 0;pointer-events:none}
+  html .sky::after{order:1;flex-grow:62}
+  html .foot{order:2;margin-top:0}
+}
+
+/* ---- Geniş ekran (≥ 900px): manzara düzeni ---- */
+@media (min-width:900px){
+  html .stage{padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+  /* Üst ve alt boşluk eşit: içerik bloğu tam dikey ortada, alt bilgi alttaki boşlukta */
+  /* Güneş/ay gökyüzünde sol üstte, küçük ve uzak (Batu'nun kararı); içerik ekranın ortasında, metinler ortalı.
+     Alttaki fazla dolgu bloğu optik merkeze (~%46) çeker. */
+  html .sky{display:grid;grid-template-columns:minmax(0,520px);grid-template-areas:"ct";justify-content:center;align-content:center;align-items:center;text-align:center;padding:96px 0 calc(96px + 6vh)}
+  /* Güneş/ay içerikle dengeli; ufuk çizgisi onunla aynı boyda */
+  /* Ay diski kutunun %80'i, güneş çekirdeği %60'ı: gözle aynı boyda görünsünler diye güneşin kutusu daha büyük (Neon'un önerisi).
+     Kutu merkezinden yerleşir, tema değişince gök cismi yerinde kalır. */
+  html .avatar{--avw:clamp(108px,10vw,144px);position:absolute;left:clamp(100px,10vw,144px);top:clamp(92px,13vh,124px);width:var(--avw);height:var(--avw);margin:calc(var(--avw) / -2) 0 0 calc(var(--avw) / -2);transition:width .9s cubic-bezier(.2,.9,.3,1),height .9s cubic-bezier(.2,.9,.3,1),margin .9s cubic-bezier(.2,.9,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+  html[data-theme="light"] .avatar{--avw:clamp(136px,12.5vw,180px)}
+  /* Küçük diskte gizli cümle okunur kalsın: kutu diskten taşar, yazı en az 13px */
+  html .avatar .av-whisper{inset:-34%;font-size:13px}
+  .content{grid-area:ct;align-items:center}
+  .halo{width:calc(100% + 240px);height:calc(100% + 200px)}
+  .name{font-size:3.4rem;letter-spacing:-1px}
+  .bio{font-size:1.05rem}
+  .links{justify-content:center}
+  .lnk{font-size:17px}
+  .social{justify-content:center}
+  html .foot{position:absolute;left:0;right:0;bottom:6px;margin:0;padding-top:0}
+}
+
+/* ---- Piksel manzara (/assets/manzara.js, Neon'un tasarımı) ----
+   Gündüzün en alt bandı koyu yeşil (#1b3230): alt bilgi orada açık renkte okunur.
+   Yumuşak CSS bulutları ana sayfada yok; yerlerine manzara betiğinin piksel bulutları. */
+html[data-theme="light"] .bg::before,html[data-theme="light"] .bg::after{display:none}
+html[data-theme="light"] .foot .timer,html[data-theme="light"] .foot .legal,html[data-theme="light"] .foot .nefs-btn{color:#dbe9e1}
+html[data-theme="light"] .foot .timer b,html[data-theme="light"] .foot .legal a{color:#f4faf6}
+
+/* ---- Hareketi azalt ---- */
+/* ---- Yazıları saran halka (Batu'nun seçimi: "kuyruklu yıldız çerçevesi") ----
+   Kılcal, yuvarlak köşeli çerçeve; çevresinde kuyruğu gökkuşağına dönen tek ışık dolaşır. */
+@property --ka{syntax:'<angle>';inherits:false;initial-value:0deg}
+.content::before,.content::after{content:'';position:absolute;z-index:-1;inset:-30px -46px;border-radius:30px;pointer-events:none;padding:1px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.content::before{background:var(--tx);opacity:.08}
+.content::after{padding:1.6px;background:conic-gradient(from var(--ka),transparent 0 74%,#a99bff 82%,#7cc4ff 87%,#8be3b0 91%,#ffe680 95%,#fff 99.2%,transparent 99.6%);animation:kuyruk 7s linear infinite}
+@keyframes kuyruk{to{--ka:360deg}}
+html[data-theme="light"] .content::before{opacity:.12}
+html[data-theme="light"] .content::after{filter:saturate(1.4) brightness(.85)}
+/* Dar telefonda çerçeve ekrandan taşmasın */
+@media (max-width:420px){.content::before,.content::after{inset:-24px -18px;border-radius:24px}}
+html.lite .content::after{animation:none;--ka:300deg}
+
+@media (prefers-reduced-motion:reduce){
+  html .avatar{animation:none}
+  .content::after{animation:none;--ka:300deg}
+  html .sky{transition:none}
+  .nefs.open .w{animation:none}
+}
+
+.tasarim{margin-left:-14px;text-decoration:none}
+</style>
+<script src="/assets/site.js?v=14" defer></script>
+<link rel="stylesheet" href="/assets/ufuk.css?v=b8720c8">
+<script src="/assets/ufuk.js?v=b8720c8" defer></script>
+<script src="/assets/manzara.js?v=b8720c8" defer></script>
+</head>
+<body>
+<div id="skyTools">
+  <button type="button" id="skyToggle" aria-expanded="false" aria-controls="skyOptions">Gökyüzü</button>
+  <div id="skyOptions" role="group" aria-label="Gökyüzü görünümü" hidden>
+    <button data-view="original">Orijinal</button>
+    <button data-view="aurora" aria-pressed="true">Kutup ışıkları</button>
+    <button data-view="dusk">Gün batımı</button>
+    <button data-view="snow">Kar</button>
+    <button id="stillView">Sadece manzara</button>
+  </div>
+</div>
+<!-- Simgeler: site için çizilmiş ince çizgili SVG'ler (24×24, stroke 1.7). Harici kütüphane yok. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-gezegen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.2" transform="rotate(-28 12 12)" stroke-dasharray="33 13" stroke-dashoffset="-1"/></g></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20c1.3-3.4 4-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></g></symbol><symbol id="i-envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8Q13 11 20.2 12Q13 13 12 20.2Q11 13 3.8 12Q11 11 12 3.8z"/></g></symbol><symbol id="i-share-nodes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/></g></symbol><symbol id="i-xmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-paper-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10.8 13.2"/><path d="M20.5 3.5l-6.2 17-3.5-7.3-7.3-3.5 17-6.2z"/></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 9V6.6A2.6 2.6 0 0 0 12.4 4H6.6A2.6 2.6 0 0 0 4 6.6v5.8A2.6 2.6 0 0 0 6.6 15H9"/></g></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.5-2.6z"/></g></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M7.3 9.6c3.2-.9 6.8-.6 9.6.9M7.9 12.6c2.6-.7 5.4-.4 7.6.8M8.5 15.5c1.9-.5 3.9-.3 5.6.6"/></g></symbol></svg>
+
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<div class="stage" id="stage">
+  <main class="sky" id="card">
+
+    <!-- Profil yuvarlağı: gündüz güneş, gece ay. Dokununca tema değişir (site.js). -->
+    <button type="button" class="avatar" id="avatar" aria-label="Gündüz ve gece arasında geç" title="Gündüz / gece">
+      <img class="av-sun" src="/assets/sun.webp?v=3" width="200" height="200" alt="" decoding="async"><img class="av-moon" src="/assets/moon.webp?v=3" width="200" height="200" alt="" decoding="async">
+    </button>
+
+    <!-- Geniş ekranda güneş/ay ile içerik arasındaki soluk gökkuşağı ufku -->
+
+    <div class="content">
+      <div class="halo" aria-hidden="true"></div>
+
+      <h1 class="name glitch rv" id="name" style="--i:1" data-text="Batu Yılmaz">Batu Yılmaz</h1>
+      <p class="bio rv" id="bio" style="--i:2" aria-hidden="true"><noscript>btylmz</noscript></p>
+
+      <nav class="links rv" style="--i:3" aria-label="Bağlantılar">
+        <a class="lnk" id="btnBen" href="/ben" data-mood="#ffbf7a,#a99bff,#f59ad0" data-track="click_ben">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <span class="lbl">Ben</span>
+        </a>
+        <span class="mail">
+          <a class="lnk" id="btnMail" href="mailto:btylmz8@gmail.com" aria-haspopup="dialog" data-mood="#7cc4ff,#a99bff,#8be3b0" data-track="contact_open">
+            <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-envelope"/></svg></span>
+            <span class="lbl">İletişim</span>
+          </a>
+          <button type="button" class="copy" id="copy" aria-label="E-posta adresini kopyala" title="Adresi kopyala" data-track="copy_email">
+            <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>
+          </button>
+        </span>
+      </nav>
+
+      <div class="social rv" style="--i:4">
+        <a class="soc yt" href="https://www.youtube.com/@btylmz" target="_blank" rel="noopener noreferrer" aria-label="YouTube (yeni sekmede açılır)" data-mood="#ff8a8a,#f59ad0,#a99bff" data-track="outbound_click" data-label="youtube"><svg class="i" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        <a class="soc sp" href="https://open.spotify.com/user/lpq8eu1de9nyc91cpsnokgis8" target="_blank" rel="noopener noreferrer" aria-label="Spotify (yeni sekmede açılır)" data-mood="#8be3b0,#7cc4ff,#ffe48a" data-track="outbound_click" data-label="spotify"><svg class="i" aria-hidden="true"><use href="#i-spotify"/></svg></a>
+        <button type="button" class="soc" id="share" aria-label="Sayfayı paylaş" title="Paylaş"><svg class="i" aria-hidden="true"><use href="#i-share-nodes"/></svg></button>
+      </div>
+    </div>
+
+    <div class="foot rv" style="--i:6">
+      <div class="foot-row">
+        <button type="button" class="timer" id="timer" title="Dokun: değiştir"><span id="timerLabel">ömründen eksilen:</span> <b id="timerVal">0 sn</b></button>
+        <section class="nefs" id="nefs" aria-label="Söz">
+          <button type="button" class="nefs-btn" id="nefsBtn" aria-expanded="false" aria-controls="nefsPanel" aria-label="Sözü göster"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></button>
+          <div class="nefs-panel" id="nefsPanel">
+            <div class="nefs-inner">
+              <figure>
+                <blockquote class="nefs-text" id="nefsText">“Suskunluk, tahtadan binittir. Suskunluk, deniz ehline telkindir. Seni yorgun düşüren suskunluk, öte yanın aşkını haykırmaktadır. Sen dersin ki niçin suskun acaba? O da der ki acaba kulağı nerde? Ben bağırmaktan sağır oldum, o ise habersiz. Keskin kulaklılar bu sözden sağır oldu.”</blockquote>
+                <figcaption class="nefs-by">Mesnevi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <a class="nefs-btn tasarim" href="/?tasarim=uzay" data-tasarim-sec="uzay" aria-label="Uzay tasarımına geç" title="Uzay tasarımı"><svg class="i" aria-hidden="true"><use href="#i-gezegen"/></svg></a>
+      </div>
+      <p class="legal">© <span id="year">2026</span> btylmz<span class="sep" aria-hidden="true">·</span><a href="/gizlilik">Gizlilik</a><span class="sep" aria-hidden="true">·</span><button type="button" class="linkbtn" data-consent-open>Çerez tercihleri</button></p>
+    </div>
+
+  </main>
+</div>
+
+<dialog class="sheet" id="contact" aria-labelledby="contactTitle">
+  <form method="dialog" class="sheet-in">
+    <div class="sheet-head">
+      <h2 id="contactTitle">İletişim</h2>
+      <button type="submit" class="sheet-x" aria-label="Kapat"><svg class="i" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+    </div>
+    <p class="sheet-mail">btylmz8@gmail.com</p>
+    <a class="act" href="mailto:btylmz8@gmail.com" data-track="contact_mailto">
+      <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-envelope"/></svg></span><span class="lbl">Mail uygulamasında aç</span>
+    </a>
+    <a class="act" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=btylmz8%40gmail.com" target="_blank" rel="noopener noreferrer" data-track="contact_gmail">
+      <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-paper-plane"/></svg></span><span class="lbl">Gmail'de yaz</span>
+    </a>
+    <button type="button" class="act" id="sheetCopy" data-track="copy_email">
+      <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></span><span class="lbl">Adresi kopyala</span>
+    </button>
+  </form>
+</dialog>
+
+<div class="zeno" id="zeno" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+// "card" adı kaldı: artık kart değil, içeriği taşıyan main (id="card" site.js ve geçmiş uyumluluk için korunur)
+const card = $('card'), stage = $('stage'), nameEl = $('name'), bio = $('bio'), toastEl = $('toast');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAIL = 'btylmz8@gmail.com';
+const T0 = performance.now();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const awake = () => new Promise(res => {
+  if (!document.hidden) return res();
+  const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); res(); } };
+  document.addEventListener('visibilitychange', f);
+});
+const track = (n, p) => window.track && window.track(n, p);
+const isLite = () => root.classList.contains('lite');
+
+/* ---- Sekme başlığı ---- */
+const homeTitle = document.title;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { document.title = 'geri dön.'; return; }
+  document.title = 'döndün.';
+  setTimeout(() => { if (!document.hidden) document.title = homeTitle; }, 1600);
+});
+
+/* ---- Atmosfer ---- */
+const CALM = ['#7cc4ff', '#b69cff', '#ff9fc8'];
+let base = CALM, colors = CALM;
+const mood = c => { colors = c; c.forEach((v, i) => root.style.setProperty('--o' + (i + 1), v)); };
+document.querySelectorAll('[data-mood]').forEach(el => {
+  const c = el.dataset.mood.split(',');
+  el.addEventListener('pointerenter', () => mood(c));
+  el.addEventListener('pointerleave', () => mood(base));
+});
+
+/* ---- İşaretçi (isimdeki kinetik harfler için) ---- */
+const ptr = { x: innerWidth / 2, y: innerHeight / 2, on: false };
+const setPtr = e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; };
+addEventListener('pointermove', setPtr, { passive: true });
+addEventListener('pointerdown', setPtr, { passive: true });
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') ptr.on = false; }, { passive: true });
+addEventListener('pointercancel', () => { ptr.on = false; }, { passive: true });
+root.addEventListener('mouseleave', () => { ptr.on = false; });
+
+/* ---- Arka plan canvas'ı ---- */
+const cv = $('net'), ctx = cv.getContext('2d');
+let W = 0, H = 0;
+function resize() {
+  if (!ctx) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  // Çizim birimi CSS pikseli: devicePixelRatio burada ölçeklenir
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+/* ---- Gündüz: çok yavaş süzülen pastel ışık benekleri ---- */
+const PASTEL = ['#9fd3ff', '#cdb8ff', '#ffc2dc', '#ffe0a8', '#b5f0d0', '#ffd0b5'];
+let motes = [];
+function seedMotes() {
+  const n = W < 600 ? 11 : 18;
+  motes = Array.from({ length: n }, () => {
+    const big = false;                       // bulutlar artık CSS'te; burada yalnızca küçük ışık benekleri
+    return {
+      x: Math.random() * W, y: Math.random() * H,
+      r: big ? 70 + Math.random() * 90 : 8 + Math.random() * 26,    // büyükler bulut, küçükler ışık beneği
+      vx: (Math.random() - .5) * .12, vy: -.03 - Math.random() * .09, // hafifçe yukarı süzülür
+      a: big ? .28 + Math.random() * .14 : .35 + Math.random() * .3,
+      s: .15 + Math.random() * .35, p: Math.random() * 6.283,
+      c: PASTEL[Math.floor(Math.random() * PASTEL.length)]
+    };
+  });
+}
+function daylight(t) {
+  ctx.clearRect(0, 0, W, H);
+  const time = t / 1000;
+  for (const m of motes) {
+    if (!reduce) {
+      m.x += m.vx + Math.sin(time * m.s + m.p) * .05;
+      m.y += m.vy;
+      if (m.y < -m.r) { m.y = H + m.r; m.x = Math.random() * W; }
+      if (m.x < -m.r) m.x = W + m.r; else if (m.x > W + m.r) m.x = -m.r;
+    }
+    const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+    g.addColorStop(0, m.c); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalAlpha = m.a * (.75 + .25 * Math.sin(time * m.s * 1.7 + m.p));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+/* ---- Gece: yanıp sönen yıldızlar (gündüz temasında yerine pastel benekler) ---- */
+const isDark = () => root.getAttribute('data-theme') !== 'light';
+const TINT = ['#ffffff', '#ffffff', '#ffffff', '#dbe7ff', '#ffe9d6', '#e9dcff', '#d6fff0'];
+let stars = [], shoot = null, nextShoot = 0, sparks = [], constel = null, fadingConstels = [];
+function seedStars() {
+  const n = Math.round(Math.min(340, W * H / (W < 600 ? 2400 : 3600)));
+  stars = Array.from({ length: n }, () => {
+    const big = Math.random() < .1;
+    return {
+      x: Math.random() * W, y: Math.random() * H,
+      r: big ? 1.2 + Math.random() * .9 : .45 + Math.random() * .85,
+      a: big ? .95 : .4 + Math.random() * .5,         // temel parlaklık
+      s: .4 + Math.random() * 1.6,                     // yanıp sönme hızı
+      p: Math.random() * 6.283,                        // evre
+      c: TINT[Math.floor(Math.random() * TINT.length)],
+      big
+    };
+  });
+}
+function sky(t) {
+  ctx.clearRect(0, 0, W, H);
+  const time = t / 1000;
+  for (const st of stars) {
+    // Yavaş nefes + ara sıra keskin parıltı
+    const tw = .6 + .4 * Math.sin(time * st.s + st.p);
+    const flare = st.big ? Math.max(0, Math.sin(time * .7 + st.p * 3) - .92) * 12 : 0;
+    const a = Math.min(1, st.a * tw + flare * .5);
+    // Piksel yıldız: 3px ızgaraya oturan kareler (Neon'un piksel tasarımı). Küçükler tek kare,
+    // parlaklar artı biçimi; parıltı anında kollar bir kare uzar.
+    const q = 3, x = Math.round(st.x / q) * q, y = Math.round(st.y / q) * q;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = st.c;
+    if (!st.big) {
+      const s = st.r > .9 ? 3 : 2;
+      ctx.fillRect(x, y, s, s);
+    } else {
+      ctx.fillRect(x, y, q, q);
+      const arm = flare > .3 ? 2 : 1;
+      ctx.globalAlpha = a * .55;
+      for (let k = 1; k <= arm; k++) {
+        ctx.fillRect(x - k * q, y, q, q); ctx.fillRect(x + k * q, y, q, q);
+        ctx.fillRect(x, y - k * q, q, q); ctx.fillRect(x, y + k * q, q, q);
+      }
+    }
+  }
+  if (constel || fadingConstels.length) drawConstels(t);
+  // Seyrek bir kayan yıldız (sıklığı yakalama özelliğinden etkilenmez)
+  if (!shoot && t > nextShoot) {
+    if (nextShoot) shoot = { x: Math.random() * W * .7, y: Math.random() * H * .35, vx: 7 + Math.random() * 4, vy: 2.5 + Math.random() * 2, life: 1 };
+    nextShoot = t + 14000 + Math.random() * 16000;
+  }
+  if (shoot) {
+    const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 12, shoot.y - shoot.vy * 12);
+    g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'transparent');
+    ctx.globalAlpha = shoot.life; ctx.strokeStyle = g; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(shoot.x - shoot.vx * 12, shoot.y - shoot.vy * 12); ctx.stroke();
+    shoot.hx = shoot.x; shoot.hy = shoot.y;          // ekranda görünen baş: yakalama buna göre ölçülür
+    shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life -= .018;
+    if (shoot.life <= 0 || shoot.x > W + 50) shoot = null;
+  }
+  if (sparks.length) drawSparks();
+  ctx.globalAlpha = 1;
+}
+function drawBackdrop(t) { if (isDark()) sky(t); else daylight(t); }
+
+/* ---- Yakalanan yıldızın gökkuşağı kıvılcımı ---- */
+const spectrum = () => {
+  const s = getComputedStyle(root).getPropertyValue('--spectrum').split(',').map(v => v.trim()).filter(Boolean);
+  return s.length ? s : ['#ffffff'];
+};
+function burst(x, y, vx) {
+  const cols = spectrum();
+  for (let i = 0; i < 22; i++) {
+    const a = Math.random() * 6.283, v = 1 + Math.random() * 3.4;
+    sparks.push({ x, y, vx: Math.cos(a) * v + vx * .12, vy: Math.sin(a) * v, life: 1, d: .045 + Math.random() * .035, c: cols[i % cols.length] });
+  }
+}
+function drawSparks() {
+  ctx.lineCap = 'round'; ctx.lineWidth = 1.5;
+  for (const p of sparks) {
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.strokeStyle = p.c;
+    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2); ctx.lineTo(p.x, p.y); ctx.stroke();
+    p.x += p.vx; p.y += p.vy; p.vx *= .9; p.vy = p.vy * .9 + .05; p.life -= p.d;
+  }
+  sparks = sparks.filter(p => p.life > 0);
+  ctx.lineCap = 'butt';
+}
+
+resize();
+seedStars(); seedMotes();
+addEventListener('resize', () => { resize(); seedStars(); seedMotes(); clearConstels(); if (reduce && ctx) drawBackdrop(0); }, { passive: true });
+addEventListener('btylmz:theme', () => { sparks = []; clearConstels(); if (reduce && ctx) drawBackdrop(0); });
+// Hareket azaltmada yıldızlar durağan çizilir
+if (reduce && ctx) drawBackdrop(0);
+
+/* ---- Takımyıldız ----
+   Gece temasında parlak (ışık çizgili) bir yıldıza 28px'ten yakın boş bir yere dokunulursa
+   yıldız seçilir; sonraki parlak yıldızlar 300ms'de uzayan ince gökkuşağı çizgileriyle bağlanır.
+   4 yıldız bağlanınca kısa bir an parlar, 3 sn'de söner. 6 sn yeni dokunuş olmazsa yavaşça söner. */
+function clearConstels() { constel = null; fadingConstels = []; }
+function pickStar(x, y) {
+  let best = null, bestD = 28;
+  for (const st of stars) {
+    if (!st.big) continue;
+    const d = Math.hypot(x - st.x, y - st.y);
+    if (d < bestD) { bestD = d; best = st; }
+  }
+  if (!best) return;
+  const now = performance.now();
+  // Önceki seçim 6 sn'yi aştıysa solmaya bırak, yeni takımyıldız başlat
+  if (constel && (constel.fadeAt || now - constel.lastTap >= 6000)) {
+    if (!constel.fadeAt) { constel.fadeAt = constel.lastTap + 6000; constel.fadeDur = 1500; }
+    fadingConstels.push(constel);
+    constel = null;
+  }
+  if (!constel) {
+    constel = { nodes: [{ st: best, t0: now }], edges: [], lastTap: now, doneAt: 0, fadeAt: 0, fadeDur: 0 };
+    window.buzz && window.buzz(6);
+    return;
+  }
+  if (constel.nodes.some(n => n.st === best)) return;
+  const prev = constel.nodes[constel.nodes.length - 1].st;
+  const cols = spectrum();
+  const baseI = constel.edges.length * 2;
+  constel.nodes.push({ st: best, t0: now });
+  constel.edges.push({
+    a: prev, b: best, t0: now,
+    c0: cols[baseI % cols.length],
+    c1: cols[(baseI + 1) % cols.length],
+    c2: cols[(baseI + 2) % cols.length]
+  });
+  constel.lastTap = now;
+  if (constel.nodes.length >= 4) {
+    constel.doneAt = now;
+    constel.fadeAt = now + 650; // 300ms çizim + 350ms kısa parıltı, ardından 3 sn'de söner
+    constel.fadeDur = 3000;
+    fadingConstels.push(constel);
+    constel = null;
+    window.buzz && window.buzz(12);
+    window.track && window.track('constellation');
+  } else {
+    window.buzz && window.buzz(6);
+  }
+}
+function drawOneConstel(c, t) {
+  if (!c.doneAt && !c.fadeAt && t - c.lastTap >= 6000) {
+    c.fadeAt = c.lastTap + 6000;
+    c.fadeDur = 1500;
+  }
+  const vis = c.fadeAt ? Math.max(0, 1 - Math.max(0, t - c.fadeAt) / c.fadeDur) : 1;
+  if (vis <= 0) return false;
+  let flash = 0;
+  if (c.doneAt) {
+    const dt = Math.max(0, t - c.doneAt);
+    if (dt >= 300 && dt < 420) flash = (dt - 300) / 120;
+    else if (dt >= 420 && dt < 820) flash = 1 - (dt - 420) / 400;
+  }
+  // Bağlantı çizgileri (1px, düşük opaklık, gökkuşağı tonlarında, ucundan uzayarak 300ms'de çizilir)
+  if (c.edges.length) {
+    ctx.lineCap = 'round';
+    for (const e of c.edges) {
+      const raw = Math.min(1, Math.max(0, (t - e.t0) / 300));
+      const p = 1 - Math.pow(1 - raw, 3);
+      const ex = e.a.x + (e.b.x - e.a.x) * p;
+      const ey = e.a.y + (e.b.y - e.a.y) * p;
+      const g = ctx.createLinearGradient(e.a.x, e.a.y, e.b.x, e.b.y);
+      g.addColorStop(0, e.c0);
+      g.addColorStop(.5, e.c1);
+      g.addColorStop(1, e.c2);
+      ctx.strokeStyle = g;
+      if (flash > 0) {
+        ctx.lineWidth = 3.5;
+        ctx.globalAlpha = .25 * flash * vis;
+        ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(ex, ey); ctx.stroke();
+      }
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = (.42 + .53 * flash) * vis;
+      ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(ex, ey); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
+  }
+  // Seçili parlak yıldızlar hafifçe büyür ve parlar
+  for (const n of c.nodes) {
+    const st = n.st;
+    const grow = Math.min(1, Math.max(0, (t - n.t0) / 220));
+    const ease = 1 - Math.pow(1 - grow, 3);
+    const amp = ease * vis;
+    const hr = st.r * (8 + 4 * ease + 3 * flash);
+    const g = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, hr);
+    g.addColorStop(0, st.c); g.addColorStop(1, 'transparent');
+    ctx.globalAlpha = (.35 + .3 * flash) * amp;
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(st.x, st.y, hr, 0, 6.283); ctx.fill();
+    const cr = st.r * (1 + .55 * ease + .25 * flash);
+    ctx.globalAlpha = Math.min(1, (.9 + .1 * flash) * amp);
+    ctx.fillStyle = st.c;
+    ctx.beginPath(); ctx.arc(st.x, st.y, cr, 0, 6.283); ctx.fill();
+    const L = st.r * (6.5 + 3 * ease + 3.5 * flash);
+    ctx.globalAlpha = (.65 + .35 * flash) * amp;
+    ctx.strokeStyle = st.c; ctx.lineWidth = .8;
+    ctx.beginPath();
+    ctx.moveTo(st.x - L, st.y); ctx.lineTo(st.x + L, st.y);
+    ctx.moveTo(st.x, st.y - L); ctx.lineTo(st.x, st.y + L);
+    ctx.stroke();
+  }
+  return true;
+}
+function drawConstels(t) {
+  if (fadingConstels.length) fadingConstels = fadingConstels.filter(c => drawOneConstel(c, t));
+  if (constel && !drawOneConstel(constel, t)) constel = null;
+}
+
+/* ---- Kayan yıldıza yetişmek ve takımyıldız ----
+   Boş gökyüzüne dokunulunca önce kayan yıldız yakalaması (60px) denenir; değilse parlak yıldız (28px) seçilir.
+   Bağlantılar, düğmeler, isim ve paneller sayılmaz; dinleyici pasif, hiçbir tıklamayı engellemez. */
+const STAR_LINES = ['dilek tutmadın. iyi ki.', 'düşen yıldız değil, sendin.', 'geç kaldın. o çoktan söndü.', 'ışığı yüz yıl önce yola çıkmıştı.', 'yakaladın. şimdi ne yapacaksın?', 'bazı şeyler yalnızca bir kez geçer.'];
+const STAR_LAST = 'üç dilek. hepsi kullanıldı.';
+const STAR_KEY = 'btylmz.stars';
+const NOT_SKY = 'a,button,input,textarea,select,label,summary,dialog,[role="button"],[tabindex],#name,.nefs-panel,.cc';
+let starCount = 0, lastStar = -1;
+document.addEventListener('pointerdown', e => {
+  if (!ctx || reduce || isLite() || !isDark()) return;   // gündüz, hafif mod, hareket azaltma: hiçbir şey olmaz
+  if (!e.isPrimary || e.button > 0 || document.querySelector('dialog[open]')) return;
+  if (e.target && e.target.closest && e.target.closest(NOT_SKY)) return;
+  const r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  // Dokunma noktası (CSS px) → canvas çizim koordinatı (W×H, devicePixelRatio setTransform'da)
+  const x = (e.clientX - r.left) * (W / r.width), y = (e.clientY - r.top) * (H / r.height);
+  if (shoot) {
+    const hx = shoot.hx == null ? shoot.x : shoot.hx, hy = shoot.hy == null ? shoot.y : shoot.hy;
+    if (Math.hypot(x - hx, y - hy) < 60) {
+      catchStar(hx, hy, shoot.vx);
+      return;
+    }
+  }
+  pickStar(x, y);
+}, { passive: true });
+
+function catchStar(x, y, vx) {
+  shoot = null;                                     // yalnızca bu yıldız söner; nextShoot değişmez
+  burst(x, y, vx);
+  window.buzz && window.buzz(12);
+  window.track && window.track('star_catch');
+  let saved = null;
+  try { saved = localStorage.getItem(STAR_KEY); } catch { /* özel mod vb. */ }
+  starCount = Math.max(parseInt(saved, 10) || 0, starCount) + 1;
+  try { localStorage.setItem(STAR_KEY, String(starCount)); } catch { /* özel mod vb. */ }
+  let line;
+  if (starCount === 3) line = STAR_LAST;
+  else {
+    let i; do { i = Math.floor(Math.random() * STAR_LINES.length); } while (i === lastStar);
+    lastStar = i; line = STAR_LINES[i];
+  }
+  holdBio(line);
+}
+
+/* ---- İsim: yumuşak geçiş + kinetik tipografi ---- */
+let chars = [], busy = false, nameFx = null;
+
+function build(text) {
+  nameEl.textContent = '';
+  nameEl.dataset.text = text;
+  nameEl.setAttribute('aria-label', text);
+  chars = Array.from(text).map((ch, i) => {
+    const s = document.createElement('span');
+    s.className = 'k';
+    s.style.setProperty('--ci', i);
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = ch === ' ' ? ' ' : ch;
+    s._x = s._y = 0;
+    nameEl.appendChild(s);
+    return s;
+  });
+}
+// 250ms yumuşak geçiş: opaklık + hafif bulanıklık (.rv açılış animasyonunu ezmeden üstüne biner)
+function nameFade(show) {
+  return new Promise(res => {
+    if (reduce || typeof nameEl.animate !== 'function') { res(); return; }
+    const from = show
+      ? { opacity: 0, filter: 'blur(4px)' }
+      : { opacity: getComputedStyle(nameEl).opacity, filter: 'blur(0px)' };
+    const to = show
+      ? { opacity: 1, filter: 'blur(0px)' }
+      : { opacity: 0, filter: 'blur(4px)' };
+    const a = nameEl.animate([from, to], { duration: 250, easing: 'ease', fill: 'forwards' });
+    if (nameFx) nameFx.cancel();
+    nameFx = a;
+    a.onfinish = () => { if (show && nameFx === a) { a.cancel(); nameFx = null; } res(); };
+    a.oncancel = () => res();
+  });
+}
+async function switchName(text) {
+  if (busy) return;
+  if (reduce) { build(text); return; }
+  busy = true;
+  try {
+    await nameFade(false);
+    build(text);
+    await nameFade(true);
+  } finally {
+    busy = false;
+  }
+}
+function kinetic() {
+  if (!chars.length) return;
+  const settled = !chars.some(s => Math.abs(s._x) > .05 || Math.abs(s._y) > .05);
+  if (!ptr.on && settled) return;
+  const r = nameEl.getBoundingClientRect(), R = 90;
+  for (const s of chars) {
+    let tx = 0, ty = 0, hot = false;
+    if (ptr.on) {
+      const dx = ptr.x - (r.left + s.offsetLeft + s.offsetWidth / 2);
+      const dy = ptr.y - (r.top + s.offsetTop + s.offsetHeight / 2);
+      const d = Math.hypot(dx, dy);
+      if (d < R && d > .1) {
+        const p = Math.pow((R - d) / R, 1.5);
+        tx = -dx / d * p * 8; ty = -dy / d * p * 8; hot = true;
+      }
+    }
+    s._x += (tx - s._x) * .18;
+    s._y += (ty - s._y) * .18;
+    s.style.transform = `translate3d(${s._x.toFixed(2)}px,${s._y.toFixed(2)}px,0)`;
+    s.classList.toggle('hot', hot);
+  }
+}
+
+const IDS = [
+  { t: 'Batu Yılmaz', m: CALM },
+  { t: 'btylmz', m: ['#ffbf7a', '#a99bff', '#f59ad0'] },
+  { t: 'hiç kimse', m: ['#8be3b0', '#7cc4ff', '#a99bff'] }
+];
+let idn = 0;
+const cycle = () => {
+  if (busy) return;
+  idn = (idn + 1) % IDS.length;
+  if (window.buzz) window.buzz(12);
+  base = IDS[idn].m;
+  mood(base);
+  switchName(IDS[idn].t);
+  window.track && window.track('identity_cycle');
+};
+nameEl.addEventListener('click', cycle);
+build(IDS[0].t);
+
+/* ---- Ana döngü ---- */
+// Arka plan saniyede ~30 kez çizilir (yıldızlar yavaş; işlemciyi ve pili yormasın)
+let odd = false;
+(function frame(t) {
+  if (!reduce) { kinetic(); odd = !odd; if (odd && ctx && !isLite()) drawBackdrop(t || 0); }
+  requestAnimationFrame(frame);
+})();
+
+/* ---- Daktilo satırı ----
+   bioGen her değiştiğinde çalışan döngü kendiliğinden durur (yakalanan yıldız dizesi için). */
+const greet = () => {
+  const h = new Date().getHours();
+  return h < 5 ? 'iyi geceler.' : h < 12 ? 'günaydın.' : h < 18 ? 'iyi günler.' : h < 22 ? 'iyi akşamlar.' : 'iyi geceler.';
+};
+const PHRASES = ['btylmz.', 'hoş geldin.', greet, 'buradasın.', 'buradayım.', 'buradayız.'];
+let bioGen = 0, bioI = 0, holdT = 0, bioFx = null;
+async function typeLoop(gen, delay) {
+  await wait(delay);
+  for (;;) {
+    await awake();
+    if (gen !== bioGen) return;
+    const k = bioI % PHRASES.length, raw = PHRASES[k], first = k === 0;
+    const p = typeof raw === 'function' ? raw() : raw;
+    for (const ch of p) {
+      if (gen !== bioGen) return;
+      bio.textContent += ch;
+      await wait((first ? 80 : 52) * (.7 + Math.random() * .6));
+    }
+    await wait(first ? 3400 : 2300);
+    while (bio.textContent) {
+      if (gen !== bioGen) return;
+      bio.textContent = bio.textContent.slice(0, -1);
+      await wait(22);
+    }
+    await wait(320);
+    if (gen !== bioGen) return;
+    bioI++;
+  }
+}
+bio.textContent = '';
+if (reduce) bio.textContent = PHRASES[0];
+else typeLoop(bioGen, 700);
+
+// 250ms yumuşak geçiş (Web Animations; .rv açılış animasyonunun opaklığını ezmeden üstüne biner)
+function bioFade(show) {
+  return new Promise(res => {
+    if (reduce || typeof bio.animate !== 'function') { res(); return; }
+    const from = getComputedStyle(bio).opacity;
+    const a = bio.animate([{ opacity: from }, { opacity: show ? 1 : 0 }], { duration: 250, easing: 'ease', fill: 'forwards' });
+    if (bioFx) bioFx.cancel();
+    bioFx = a;
+    a.onfinish = () => { if (show && bioFx === a) { a.cancel(); bioFx = null; } res(); };
+    a.oncancel = () => res();
+  });
+}
+// Dizeyi 4,5 sn göster, sonra normal selama dön
+async function holdBio(line) {
+  const gen = ++bioGen;
+  clearTimeout(holdT);
+  await bioFade(false);
+  if (gen !== bioGen) return;
+  bio.textContent = line;
+  holdT = setTimeout(async () => {
+    if (gen !== bioGen) return;
+    await bioFade(false);
+    if (gen !== bioGen) return;
+    bio.textContent = '';
+    bioFade(true);
+    if (reduce) bio.textContent = PHRASES[0];
+    else typeLoop(gen, 200);
+  }, 4500);
+  await bioFade(true);
+}
+
+/* ---- Gizli söz ---- */
+const nefs = $('nefs'), nefsBtn = $('nefsBtn'), nefsText = $('nefsText');
+(() => {
+  const words = nefsText.textContent.trim().split(/\s+/);
+  nefsText.textContent = '';
+  words.forEach((w, i) => {
+    const s = document.createElement('span');
+    s.className = 'w';
+    s.style.setProperty('--i', i);
+    s.textContent = w;
+    nefsText.append(s, i < words.length - 1 ? ' ' : '');
+  });
+})();
+nefsBtn.addEventListener('click', () => {
+  const open = nefs.classList.toggle('open');
+  nefsBtn.setAttribute('aria-expanded', String(open));
+  nefsBtn.setAttribute('aria-label', open ? 'Sözü gizle' : 'Sözü göster');
+  if (open) {
+    track('quote_open');
+    setTimeout(() => nefs.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }), 380);
+  } else {
+    nefsText.scrollTop = 0;
+  }
+});
+// Panel dışına dokununca ya da Esc'ye basınca söz kapanır (aynı düğme mantığıyla)
+document.addEventListener('click', e => {
+  if (nefs.classList.contains('open') && !nefs.contains(e.target)) nefsBtn.click();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !nefs.classList.contains('open') || document.querySelector('dialog[open]')) return;
+  nefsBtn.click();
+  nefsBtn.focus({ preventScroll: true });
+});
+
+/* ---- Zeno: kaydırınca direnç (artık kart yerine içerik hafifçe kayar) ---- */
+const zeno = $('zeno');
+const SECRETS = ['Ne arıyorsun?', 'Yukarı bak.', 'Kaydırma artık.'];
+let zi = 0, zt = 0, y0 = null;
+const scrollable = t => stage.scrollHeight > stage.clientHeight + 1 || !!(t && t.closest && t.closest('.nefs-text'));
+const release = () => { card.style.setProperty('--zy', '0px'); zeno.classList.remove('on'); };
+function pull(dy) {
+  card.style.setProperty('--zy', (-Math.sign(dy) * Math.min(22, Math.log1p(Math.abs(dy)) * 4.2)).toFixed(1) + 'px');
+  if (Math.abs(dy) > 18 && !zeno.classList.contains('on')) {
+    zeno.textContent = SECRETS[zi++ % SECRETS.length];
+    zeno.classList.add('on');
+  }
+  clearTimeout(zt);
+  zt = setTimeout(release, 650);
+}
+if (!reduce) {
+  addEventListener('wheel', e => { if (!scrollable(e.target)) pull(e.deltaY); }, { passive: true });
+  addEventListener('touchstart', e => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (y0 === null || e.touches.length !== 1 || scrollable(e.target)) return;
+    const dy = y0 - e.touches[0].clientY;
+    if (Math.abs(dy) > 8) pull(dy);
+  }, { passive: true });
+  addEventListener('touchend', () => { y0 = null; release(); }, { passive: true });
+}
+
+/* ---- Sayaç ve yıl ---- */
+const LABELS = ['ömründen eksilen:', 'bu an bir daha dönmeyecek:', 'burada bıraktığın:'];
+let li = 0;
+const fmt = s => s < 60 ? s + ' sn' : Math.floor(s / 60) + ' dk ' + (s % 60) + ' sn';
+$('timer').addEventListener('click', () => { $('timerLabel').textContent = LABELS[++li % LABELS.length]; });
+setInterval(() => { $('timerVal').textContent = fmt(Math.floor((performance.now() - T0) / 1000)); }, 1000);
+$('year').textContent = new Date().getFullYear();
+
+/* ---- Bildirim ve kopyalama ---- */
+let tt = 0;
+function toast(msg, ms = 3200) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(() => toastEl.classList.remove('show'), ms);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* eski tarayıcı veya izin yok */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    (document.querySelector('dialog[open]') || document.body).appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch { return false; }
+}
+$('copy').addEventListener('click', async e => {
+  const use = e.currentTarget.querySelector('use');
+  if (!(await copyText(MAIL))) { toast('Kopyalanamadı. Adres: ' + MAIL, 4500); return; }
+  use.setAttribute('href', '#i-check');
+  toast('Kopyalandı');
+  if (window.buzz) window.buzz(18);
+  setTimeout(() => use.setAttribute('href', '#i-copy'), 3200);
+});
+
+/* ---- Paylaş ---- */
+$('share').addEventListener('click', async () => {
+  const link = document.querySelector('link[rel="canonical"]');
+  const url = link ? link.href : location.href;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Batu Yılmaz | btylmz', text: 'btylmz', url });
+      track('share', { method: 'web_share', content_type: 'page' });
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+  if (await copyText(url)) {
+    toast('Kopyalandı');
+    track('share', { method: 'copy_link', content_type: 'page' });
+  }
+});
+
+/* ---- İletişim paneli ---- */
+const dlg = $('contact');
+$('btnMail').addEventListener('click', e => {
+  if (typeof dlg.showModal !== 'function' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  dlg.showModal();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('sheetCopy').addEventListener('click', async e => {
+  const b = e.currentTarget, use = b.querySelector('use'), lbl = b.querySelector('.lbl');
+  if (!(await copyText(MAIL))) { lbl.textContent = 'Kopyalanamadı'; return; }
+  use.setAttribute('href', '#i-check');
+  lbl.textContent = 'Kopyalandı';
+  setTimeout(() => { use.setAttribute('href', '#i-copy'); lbl.textContent = 'Adresi kopyala'; }, 2200);
+});
+
+/* ---- "Ben" sayfasına geçiş ---- */
+$('btnBen').addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  mood(['#ffbf7a', '#a99bff', '#f59ad0']);
+  const vt = 'CSSViewTransitionRule' in window;
+  if (!vt && !reduce) card.classList.add('out');
+  setTimeout(() => location.assign(href), vt || reduce ? 160 : 420);
+});
+addEventListener('pageshow', e => {
+  if (e.persisted) { card.classList.remove('out'); mood(base); }
+});
+
+/* Kart eğimi (telefon yönü), imleç ışığı ve düğme 3B eğimi kart kalktığı için kaldırıldı. */
+})();
+</script>
+</body>
+</html>

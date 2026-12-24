@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050507">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
-<script>/* Tema: kayıtlı seçim, yoksa cihaz teması (ilk boyamadan önce) */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('btylmz.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
+<script>/* Uzay tasarımında hep karanlık; piksel seçildiyse gündüz/gece teması (ilk boyamadan önce) */(function(){var d=document.documentElement,p=null,t=null;try{p=localStorage.getItem('btylmz.tasarim');t=localStorage.getItem('btylmz.theme')}catch(e){}if(p!=='piksel'){d.setAttribute('data-theme','dark');d.setAttribute('data-sabit','');return}d.setAttribute('data-tasarim','piksel');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})();</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/base.css?v=10">
+<link rel="stylesheet" href="/assets/base.css?v=11">
 <title>404 | btylmz</title>
 <meta name="robots" content="noindex">
 <style>
@@ -32,7 +32,7 @@
   <p class="t rv" id="t" style="--i:2" aria-label="Aradığın sayfa burada yok.">burada bir sayfa yok.</p>
   <a class="go rv" style="--i:3" href="/">Ana sayfaya dön</a>
 </main></div>
-<script src="/assets/site.js?v=10" defer></script>
+<script src="/assets/site.js?v=14" defer></script>
 <script>
 (function(){
 'use strict';
@@ -99,17 +99,19 @@ var cv=document.getElementById('net'), c=cv&&cv.getContext('2d');
 if(!c) return;
 var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var W=0,H=0,stars=[],targets=[],phase='drift',t0=0;
-var TINT=['#ffffff','#ffffff','#ffffff','#dbe7ff','#ffe9d6','#e9dcff','#d6fff0'];
+var TINT=['#ffffff','#ffffff','#ffffff','#dbe7ff','#cfdcff','#ffeedd'];
 function isDark(){return root.getAttribute('data-theme')!=='light'}
+var uzay=root.hasAttribute('data-sabit');
 function isLite(){return root.classList.contains('lite')}
 function size(){
   var dpr=Math.min(devicePixelRatio||1,2);
   W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
   var n=Math.round(Math.min(260,W*H/(W<600?1800:3000)));
   stars=[];
-  for(var i=0;i<n;i++){var big=Math.random()<.08;var x=Math.random()*W,y=Math.random()*H;
-    stars.push({x:x,y:y,hx:x,hy:y,sx:x,sy:y,tx:null,ty:null,r:big?1.2+Math.random()*.8:.5+Math.random()*.8,a:big?.95:.4+Math.random()*.5,
-      s:.4+Math.random()*1.5,p:Math.random()*6.283,d:Math.random(),c:TINT[Math.floor(Math.random()*TINT.length)],big:big});}
+  for(var i=0;i<n;i++){var g=Math.pow(Math.random(),5),big=!uzay&&Math.random()<.08;var x=Math.random()*W,y=Math.random()*H;
+    stars.push({x:x,y:y,hx:x,hy:y,sx:x,sy:y,tx:null,ty:null,   // uzay: gerçek gökyüzü gibi, çoğu sönük, birkaçı parlak; piksel: parlaklarda ışık çizgisi
+      r:uzay?.45+g*.75:big?1.2+Math.random()*.8:.5+Math.random()*.8,a:uzay?.22+g*.78:big?.95:.4+Math.random()*.5,big:big,
+      s:.4+Math.random()*1.5,p:Math.random()*6.283,d:Math.random(),c:TINT[Math.floor(Math.random()*TINT.length)]});}
   targets=sample();
 }
 /* "yok" kelimesini görünmez bir canvas'a yazıp üzerinden noktalar seç */
@@ -159,8 +161,8 @@ function draw(now,k){
       else if(phase==='hold'){s.x=s.tx;s.y=s.ty}
       else if(phase==='scatter'){s.x=s.sx+(s.hx-s.sx)*e;s.y=s.sy+(s.hy-s.sy)*e;if(k>=1)s.tx=null}
     }
-    var tw=.6+.4*Math.sin(time*s.s+s.p), a=s.a*tw;
-    if(s.tx!==null&&phase==='hold') a=Math.min(1,a+.25);
+    var tw=uzay?.9+.1*Math.sin(time*s.s+s.p):.6+.4*Math.sin(time*s.s+s.p), a=s.a*tw;
+    if(s.tx!==null&&phase==='hold') a=Math.min(1,a+.65);
     c.globalAlpha=dark?a:a*.5;
     c.fillStyle=dark?s.c:'#6366f1';
     c.beginPath();c.arc(s.x,s.y,s.r,0,6.283);c.fill();

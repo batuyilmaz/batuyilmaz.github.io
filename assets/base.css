@@ -239,3 +239,8 @@ html:not([data-theme="light"]) .avatar.eclipse-moon::after{animation:ecl-dim 6s 
   html[data-theme="light"] .avatar.eclipse-still.eclipse-sun .av-sun{filter:sepia(.5) saturate(1.25) hue-rotate(-14deg) brightness(.55)}
   html:not([data-theme="light"]) .avatar.eclipse-still.eclipse-moon .av-moon{animation:none!important;filter:sepia(.92) saturate(2.4) hue-rotate(-32deg) brightness(.72) contrast(1.12) drop-shadow(0 0 18px var(--ecl-blood-glow))}
 }
+
+/* ---- Ben, 404, gizlilik: temadan bağımsız siyah uzay, renk lekesi ve bulut yok ---- */
+html[data-sabit]{--bg:#000;--tx2:#b4b5be;--tx3:#a3a4af}
+html[data-sabit] .bg{background:#000}
+html[data-sabit] .bg::before,html[data-sabit] .bg::after,html[data-sabit] .orb{display:none}
